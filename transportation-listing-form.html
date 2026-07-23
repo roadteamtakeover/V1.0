@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover — List Your Transportation Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D;
+    --brand-dim:#5C7A17;
+    --brand-on:#1A0530;
+    --ink:#2A0845;
+    --surface:#3D0F63;
+    --line:#55187F;
+    --paper:#F5F3F1;
+    --card:#FFFFFF;
+    --card-line:#E5E1DC;
+    --turf:#00C2A8;
+    --turf-light:#D6FBF5;
+    --away:#FF3D7F;
+    --away-light:#FFE0EC;
+    --text:#F3E9FF;
+    --text-dim:#C9A8E8;
+    --ink-text:#20180F;
+    --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{ background:var(--ink); color:var(--text); padding:20px 32px; display:flex; align-items:center; gap:12px; }
+  .brandmark{ width:34px; height:34px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:14px; color:var(--brand-on); flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:17px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .topbar .pagetitle{ margin-left:16px; padding-left:16px; border-left:1px solid var(--line); font-family:var(--display); font-size:15px; font-weight:600; }
+
+  .shell{ display:grid; grid-template-columns:1fr 380px; gap:0; max-width:1280px; margin:0 auto; }
+  @media (max-width:960px){ .shell{ grid-template-columns:1fr; } }
+
+  .form-col{ padding:28px 32px 80px; }
+  .preview-col{ padding:28px 24px 80px; background:#EFEAE3; border-left:1px solid var(--card-line); position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; }
+  @media (max-width:960px){ .preview-col{ position:static; height:auto; border-left:none; border-top:1px solid var(--card-line); } }
+
+  .section-card{ background:var(--card); border:1px solid var(--card-line); border-radius:16px; padding:22px; margin-bottom:22px; }
+  .section-flag{ display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700; padding:5px 11px; border-radius:100px; margin-bottom:14px; }
+  .flag-public{ background:var(--turf-light); color:var(--turf); }
+  .flag-internal{ background:#EFEAE3; color:var(--ink-dim); }
+  .section-title{ font-family:var(--display); font-size:16px; font-weight:600; margin:0 0 4px; }
+  .section-sub{ font-size:12px; color:var(--ink-dim); margin-bottom:16px; }
+
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px; }
+  .form-row .hint{ font-size:11px; color:var(--ink-dim); font-weight:400; text-transform:none; letter-spacing:0; margin-top:4px; }
+  .form-row input[type=text], .form-row input[type=tel], .form-row input[type=url], .form-row input[type=email], .form-row input[type=number], .form-row select, .form-row textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-family:var(--body);
+    font-size:13.5px; color:var(--ink-text); background:#fff;
+  }
+  .form-row textarea{ min-height:70px; resize:vertical; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .radio-grid, .check-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  @media (max-width:520px){ .radio-grid, .check-grid{ grid-template-columns:1fr; } }
+  .radio-opt, .check-opt{
+    display:flex; align-items:center; gap:9px; padding:11px 13px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer;
+  }
+  .radio-opt.on, .check-opt.on{ background:var(--turf-light); border-color:var(--turf); }
+  .radio-dot, .check-box{ width:17px; height:17px; border:2px solid var(--ink-dim); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:10px; }
+  .radio-dot{ border-radius:50%; }
+  .check-box{ border-radius:4px; }
+  .radio-opt.on .radio-dot{ border-color:var(--turf); background:var(--turf); color:#fff; }
+  .radio-opt.on .radio-dot::after{ content:''; width:7px; height:7px; border-radius:50%; background:#fff; }
+  .check-opt.on .check-box{ border-color:var(--turf); background:var(--turf); color:#fff; }
+  .radio-label, .check-label{ font-size:12.5px; font-weight:600; }
+
+  .duration-row{
+    display:flex; align-items:center; gap:12px; padding:12px; border:1.5px solid var(--card-line); border-radius:10px; margin-bottom:10px;
+  }
+  .duration-row.on{ border-color:var(--turf); background:var(--turf-light); }
+  .duration-row .check-box{ margin:0; }
+  .duration-row .dur-label{ font-size:13px; font-weight:700; width:110px; flex-shrink:0; }
+  .duration-row input{ flex:1; padding:8px 10px; border:1.5px solid var(--card-line); border-radius:8px; font-size:13px; }
+  .duration-row .dur-prefix{ font-size:12px; color:var(--ink-dim); flex-shrink:0; }
+
+  .photo-slot{
+    width:100%; height:140px; border-radius:12px; position:relative; cursor:pointer;
+    background:repeating-linear-gradient(135deg,#EDEAE5,#EDEAE5 8px,#E2DED7 8px,#E2DED7 16px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:26px; gap:6px;
+  }
+  .photo-slot .pt{ font-size:12px; font-weight:700; color:var(--ink-dim); }
+  .photo-slot .cam-badge{ position:absolute; bottom:8px; right:8px; background:rgba(20,15,10,.6); color:#fff; font-size:8px; font-weight:700; padding:2px 6px; border-radius:5px; }
+  .photo-slot.has-photo{ background:linear-gradient(135deg,var(--brand),var(--turf)); }
+
+  .upload-row{
+    display:flex; align-items:center; gap:12px; padding:14px; border:1.5px dashed var(--card-line); border-radius:10px; cursor:pointer;
+  }
+  .upload-row.on{ border-color:var(--turf); background:var(--turf-light); }
+  .upload-icon{ font-size:20px; }
+  .upload-text{ font-size:12.5px; font-weight:600; }
+  .upload-sub{ font-size:11px; color:var(--ink-dim); margin-top:2px; }
+
+  .insure-confirm{ display:flex; align-items:flex-start; gap:10px; margin-top:12px; padding:12px; background:#FFF8E6; border:1px solid #F0DFA8; border-radius:10px; }
+  .insure-confirm .check-box{ margin-top:1px; }
+  .insure-confirm .ic-text{ font-size:12px; color:#6B5A1E; line-height:1.5; }
+
+  .btn-primary{
+    background:var(--brand); color:var(--brand-on); border:none; padding:14px 26px; border-radius:100px;
+    font-weight:700; font-size:14px; cursor:pointer; width:100%; margin-top:6px;
+  }
+  .btn-primary:disabled{ opacity:.4; cursor:not-allowed; }
+
+  /* ---- preview ---- */
+  .preview-label{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:10px; }
+  .phone-frame{ background:var(--ink); border-radius:24px; padding:14px; }
+  .phone-inner{ background:var(--paper); border-radius:14px; overflow:hidden; }
+  .preview-header{ background:var(--ink); color:var(--text); padding:14px 16px; font-family:var(--display); font-size:13px; font-weight:600; }
+  .preview-body{ padding:12px; }
+
+  .game-row{
+    display:flex; align-items:center; gap:11px; padding:12px; border-radius:14px; background:#fff;
+    border:1px solid #E3E6E8; box-shadow:0 4px 12px rgba(20,23,28,.06);
+  }
+  .vehicle-thumb{
+    width:52px; height:52px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:20px; background:repeating-linear-gradient(135deg,#E9EBEC,#E9EBEC 6px,#DFE1E3 6px,#DFE1E3 12px); position:relative; overflow:hidden;
+  }
+  .vehicle-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .gm{ font-family:var(--display); font-weight:600; font-size:12.5px; color:var(--ink-text); }
+  .gc{ font-size:10.5px; color:var(--ink-dim); margin-top:2px; }
+  .heart-inline{ font-size:14px; margin-left:auto; flex-shrink:0; }
+  .service-badge{ display:inline-block; font-size:9px; font-weight:700; padding:2px 7px; border-radius:100px; background:var(--brand); color:var(--brand-on); margin-top:4px; }
+
+  .inclusion-chip{ display:inline-block; font-size:10px; font-weight:600; background:#F0E4FF; color:#5C2E8A; padding:3px 8px; border-radius:100px; margin:2px 3px 0 0; }
+
+  .empty-preview{ text-align:center; padding:40px 20px; color:var(--ink-dim); font-size:12.5px; }
+  .success-banner{ display:none; background:var(--turf); color:#fff; padding:14px 16px; border-radius:12px; font-weight:700; font-size:13px; text-align:center; margin-bottom:18px; }
+  .success-banner.show{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+  <div class="pagetitle">List Your Transportation Service</div>
+</div>
+
+<div class="shell">
+  <div class="form-col">
+
+    <div class="success-banner" id="successBanner">✓ Application submitted — our team will review and reach out within 3-5 business days.</div>
+
+    <div class="section-card">
+      <div class="section-flag flag-public">👁️ Visible to customers</div>
+      <div class="section-title">Where does this service apply?</div>
+      <div class="section-sub">Choose all that apply — your listing can appear in more than one place.</div>
+      <div class="check-grid" id="appliesToGrid">
+        <div class="check-opt" data-val="airport" onclick="toggleCheck(this,'appliesTo')"><div class="check-box"></div><div class="check-label">Airport</div></div>
+        <div class="check-opt" data-val="gameday" onclick="toggleCheck(this,'appliesTo')"><div class="check-box"></div><div class="check-label">Gameday</div></div>
+        <div class="check-opt" data-val="eventaddon" onclick="toggleCheck(this,'appliesTo')"><div class="check-box"></div><div class="check-label">Event Add-on</div></div>
+      </div>
+      <div class="form-row" id="eventAddonRow" style="display:none; margin-top:14px;">
+        <label>Which event or venue is this attached to?</label>
+        <input type="text" id="eventVenueName" placeholder="e.g. Muddy Creek Sports Bar" oninput="updatePreview()">
+        <div class="hint">This links your transportation option directly to that business's Events listing.</div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-flag flag-public">👁️ Visible to customers</div>
+      <div class="section-title">Service type</div>
+      <div class="section-sub">Pick the one that best describes this listing.</div>
+      <div class="radio-grid" id="serviceTypeGrid">
+        <div class="radio-opt" data-val="Private" onclick="selectRadio(this,'serviceType')"><div class="radio-dot"></div><div class="radio-label">Private</div></div>
+        <div class="radio-opt" data-val="One-Way Shuttle" onclick="selectRadio(this,'serviceType')"><div class="radio-dot"></div><div class="radio-label">One-Way Shuttle</div></div>
+        <div class="radio-opt" data-val="Round Trip Shuttle" onclick="selectRadio(this,'serviceType')"><div class="radio-dot"></div><div class="radio-label">Round Trip Shuttle</div></div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-flag flag-public">👁️ Visible to customers</div>
+      <div class="section-title">Vehicle photo</div>
+      <div class="photo-slot" id="photoSlot" onclick="mockUploadPhoto()">
+        <div>📷</div>
+        <div class="pt" id="photoSlotText">Tap to upload a photo</div>
+        <span class="cam-badge">Photo</span>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-flag flag-public">👁️ Visible to customers</div>
+      <div class="section-title">Vehicle &amp; capacity</div>
+      <div class="two-col">
+        <div class="form-row"><label>Vehicle / Company Name</label><input type="text" id="vehicleName" placeholder="e.g. Steel City Party Bus" oninput="updatePreview()"></div>
+        <div class="form-row"><label>Capacity</label><input type="number" id="capacity" placeholder="e.g. 14" oninput="updatePreview()"></div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-flag flag-public">👁️ Visible to customers</div>
+      <div class="section-title">Duration &amp; pricing options</div>
+      <div class="section-sub">Check every option you offer and set a price for each.</div>
+
+      <div class="duration-row" id="durOneWay">
+        <div class="check-box" onclick="toggleDuration('oneway')"></div>
+        <div class="dur-label">One-Way</div>
+        <span class="dur-prefix">$</span><input type="number" id="priceOneWay" placeholder="0.00" oninput="updatePreview()">
+      </div>
+      <div class="duration-row" id="durRoundTrip">
+        <div class="check-box" onclick="toggleDuration('roundtrip')"></div>
+        <div class="dur-label">Round Trip</div>
+        <span class="dur-prefix">$</span><input type="number" id="priceRoundTrip" placeholder="0.00" oninput="updatePreview()">
+      </div>
+      <div class="duration-row" id="durHourly">
+        <div class="check-box" onclick="toggleDuration('hourly')"></div>
+        <div class="dur-label">Hourly</div>
+        <span class="dur-prefix">$</span><input type="number" id="priceHourly" placeholder="0.00 /hr" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-flag flag-public">👁️ Visible to customers</div>
+      <div class="section-title">Additional inclusions</div>
+      <div class="section-sub">Optional — anything included in the price? (WiFi, water, music system, etc.)</div>
+      <div class="form-row">
+        <input type="text" id="inclusions" placeholder="e.g. WiFi, bottled water, sound system" oninput="updatePreview()">
+        <div class="hint">Separate multiple items with commas.</div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-flag flag-internal">🔒 Internal use only — not shown to customers</div>
+      <div class="section-title">Business information</div>
+      <div class="section-sub">Used for our records and to contact you about your application.</div>
+      <div class="two-col">
+        <div class="form-row"><label>Business Name</label><input type="text" id="bizName" placeholder="Legal or DBA name"></div>
+        <div class="form-row"><label>Business Phone</label><input type="tel" id="bizPhone" placeholder="(555) 555-5555"></div>
+      </div>
+      <div class="two-col">
+        <div class="form-row"><label>Website</label><input type="url" id="bizWebsite" placeholder="https://"></div>
+        <div class="form-row"><label>Preferred Contact Method</label>
+          <select id="bizContactMethod">
+            <option>Phone</option>
+            <option>Email</option>
+            <option>Text</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row"><label>Business Email</label><input type="email" id="bizEmail" placeholder="name@business.com"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-flag flag-internal">🔒 Internal use only — not shown to customers</div>
+      <div class="section-title">Proof of insurance</div>
+      <div class="section-sub">Required before your listing can go live.</div>
+      <div class="upload-row" id="insuranceUpload" onclick="mockUploadInsurance()">
+        <div class="upload-icon">📄</div>
+        <div>
+          <div class="upload-text" id="insuranceUploadText">Tap to upload insurance document</div>
+          <div class="upload-sub">PDF, JPG, or PNG accepted</div>
+        </div>
+      </div>
+      <div class="insure-confirm">
+        <div class="check-box" id="insureConfirmBox" onclick="toggleInsureConfirm()"></div>
+        <div class="ic-text">I confirm that <b>Road Team Takeover LLC</b> has been added as <b>"Additionally Insured"</b> on this policy, and I can provide updated proof upon renewal.</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="submitBtn" onclick="submitListing()">Submit Application</button>
+  </div>
+
+  <div class="preview-col">
+    <div class="preview-label">Live preview — what customers will see</div>
+    <div class="phone-frame">
+      <div class="phone-inner">
+        <div class="preview-header">🚐 Transportation</div>
+        <div class="preview-body" id="previewBody">
+          <div class="empty-preview">Fill out the form to see your listing take shape here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const state = {
+  appliesTo: [],
+  serviceType: null,
+  durations: {},
+  photoUploaded: false
+};
+
+function toggleCheck(el, groupKey){
+  const val = el.dataset.val;
+  const idx = state[groupKey].indexOf(val);
+  if(idx === -1){ state[groupKey].push(val); el.classList.add('on'); }
+  else { state[groupKey].splice(idx,1); el.classList.remove('on'); }
+  document.getElementById('eventAddonRow').style.display = state.appliesTo.includes('eventaddon') ? 'block' : 'none';
+  updatePreview();
+}
+
+function selectRadio(el, key){
+  document.querySelectorAll('#serviceTypeGrid .radio-opt').forEach(o => o.classList.remove('on'));
+  el.classList.add('on');
+  state[key] = el.dataset.val;
+  updatePreview();
+}
+
+function toggleDuration(key){
+  const row = document.getElementById('dur' + key.charAt(0).toUpperCase() + key.slice(1).replace('way','Way').replace('trip','Trip'));
+  const box = row.querySelector('.check-box');
+  state.durations[key] = !state.durations[key];
+  row.classList.toggle('on', state.durations[key]);
+  box.textContent = state.durations[key] ? '✓' : '';
+  updatePreview();
+}
+
+function mockUploadPhoto(){
+  state.photoUploaded = true;
+  const slot = document.getElementById('photoSlot');
+  slot.classList.add('has-photo');
+  document.getElementById('photoSlotText').textContent = 'Photo uploaded ✓';
+  updatePreview();
+}
+
+function mockUploadInsurance(){
+  const row = document.getElementById('insuranceUpload');
+  row.classList.add('on');
+  document.getElementById('insuranceUploadText').textContent = 'insurance-cert.pdf uploaded ✓';
+}
+
+function toggleInsureConfirm(){
+  const box = document.getElementById('insureConfirmBox');
+  const on = box.textContent !== '✓';
+  box.textContent = on ? '✓' : '';
+  box.style.background = on ? 'var(--turf)' : '';
+  box.style.borderColor = on ? 'var(--turf)' : '';
+  box.style.color = '#fff';
+}
+
+function vehicleIcon(cap){
+  const c = parseInt(cap) || 0;
+  if(c >= 20) return '🚌';
+  if(c >= 8) return '🚐';
+  return '🚗';
+}
+
+function updatePreview(){
+  const name = document.getElementById('vehicleName').value || 'Your Vehicle Name';
+  const cap = document.getElementById('capacity').value;
+  const inclusions = document.getElementById('inclusions').value;
+
+  const durLabels = [];
+  if(state.durations.oneway && document.getElementById('priceOneWay').value) durLabels.push('One-Way $' + document.getElementById('priceOneWay').value);
+  if(state.durations.roundtrip && document.getElementById('priceRoundTrip').value) durLabels.push('Round Trip $' + document.getElementById('priceRoundTrip').value);
+  if(state.durations.hourly && document.getElementById('priceHourly').value) durLabels.push('$' + document.getElementById('priceHourly').value + '/hr');
+
+  const priceText = durLabels.length ? durLabels.join(' · ') : 'Pricing not set';
+  const capText = cap ? `Up to ${cap} passengers` : 'Capacity not set';
+  const thumbContent = state.photoUploaded
+    ? `<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--brand),var(--turf));display:flex;align-items:center;justify-content:center;">${vehicleIcon(cap)}</div>`
+    : vehicleIcon(cap);
+
+  const appliesLabels = {airport:'Airport', gameday:'Gameday', eventaddon:'Event Add-on'};
+  const appliesText = state.appliesTo.map(a => appliesLabels[a]).join(' · ') || 'No category selected';
+
+  const inclusionChips = inclusions.split(',').map(s => s.trim()).filter(Boolean)
+    .map(s => `<span class="inclusion-chip">${s}</span>`).join('');
+
+  document.getElementById('previewBody').innerHTML = `
+    <div class="game-row">
+      <div class="vehicle-thumb">${thumbContent}</div>
+      <div style="flex:1; min-width:0;">
+        <div class="gm">${name}</div>
+        <div class="gc">${capText} · ${priceText}</div>
+        <div class="gc" style="opacity:.75;">${appliesText}</div>
+        ${inclusionChips ? `<div>${inclusionChips}</div>` : ''}
+        ${state.serviceType ? `<div class="service-badge">${state.serviceType}</div>` : ''}
+      </div>
+      <div class="heart-inline">🤍</div>
+    </div>`;
+}
+
+function submitListing(){
+  document.getElementById('successBanner').classList.add('show');
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = 'Application Submitted ✓';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>

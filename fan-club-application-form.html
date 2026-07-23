@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apply to Join Dawg Pound Nation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D; --brand-dim:#5C7A17; --brand-light:#F0E4FF;
+    --ink:#2A0845; --surface:#3D0F63; --line:#55187F;
+    --paper:#F5F3F1; --card:#FFFFFF; --card-line:#E5E1DC;
+    --turf:#00C2A8; --turf-light:#D6FBF5; --away:#FF3D7F;
+    --text:#F3E9FF; --text-dim:#C9A8E8; --ink-text:#20180F; --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif; --body:'Inter', sans-serif; --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{ background:var(--ink); color:var(--text); padding:18px 28px; display:flex; align-items:center; gap:12px; }
+  .brandmark{ width:32px; height:32px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:13px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:16px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .topbar .page-title{ margin-left:14px; padding-left:14px; border-left:1px solid var(--line); font-family:var(--display); font-size:15px; font-weight:600; }
+
+  .shell{ max-width:700px; margin:0 auto; padding:28px 24px 80px; }
+
+  .intro{ background:#fff; border:1px solid var(--card-line); border-top:3px solid var(--brand); border-radius:14px; padding:20px 22px; margin-bottom:22px; }
+  .intro h1{ font-family:var(--display); font-size:21px; font-weight:600; margin:0 0 8px; }
+  .intro p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.55; }
+
+  .confirm-banner{ display:none; background:var(--turf); color:#fff; border-radius:14px; padding:18px 20px; margin-bottom:18px; font-family:var(--display); font-weight:600; font-size:14px; }
+  .confirm-banner.show{ display:block; }
+  .confirm-banner .cb-sub{ font-family:var(--body); font-weight:400; font-size:12px; margin-top:4px; opacity:.9; }
+
+  .section-card{ background:#fff; border:1px solid var(--card-line); border-left:4px solid var(--ink); border-radius:14px; padding:20px 22px; margin-bottom:18px; }
+  .section-title{ font-family:var(--display); font-size:16px; font-weight:600; margin:0 0 4px; }
+  .section-sub{ font-size:12px; color:var(--ink-dim); margin-bottom:16px; line-height:1.5; }
+
+  .form-row{ margin-bottom:15px; }
+  .form-row label{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px; }
+  .form-row .hint{ font-size:11px; color:var(--ink-dim); font-weight:400; text-transform:none; letter-spacing:0; margin-top:4px; }
+  .form-row input[type=text], .form-row input[type=tel], .form-row input[type=email], .form-row input[type=date], .form-row select, .form-row textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-family:var(--body);
+    font-size:13.5px; color:var(--ink-text); background:#fff; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{
+    outline:none; border-color:var(--brand-dim); box-shadow:0 0 0 3px rgba(198,255,61,.22);
+  }
+  .form-row textarea{ resize:vertical; min-height:60px; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .radio-item, .check-item{
+    display:flex; align-items:flex-start; gap:10px; padding:11px 13px; border:1.5px solid var(--card-line);
+    border-radius:10px; cursor:pointer; margin-bottom:8px;
+  }
+  .radio-item.on, .check-item.on{ background:var(--brand-light); border-color:var(--brand); }
+  .radio-dot{
+    width:18px; height:18px; border-radius:50%; border:2px solid var(--ink-dim); flex-shrink:0; position:relative; margin-top:1px;
+  }
+  .radio-item.on .radio-dot{ border-color:var(--brand-dim); }
+  .radio-item.on .radio-dot::after{ content:""; position:absolute; inset:3px; border-radius:50%; background:var(--brand-dim); }
+  .check-box{
+    width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); flex-shrink:0; display:flex;
+    align-items:center; justify-content:center; font-size:11px; color:#fff; margin-top:1px;
+  }
+  .check-item.on .check-box{ background:var(--brand-dim); border-color:var(--brand-dim); }
+  .item-label{ font-weight:700; font-size:13px; color:var(--ink-text); }
+
+  .ack-item{
+    display:flex; align-items:flex-start; gap:10px; padding:12px 13px; border:1.5px solid var(--away);
+    border-radius:10px; cursor:pointer; margin-bottom:8px; background:#FFF5F8;
+  }
+  .ack-item.on{ background:#FFE9F0; }
+  .ack-check{
+    width:18px; height:18px; border-radius:5px; border:2px solid var(--away); flex-shrink:0; display:flex;
+    align-items:center; justify-content:center; font-size:11px; color:#fff; margin-top:1px;
+  }
+  .ack-item.on .ack-check{ background:var(--away); }
+  .ack-text{ font-size:12.5px; line-height:1.45; color:var(--ink-text); }
+
+  .final-statement{
+    background:var(--brand-light); border-radius:10px; padding:16px 18px; margin-bottom:16px;
+    font-size:13px; line-height:1.6; color:var(--ink-text); font-style:italic;
+  }
+
+  .conditional-row{ margin:-4px 0 15px 0; padding-left:2px; }
+
+  .btn-submit{
+    width:100%; background:var(--brand); color:#1A0530; border:none; padding:15px; border-radius:100px;
+    font-weight:700; font-size:14px; cursor:pointer; margin-top:6px;
+  }
+  .btn-submit:disabled{ background:#DADADA; color:#8C8C8C; cursor:not-allowed; }
+
+  .dues-note{ font-size:11.5px; color:var(--brand-dim); font-weight:700; margin-top:-6px; margin-bottom:14px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+  <div class="page-title">Dawg Pound Nation — Membership Application</div>
+</div>
+
+<div class="shell">
+
+  <div class="intro">
+    <h1>Apply to Join Dawg Pound Nation</h1>
+    <p>This application goes to the club's moderators for review — membership is subject to approval, not automatic. Take your time and answer honestly; the community questions matter just as much as the basics.</p>
+  </div>
+
+  <div class="confirm-banner" id="confirmBanner">
+    <span class="cb-title">✓ Application submitted</span>
+    <div class="cb-sub">The moderators of Dawg Pound Nation have been notified and will review your application soon.</div>
+  </div>
+
+  <!-- Basic Information -->
+  <div class="section-card">
+    <div class="section-title">Basic Information</div>
+    <div class="two-col">
+      <div class="form-row"><label>Full name</label><input type="text" id="f_fullname"></div>
+      <div class="form-row"><label>Preferred nickname</label><input type="text" id="f_nickname"></div>
+    </div>
+    <div class="two-col">
+      <div class="form-row"><label>Email</label><input type="email" id="f_email"></div>
+      <div class="form-row"><label>Phone number</label><input type="tel" id="f_phone"></div>
+    </div>
+    <div class="two-col">
+      <div class="form-row"><label>City &amp; state</label><input type="text" id="f_citystate" placeholder="e.g. Akron, OH"></div>
+      <div class="form-row">
+        <label>Date of birth</label>
+        <input type="date" id="f_dob">
+        <div class="hint">Some club events are 21+, so we ask everyone.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cleveland Browns Fandom -->
+  <div class="section-card">
+    <div class="section-title">Cleveland Browns Fandom</div>
+    <div class="form-row"><label>How long have you been a Cleveland Browns fan?</label><input type="text" id="f_howlong"></div>
+    <div class="form-row"><label>What made you become a Cleveland Browns fan?</label><textarea id="f_whyfan"></textarea></div>
+    <div class="form-row"><label>Favorite current player</label><input type="text" id="f_favcurrent"></div>
+    <div class="form-row"><label>Favorite all-time Cleveland Browns player</label><input type="text" id="f_favalltime"></div>
+    <div class="form-row"><label>Have you attended Cleveland Browns games before?</label><input type="text" id="f_attended" placeholder="e.g. Yes, 5+ home games and 1 away game"></div>
+    <div class="form-row">
+      <label style="margin-bottom:10px;">How often do you expect to participate in club events?</label>
+      <div class="radio-item" id="freq_every" onclick="selectFrequency('every')"><div class="radio-dot"></div><div class="item-label">Every event</div></div>
+      <div class="radio-item" id="freq_monthly" onclick="selectFrequency('monthly')"><div class="radio-dot"></div><div class="item-label">Monthly</div></div>
+      <div class="radio-item" id="freq_occasionally" onclick="selectFrequency('occasionally')"><div class="radio-dot"></div><div class="item-label">Occasionally</div></div>
+      <div class="radio-item" id="freq_online" onclick="selectFrequency('online')"><div class="radio-dot"></div><div class="item-label">Online only</div></div>
+    </div>
+  </div>
+
+  <!-- Community Fit -->
+  <div class="section-card">
+    <div class="section-title">Community Fit</div>
+    <div class="section-sub">These questions reveal personality better than yes/no answers.</div>
+    <div class="form-row"><label>Why do you want to join Dawg Pound Nation?</label><textarea id="f_whyjoin"></textarea></div>
+    <div class="form-row"><label>What do you hope to get out of being a member?</label><textarea id="f_hopetoget"></textarea></div>
+    <div class="form-row" style="margin-bottom:0;"><label>What do you think makes a great fan community?</label><textarea id="f_greatcommunity"></textarea></div>
+  </div>
+
+  <!-- Club Expectations -->
+  <div class="section-card">
+    <div class="section-title">Club Expectations</div>
+    <div class="section-sub">Please acknowledge each item.</div>
+    <div class="dues-note">Annual dues: $40/year (moderators — adjust this amount for your club)</div>
+    <div class="ack-item" id="ack_dues" onclick="toggleAck('ack_dues')"><div class="ack-check"></div><div class="ack-text">I understand annual membership dues are $40 per year and are non-refundable after acceptance.</div></div>
+    <div class="ack-item" id="ack_duesuse" onclick="toggleAck('ack_duesuse')"><div class="ack-check"></div><div class="ack-text">I understand dues help support club events, giveaways, supplies, and operations.</div></div>
+    <div class="ack-item" id="ack_respect" onclick="toggleAck('ack_respect')"><div class="ack-check"></div><div class="ack-text">I agree to treat all members with respect.</div></div>
+    <div class="ack-item" id="ack_removal" onclick="toggleAck('ack_removal')"><div class="ack-check"></div><div class="ack-text">I understand harassment, discrimination, excessive drama, or repeated disruptive behavior may result in removal from the club without a refund.</div></div>
+    <div class="ack-item" id="ack_community" onclick="toggleAck('ack_community')"><div class="ack-check"></div><div class="ack-text">I understand this is a community-first fan club, not just a ticket-buying group.</div></div>
+    <div class="ack-item" id="ack_rules" onclick="toggleAck('ack_rules')"><div class="ack-check"></div><div class="ack-text">I agree to follow event rules and venue policies.</div></div>
+  </div>
+
+  <!-- Participation -->
+  <div class="section-card">
+    <div class="section-title">Participation</div>
+    <div class="section-sub">Select all that apply — which activities interest you most?</div>
+    <div id="participationContainer"></div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section-card">
+    <div class="section-title">Skills <span style="font-weight:400; color:var(--ink-dim); font-size:12px;">(optional)</span></div>
+    <div class="section-sub">What talents or skills could you contribute?</div>
+    <div id="skillsContainer"></div>
+  </div>
+
+  <!-- Referral -->
+  <div class="section-card">
+    <div class="section-title">Referral</div>
+    <div class="form-row"><label>How did you hear about us?</label><input type="text" id="f_howheard"></div>
+    <div class="form-row">
+      <label style="margin-bottom:10px;">Were you referred by a current member?</label>
+      <div class="radio-item" id="ref_yes" onclick="selectReferred('yes')"><div class="radio-dot"></div><div class="item-label">Yes</div></div>
+      <div class="radio-item" id="ref_no" onclick="selectReferred('no')"><div class="radio-dot"></div><div class="item-label">No</div></div>
+    </div>
+    <div class="conditional-row" id="referredByRow" style="display:none;">
+      <div class="form-row" style="margin-bottom:0;"><label>If yes, who?</label><input type="text" id="f_referredby"></div>
+    </div>
+  </div>
+
+  <!-- Final Agreement -->
+  <div class="section-card">
+    <div class="section-title">Final Agreement</div>
+    <div class="final-statement">
+      Our Dawg Pound Nation exists to create a welcoming, respectful, and passionate community of Cleveland Browns fans. We value sportsmanship, friendship, and positive experiences. Membership is a privilege, and we reserve the right to deny or revoke membership if an individual's behavior consistently conflicts with these values.
+    </div>
+    <div class="ack-item" id="ack_readexpect" onclick="toggleAck('ack_readexpect')"><div class="ack-check"></div><div class="ack-text">I have read and agree to the club expectations.</div></div>
+    <div class="ack-item" id="ack_approval" onclick="toggleAck('ack_approval')"><div class="ack-check"></div><div class="ack-text">I understand membership is subject to approval.</div></div>
+  </div>
+
+  <button class="btn-submit" id="submitBtn" onclick="submitApplication()">Submit Application</button>
+
+</div>
+
+<!-- ================= MODERATOR EMAIL PREVIEW ================= -->
+<div id="emailPreviewOverlay" style="display:none; position:fixed; inset:0; background:rgba(20,10,30,.6); z-index:200; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:16px; width:92%; max-width:640px; max-height:88vh; overflow:hidden; display:flex; flex-direction:column;">
+    <div style="background:var(--ink); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-family:var(--display); font-weight:600; font-size:14px;">Preview: Email sent to moderators</div>
+      <div onclick="closeEmailPreview()" style="cursor:pointer; width:26px; height:26px; border-radius:50%; background:var(--brand); color:#1A0530; display:flex; align-items:center; justify-content:center; font-weight:700;">✕</div>
+    </div>
+    <iframe id="emailPreviewFrame" style="flex:1; border:none; width:100%;"></iframe>
+  </div>
+</div>
+
+<script>
+let selectedFrequency = null;
+let selectedReferred = null;
+let ackState = {};
+let participationItems = ['Watching games','Tailgates','Away game trips','Charity events','Community service','Fantasy football','Merchandise exchanges','Family-friendly events','Volunteer opportunities'];
+let skillsItems = ['Photography','BBQ','Event planning','Graphic design','DJ','Sponsorships','Social media','Cooking','Tailgate setup'];
+let selectedParticipation = {};
+let selectedSkills = {};
+
+function selectFrequency(val){
+  selectedFrequency = val;
+  ['every','monthly','occasionally','online'].forEach(f => document.getElementById('freq_' + f).classList.remove('on'));
+  document.getElementById('freq_' + val).classList.add('on');
+}
+
+function selectReferred(val){
+  selectedReferred = val;
+  ['yes','no'].forEach(r => document.getElementById('ref_' + r).classList.remove('on'));
+  document.getElementById('ref_' + val).classList.add('on');
+  document.getElementById('referredByRow').style.display = val === 'yes' ? 'block' : 'none';
+}
+
+function toggleAck(id){
+  const el = document.getElementById(id);
+  const on = el.classList.toggle('on');
+  ackState[id] = on;
+  el.querySelector('.ack-check').textContent = on ? '✓' : '';
+}
+
+function renderCheckGroup(containerId, items, stateObj, prefix){
+  const container = document.getElementById(containerId);
+  container.innerHTML = items.map((label, i) => {
+    const key = prefix + i;
+    const on = !!stateObj[key];
+    return `<div class="check-item ${on ? 'on' : ''}" onclick="toggleCheckGroupItem('${containerId}', '${prefix === 'p' ? 'participation' : 'skills'}', '${key}')">
+      <div class="check-box">${on ? '✓' : ''}</div><div class="item-label">${label}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCheckGroupItem(containerId, which, key){
+  const stateObj = which === 'participation' ? selectedParticipation : selectedSkills;
+  stateObj[key] = !stateObj[key];
+  const items = which === 'participation' ? participationItems : skillsItems;
+  renderCheckGroup(containerId, items, stateObj, which === 'participation' ? 'p' : 's');
+}
+
+function submitApplication(){
+  const requiredFields = [
+    ['f_fullname','Full name'], ['f_nickname','Preferred nickname'], ['f_email','Email'], ['f_phone','Phone number'],
+    ['f_citystate','City & state'], ['f_dob','Date of birth'], ['f_howlong','How long a fan'], ['f_whyfan','What made you a fan'],
+    ['f_favcurrent','Favorite current player'], ['f_favalltime','Favorite all-time player'], ['f_attended','Attended games before'],
+    ['f_whyjoin','Why join'], ['f_hopetoget','What you hope to get out of it'], ['f_greatcommunity','What makes a great community'],
+    ['f_howheard','How did you hear about us']
+  ];
+
+  for(const [id, label] of requiredFields){
+    if(!document.getElementById(id).value.trim()){
+      alert(`Please fill in: ${label}`);
+      return;
+    }
+  }
+
+  if(!selectedFrequency){
+    alert('Please select how often you expect to participate in club events.');
+    return;
+  }
+
+  if(selectedReferred === null){
+    alert('Please answer whether you were referred by a current member.');
+    return;
+  }
+
+  if(selectedReferred === 'yes' && !document.getElementById('f_referredby').value.trim()){
+    alert('Please tell us who referred you, or select "No" above.');
+    return;
+  }
+
+  const requiredAcks = ['ack_dues','ack_duesuse','ack_respect','ack_removal','ack_community','ack_rules','ack_readexpect','ack_approval'];
+  for(const ackId of requiredAcks){
+    if(!ackState[ackId]){
+      alert('Please acknowledge every item under Club Expectations and Final Agreement before submitting.');
+      return;
+    }
+  }
+
+  document.getElementById('confirmBanner').classList.add('show');
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = 'Application Submitted ✓';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  const emailHtml = buildModeratorEmailHtml();
+  document.getElementById('emailPreviewFrame').srcdoc = emailHtml;
+  document.getElementById('emailPreviewOverlay').style.display = 'flex';
+}
+
+function closeEmailPreview(){
+  document.getElementById('emailPreviewOverlay').style.display = 'none';
+}
+
+const FREQUENCY_LABELS = { every:'Every event', monthly:'Monthly', occasionally:'Occasionally', online:'Online only' };
+
+function buildModeratorEmailHtml(){
+  const get = id => document.getElementById(id).value.trim();
+  const participationChecked = Object.keys(selectedParticipation).filter(k => selectedParticipation[k])
+    .map(k => participationItems[parseInt(k.slice(1))]);
+  const skillsChecked = Object.keys(selectedSkills).filter(k => selectedSkills[k])
+    .map(k => skillsItems[parseInt(k.slice(1))]);
+
+  const row = (label, value) => `
+    <tr><td style="padding:6px 0; font-family:'Inter',Arial,sans-serif; font-size:12.5px; color:#6B6058; width:180px; vertical-align:top;">${label}</td>
+    <td style="padding:6px 0; font-family:'Inter',Arial,sans-serif; font-size:13px; color:#20180F;">${value || '—'}</td></tr>`;
+
+  return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body style="margin:0; padding:0; background-color:#F5F3F1; font-family:'Inter',Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F3F1;">
+<tr><td align="center" style="padding:24px 16px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#FFFFFF; border-radius:16px; overflow:hidden;">
+
+  <tr><td align="center" style="background-color:#2A0845; padding:26px 20px;">
+    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+      <td style="background-color:#C6FF3D; width:40px; height:40px; border-radius:10px; text-align:center; vertical-align:middle; font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:15px; color:#1A0530;">RT</td>
+      <td style="padding-left:10px; text-align:left; vertical-align:middle;">
+        <div style="font-family:'Inter',Arial,sans-serif; font-size:10px; font-weight:700; letter-spacing:.14em; color:#C9A8E8; text-transform:uppercase;">ROAD TEAM</div>
+        <div style="font-family:'Oswald',Arial,sans-serif; font-size:18px; font-weight:700; letter-spacing:.02em; color:#C6FF3D; text-transform:uppercase;">TAKEOVER</div>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <tr><td style="padding:28px 32px 8px;">
+    <div style="font-family:'Oswald',Arial,sans-serif; font-size:18px; font-weight:600; color:#20180F; margin-bottom:4px;">New Membership Application</div>
+    <div style="font-family:'Inter',Arial,sans-serif; font-size:13px; color:#6B6058;">Dawg Pound Nation — Cleveland Chapter</div>
+  </td></tr>
+
+  <tr><td style="padding:16px 32px 4px;">
+    <div style="font-family:'Oswald',Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:8px;">Basic Information</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      ${row('Full name', get('f_fullname'))}
+      ${row('Nickname', get('f_nickname'))}
+      ${row('Email', get('f_email'))}
+      ${row('Phone', get('f_phone'))}
+      ${row('City & State', get('f_citystate'))}
+      ${row('Date of birth', get('f_dob'))}
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:16px 32px 4px;">
+    <div style="font-family:'Oswald',Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:8px;">Cleveland Browns Fandom</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      ${row('Years a fan', get('f_howlong'))}
+      ${row('Why a fan', get('f_whyfan'))}
+      ${row('Favorite current player', get('f_favcurrent'))}
+      ${row('Favorite all-time player', get('f_favalltime'))}
+      ${row('Attended games before', get('f_attended'))}
+      ${row('Expected participation', FREQUENCY_LABELS[selectedFrequency])}
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:16px 32px 4px;">
+    <div style="font-family:'Oswald',Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:8px;">Community Fit</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      ${row('Why join', get('f_whyjoin'))}
+      ${row('Hopes to get out of it', get('f_hopetoget'))}
+      ${row('What makes a great community', get('f_greatcommunity'))}
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:16px 32px 4px;">
+    <div style="font-family:'Oswald',Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:8px;">Participation &amp; Skills</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      ${row('Interested in', participationChecked.length ? participationChecked.join(', ') : 'None selected')}
+      ${row('Skills offered', skillsChecked.length ? skillsChecked.join(', ') : 'None selected')}
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:16px 32px 4px;">
+    <div style="font-family:'Oswald',Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:8px;">Referral</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      ${row('How they heard about us', get('f_howheard'))}
+      ${row('Referred by a member', selectedReferred === 'yes' ? ('Yes — ' + get('f_referredby')) : 'No')}
+    </table>
+  </td></tr>
+
+  <tr><td style="padding:16px 32px 24px;">
+    <div style="background-color:#D6FBF5; border-radius:10px; padding:14px 16px; font-family:'Inter',Arial,sans-serif; font-size:12.5px; color:#00695C;">
+      ✓ This applicant has acknowledged all Club Expectations and the Final Agreement statement.
+    </div>
+  </td></tr>
+
+  <tr><td align="center" style="padding:0 32px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+      <td align="center" style="background-color:#C6FF3D; border-radius:100px;">
+        <a href="#" style="display:inline-block; padding:14px 32px; font-family:'Inter',Arial,sans-serif; font-size:14px; font-weight:700; color:#1A0530; text-decoration:none;">Review Application</a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <tr><td align="center" style="background-color:#F5F3F1; padding:18px 32px;">
+    <div style="font-family:'Inter',Arial,sans-serif; font-size:10.5px; color:#6B6058; text-align:center;">
+      © 2026 RTT Technology Inc. All rights reserved. Road Team Takeover is a registered trademark of RTT Technology Inc.
+    </div>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body></html>`;
+}
+
+renderCheckGroup('participationContainer', participationItems, selectedParticipation, 'p');
+renderCheckGroup('skillsContainer', skillsItems, selectedSkills, 's');
+</script>
+</body>
+</html>

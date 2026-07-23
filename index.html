@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D; --brand-dim:#5C7A17; --brand-light:#F0E4FF;
+    --ink:#2A0845; --surface:#3D0F63; --line:#55187F;
+    --paper:#F5F3F1; --card:#FFFFFF; --card-line:#E5E1DC;
+    --turf:#00C2A8; --turf-light:#D6FBF5; --away:#FF3D7F;
+    --text:#F3E9FF; --text-dim:#C9A8E8; --ink-text:#20180F; --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif; --body:'Inter', sans-serif; --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{ background:var(--ink); color:var(--text); padding:24px 28px; display:flex; align-items:center; gap:12px; }
+  .brandmark{ width:36px; height:36px; border-radius:10px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:14px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.1; }
+  .wordmark-top{ font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:18px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+
+  .shell{ max-width:880px; margin:0 auto; padding:36px 24px 80px; }
+
+  .hero{ margin-bottom:32px; }
+  .hero h1{ font-family:var(--display); font-size:26px; font-weight:600; margin:0 0 8px; }
+  .hero p{ margin:0; font-size:14.5px; color:var(--ink-dim); line-height:1.6; max-width:640px; }
+
+  .featured-link{
+    display:flex; align-items:center; gap:16px; background:var(--ink); color:var(--text); border-radius:16px;
+    padding:22px 24px; text-decoration:none; margin-bottom:32px; transition:transform .15s ease;
+  }
+  .featured-link:hover{ transform:translateY(-2px); }
+  .featured-link .ic{ font-size:30px; }
+  .featured-link .t{ font-family:var(--display); font-size:17px; font-weight:600; color:var(--brand); }
+  .featured-link .d{ font-size:12.5px; color:var(--text-dim); margin-top:2px; }
+
+  .section-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); margin:0 0 12px; }
+
+  .link-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:32px; }
+  .link-card{
+    display:block; background:#fff; border:1px solid var(--card-line); border-radius:14px; padding:16px 18px;
+    text-decoration:none; color:inherit; transition:border-color .15s ease;
+  }
+  .link-card:hover{ border-color:var(--brand-dim); }
+  .link-card .t{ font-family:var(--display); font-size:14.5px; font-weight:600; color:var(--ink-text); }
+  .link-card .d{ font-size:11.5px; color:var(--ink-dim); margin-top:3px; line-height:1.4; }
+  .link-card .tag{
+    display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.03em;
+    background:var(--turf-light); color:var(--turf); padding:2px 8px; border-radius:100px; margin-top:8px;
+  }
+  .link-card .tag.live{ background:var(--brand-light); color:var(--brand-dim); }
+
+  .docs-list{ background:#fff; border:1px solid var(--card-line); border-radius:14px; padding:6px 0; margin-bottom:12px; }
+  .docs-list a{
+    display:flex; justify-content:space-between; align-items:center; padding:12px 18px; text-decoration:none;
+    color:var(--ink-text); font-size:13.5px; font-weight:600; border-bottom:1px solid #F1EEEA;
+  }
+  .docs-list a:last-child{ border-bottom:none; }
+  .docs-list a span.arrow{ color:var(--ink-dim); font-weight:400; }
+
+  @media (max-width: 620px){
+    .link-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+</div>
+
+<div class="shell">
+
+  <div class="hero">
+    <h1>Project index</h1>
+    <p>Everything for the Road Team Takeover project lives in this repo — the interactive app prototype, every provider submission form, the staff review tool, and the underlying docs. This page is just a directory so nothing gets lost among the individual files.</p>
+  </div>
+
+  <a class="featured-link" href="road-team-takeover-mockup.html">
+    <span class="ic">🧭</span>
+    <div>
+      <div class="t">Open the app prototype →</div>
+      <div class="d">The full interactive mockup — Explore, Trips, Chat, Profile, Fan Club, Gear Marketplace</div>
+    </div>
+  </a>
+
+  <div class="section-label">Provider submission forms</div>
+  <div class="link-grid">
+    <a class="link-card" href="transportation-provider-form-live.html">
+      <div class="t">Transportation</div>
+      <div class="d">Shuttle/charter service listing submission</div>
+      <div class="tag live">Live credentials</div>
+    </a>
+    <a class="link-card" href="events-listing-form.html">
+      <div class="t">Events</div>
+      <div class="d">Bars, restaurants, nightlife submission</div>
+    </a>
+    <a class="link-card" href="tours-listing-form.html">
+      <div class="t">Tours</div>
+      <div class="d">Stadium and city tour submission</div>
+    </a>
+    <a class="link-card" href="photographers-listing-form.html">
+      <div class="t">Photographers</div>
+      <div class="d">Game-day photo experience submission</div>
+    </a>
+    <a class="link-card" href="tailgate-listing-form.html">
+      <div class="t">Tailgate</div>
+      <div class="d">Recurring dates, capacity, full booking model — the most complete form</div>
+    </a>
+    <a class="link-card" href="fan-club-application-form.html">
+      <div class="t">Fan Club Application</div>
+      <div class="d">Membership application for a fan club</div>
+    </a>
+  </div>
+
+  <div class="section-label">Staff &amp; provider tools</div>
+  <div class="link-grid">
+    <a class="link-card" href="admin-review.html">
+      <div class="t">Admin Review</div>
+      <div class="d">Approve/reject pending listings across every category</div>
+    </a>
+    <a class="link-card" href="business-dashboard.html">
+      <div class="t">Business Dashboard</div>
+      <div class="d">Provider-facing dashboard (UI only, not yet wired to real data)</div>
+    </a>
+  </div>
+
+  <div class="section-label">Email templates</div>
+  <div class="link-grid">
+    <a class="link-card" href="share-trip-email-template.html">
+      <div class="t">Share Trip Email</div>
+      <div class="d">"Can View" / "Can Edit" trip-sharing email</div>
+    </a>
+    <a class="link-card" href="tailgate-booking-confirmation-email.html">
+      <div class="t">Tailgate Confirmation Email</div>
+      <div class="d">Sent right after a customer books a tailgate</div>
+    </a>
+    <a class="link-card" href="tailgate-reminder-email.html">
+      <div class="t">Tailgate Reminder Email</div>
+      <div class="d">Reused for both the 48-hour and 2-hour reminders</div>
+    </a>
+    <a class="link-card" href="transportation-provider-form.html">
+      <div class="t">Transportation Form (template)</div>
+      <div class="d">Same as the live version, but with placeholder credentials — for reference</div>
+    </a>
+  </div>
+
+  <div class="section-label">Docs</div>
+  <div class="docs-list">
+    <a href="docs-road-team-takeover-prd-current-build.md">Current-build PRD (spec of what's actually built) <span class="arrow">→</span></a>
+    <a href="docs-road-team-takeover-prd.md">Original strategic roadmap PRD <span class="arrow">→</span></a>
+    <a href="docs-road-team-takeover-open-items.md">Open items / to-do list <span class="arrow">→</span></a>
+    <a href="docs-deployment-runbook-transportation-events.md">Deployment runbook <span class="arrow">→</span></a>
+    <a href="docs-road-team-takeover-build-plan.md">Build plan <span class="arrow">→</span></a>
+    <a href="docs-road-team-takeover-legal-checklist.md">Legal checklist <span class="arrow">→</span></a>
+  </div>
+
+</div>
+</body>
+</html>

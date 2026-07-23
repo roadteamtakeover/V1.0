@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{REMINDER_TIMING}} until {{EVENT_NAME}}</title>
+<!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<![endif]-->
+</head>
+<body style="margin:0; padding:0; background-color:#F5F3F1; font-family:'Inter',Arial,Helvetica,sans-serif;">
+
+  <!--
+    REUSABLE FOR BOTH SENDS — trigger this template twice per booking:
+      1) 48 hours before event start  →  {{REMINDER_TIMING}} = "48 hours"
+      2) 2 hours before event start   →  {{REMINDER_TIMING}} = "2 hours"
+    Scheduling both sends is backend work (a cron job or Supabase Edge
+    Function keyed off event_date + start_time minus the offset) — this
+    file is the content those jobs should render and send.
+  -->
+
+  <!-- Preheader (hidden, shows in inbox preview text) -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+    {{EVENT_NAME}} starts in {{REMINDER_TIMING}} — tickets to the game aren't included, so grab yours if you haven't.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F3F1;">
+    <tr>
+      <td align="center" style="padding:24px 16px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#FFFFFF; border-radius:16px; overflow:hidden;">
+
+          <!-- ===== HEADER: logo centered on dark purple ===== -->
+          <tr>
+            <td align="center" style="background-color:#2A0845; padding:28px 20px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="background-color:#C6FF3D; width:40px; height:40px; border-radius:10px; text-align:center; vertical-align:middle; font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:15px; color:#1A0530;">
+                    RT
+                  </td>
+                  <td style="padding-left:10px; text-align:left; vertical-align:middle;">
+                    <div style="font-family:'Inter',Arial,sans-serif; font-size:10px; font-weight:700; letter-spacing:.14em; color:#C9A8E8; text-transform:uppercase; line-height:1.2;">ROAD TEAM</div>
+                    <div style="font-family:'Oswald',Arial,sans-serif; font-size:18px; font-weight:700; letter-spacing:.02em; color:#C6FF3D; text-transform:uppercase; line-height:1.2;">TAKEOVER</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== COUNTDOWN BANNER ===== -->
+          <tr>
+            <td align="center" style="background-color:#C6FF3D; padding:16px 20px;">
+              <div style="font-family:'Oswald',Arial,sans-serif; font-size:15px; font-weight:600; color:#1A0530;">⏱ {{REMINDER_TIMING}} until your tailgate</div>
+            </td>
+          </tr>
+
+          <!-- ===== BODY ===== -->
+          <tr>
+            <td style="padding:32px 32px 8px;">
+              <p style="margin:0 0 18px; font-family:'Inter',Arial,sans-serif; font-size:15px; line-height:1.6; color:#20180F;">
+                Just a heads up — <strong>{{EVENT_NAME}}</strong> starts in <strong>{{REMINDER_TIMING}}</strong>, on <strong>{{EVENT_DATE}}</strong> at <strong>{{EVENT_TIME}}</strong>.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ===== IMPORTANT DISCLAIMER — GAME TICKETS NOT INCLUDED ===== -->
+          <tr>
+            <td style="padding:0 32px 20px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFF0F4; border-left:4px solid #FF3D7F; border-radius:0 10px 10px 0;">
+                <tr>
+                  <td style="padding:14px 16px;">
+                    <p style="margin:0; font-family:'Inter',Arial,sans-serif; font-size:13.5px; font-weight:700; line-height:1.5; color:#FF3D7F;">
+                      ⚠ Tickets to the game are not included in the price of this ticket.
+                    </p>
+                    <p style="margin:6px 0 0; font-family:'Inter',Arial,sans-serif; font-size:12.5px; line-height:1.5; color:#6B6058;">
+                      This booking covers the tailgate only. If you still need a ticket into the stadium, now's the time to sort that out.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== EVENT DETAILS ===== -->
+          <tr>
+            <td style="padding:0 32px 8px;">
+              <div style="font-family:'Oswald',Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:14px;">
+                Event Details
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding:8px 0; border-bottom:1px solid #F1EEEA; font-family:'Inter',Arial,sans-serif; font-size:13px; color:#6B6058; width:40%;">Location</td>
+                  <td style="padding:8px 0; border-bottom:1px solid #F1EEEA; font-family:'Inter',Arial,sans-serif; font-size:13px; color:#20180F; font-weight:600;">{{EVENT_ADDRESS}}{{EVENT_LOT_SECTION}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 0; border-bottom:1px solid #F1EEEA; font-family:'Inter',Arial,sans-serif; font-size:13px; color:#6B6058;">Duration</td>
+                  <td style="padding:8px 0; border-bottom:1px solid #F1EEEA; font-family:'Inter',Arial,sans-serif; font-size:13px; color:#20180F; font-weight:600;">{{EVENT_DURATION}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 0; border-bottom:1px solid #F1EEEA; font-family:'Inter',Arial,sans-serif; font-size:13px; color:#6B6058; vertical-align:top;">What's included</td>
+                  <td style="padding:8px 0; border-bottom:1px solid #F1EEEA; font-family:'Inter',Arial,sans-serif; font-size:13px; color:#20180F; font-weight:600;">{{WHATS_INCLUDED}}</td>
+                </tr>
+                <!-- {{AGE_RESTRICTION_ROW}}: only include this row if an age restriction was set -->
+                {{AGE_RESTRICTION_ROW}}
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== HOST CONTACT ===== -->
+          <tr>
+            <td style="padding:20px 32px 8px;">
+              <div style="font-family:'Oswald',Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:14px;">
+                Your Host
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F3F1; border-radius:10px;">
+                <tr>
+                  <td style="padding:14px 16px;">
+                    <p style="margin:0 0 4px; font-family:'Inter',Arial,sans-serif; font-size:13.5px; font-weight:700; color:#20180F;">{{HOST_NAME}}</p>
+                    <p style="margin:0; font-family:'Inter',Arial,sans-serif; font-size:12.5px; line-height:1.6; color:#6B6058;">
+                      {{HOST_PHONE}} · {{HOST_EMAIL}}
+                      <!-- {{HOST_SOCIAL_ROW}} and {{HOST_WEBSITE_ROW}}: only include if provided -->
+                      {{HOST_SOCIAL_ROW}}
+                      {{HOST_WEBSITE_ROW}}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== CTA BUTTON ===== -->
+          <tr>
+            <td align="center" style="padding:28px 32px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" style="background-color:#C6FF3D; border-radius:100px;">
+                    <a href="{{BOOKING_DETAIL_LINK}}" target="_blank" style="display:inline-block; padding:14px 32px; font-family:'Inter',Arial,sans-serif; font-size:14px; font-weight:700; color:#1A0530; text-decoration:none;">
+                      View Booking in the App
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== DIVIDER ===== -->
+          <tr><td style="border-top:1px solid #E5E1DC;"></td></tr>
+
+          <!-- ===== DISCLOSURE + OPT-OUT ===== -->
+          <tr>
+            <td style="padding:20px 32px 8px;">
+              <p style="margin:0 0 20px; font-family:'Inter',Arial,sans-serif; font-size:11.5px; line-height:1.6;">
+                <a href="{{OPT_OUT_LINK}}" style="color:#5C7A17; text-decoration:underline;">Manage your booking notifications.</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- ===== SOCIAL LINKS ===== -->
+          <tr>
+            <td align="center" style="padding:0 32px 20px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_INSTAGRAM}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">Instagram</a></td>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_X}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">X</a></td>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_FACEBOOK}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">Facebook</a></td>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_TIKTOK}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">TikTok</a></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== LEGAL FOOTER ===== -->
+          <tr>
+            <td align="center" style="background-color:#F5F3F1; padding:20px 32px 28px;">
+              <p style="margin:0 0 6px; font-family:'Inter',Arial,sans-serif; font-size:10.5px; line-height:1.6; color:#6B6058; text-align:center;">
+                © {{COPYRIGHT_YEARS}} RTT Technology Inc. All rights reserved. Road Team Takeover is a registered trademark of RTT Technology Inc.
+              </p>
+              <p style="margin:0; font-family:'Inter',Arial,sans-serif; font-size:10.5px; line-height:1.6; color:#6B6058; text-align:center;">
+                <a href="{{PRIVACY_POLICY_LINK}}" style="color:#6B6058; text-decoration:underline;">Our Privacy Policy</a>
+                &nbsp;·&nbsp;
+                <a href="{{CONTACT_US_LINK}}" style="color:#6B6058; text-decoration:underline;">Contact Us</a>
+                &nbsp;·&nbsp;
+                <a href="{{UNSUBSCRIBE_LINK}}" style="color:#6B6058; text-decoration:underline;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

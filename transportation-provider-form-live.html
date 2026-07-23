@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover — List Your Transportation Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D;
+    --brand-dim:#5C7A17;
+    --brand-light:#F0E4FF;
+    --ink:#2A0845;
+    --surface:#3D0F63;
+    --line:#55187F;
+    --paper:#F5F3F1;
+    --card:#FFFFFF;
+    --card-line:#E5E1DC;
+    --turf:#00C2A8;
+    --turf-light:#D6FBF5;
+    --away:#FF3D7F;
+    --text:#F3E9FF;
+    --text-dim:#C9A8E8;
+    --ink-text:#20180F;
+    --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{
+    background:var(--ink); color:var(--text); padding:18px 28px; display:flex; align-items:center; gap:12px;
+  }
+  .brandmark{ width:32px; height:32px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:13px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:16px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .topbar .page-title{ margin-left:14px; padding-left:14px; border-left:1px solid var(--line); font-family:var(--display); font-size:15px; font-weight:600; }
+
+  .shell{ display:flex; gap:28px; max-width:1180px; margin:0 auto; padding:28px 24px 80px; align-items:flex-start; }
+  .form-col{ flex:1; min-width:0; }
+  .preview-col{ width:360px; flex-shrink:0; position:sticky; top:28px; }
+
+  .intro{ background:#fff; border:1px solid var(--card-line); border-top:3px solid var(--brand); border-radius:14px; padding:18px 20px; margin-bottom:22px; }
+  .intro h1{ font-family:var(--display); font-size:20px; font-weight:600; margin:0 0 6px; }
+  .intro p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.5; }
+
+  .section-card{ background:#fff; border:1px solid var(--card-line); border-left:4px solid var(--ink); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .section-card.internal{ border:1.5px dashed var(--away); border-left:4px solid var(--away); background:#FFF5F8; }
+  .section-title{ font-family:var(--display); font-size:15px; font-weight:600; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .section-sub{ font-size:11.5px; color:var(--ink-dim); margin-bottom:16px; }
+  .internal-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--away); color:#fff; padding:3px 8px; border-radius:100px; }
+  .public-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--turf); color:#fff; padding:3px 8px; border-radius:100px; }
+
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px; }
+  .form-row .hint{ font-size:11px; color:var(--ink-dim); font-weight:400; text-transform:none; letter-spacing:0; margin-top:4px; }
+  .form-row input[type=text], .form-row input[type=tel], .form-row input[type=url], .form-row input[type=email], .form-row input[type=number], .form-row select, .form-row textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-family:var(--body);
+    font-size:13.5px; color:var(--ink-text); background:#fff; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{
+    outline:none; border-color:var(--brand-dim); box-shadow:0 0 0 3px rgba(198,255,61,.22);
+  }
+  .form-row textarea{ resize:vertical; min-height:60px; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .check-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .check-item{ display:flex; align-items:center; gap:9px; padding:11px 13px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; }
+  .check-item.on{ background:var(--turf-light); border-color:var(--turf); }
+  .check-box{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+  .check-item.on .check-box{ background:var(--turf); border-color:var(--turf); color:#fff; }
+
+  .radio-item{ display:flex; align-items:center; gap:9px; padding:12px 14px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; margin-bottom:8px; }
+  .radio-item.on{ background:var(--brand-light); border-color:var(--brand); }
+  .radio-dot{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); flex-shrink:0; position:relative; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .radio-item.on .radio-dot{ border-color:var(--brand-dim); background:var(--brand-dim); }
+  .radio-item .rt-name{ font-weight:700; font-size:13px; }
+  .radio-item .rt-desc{ font-size:11px; color:var(--ink-dim); margin-top:1px; }
+
+  .duration-row{ display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px solid var(--card-line); border-radius:10px; margin-bottom:10px; }
+  .duration-row.on{ border-color:var(--turf); background:var(--turf-light); }
+  .duration-row .check-box{ flex-shrink:0; }
+  .duration-row .dur-label{ width:130px; flex-shrink:0; }
+  .duration-row .dur-name{ font-weight:700; font-size:13px; }
+  .duration-row .dur-sub{ font-size:10px; color:var(--ink-dim); font-weight:600; margin-top:1px; }
+  .duration-row .dur-price{ display:flex; align-items:center; gap:6px; flex:1; }
+  .duration-row .dur-price span{ font-weight:700; color:var(--ink-dim); }
+  .duration-row input{ flex:1; padding:8px 10px; border:1.5px solid var(--card-line); border-radius:8px; font-size:13px; }
+  .duration-row input:disabled{ background:#F1EEEA; color:#B7B0A8; }
+  .hourly-min-row{
+    display:flex; align-items:center; gap:12px; padding:10px 14px; margin:-4px 0 10px 40px;
+    border-left:2px solid var(--turf); padding-left:14px;
+  }
+  .hourly-min-row label{ font-size:11.5px; font-weight:700; color:var(--ink-dim); white-space:nowrap; }
+  .hourly-min-row select{ flex:1; max-width:200px; padding:8px 10px; border:1.5px solid var(--card-line); border-radius:8px; font-size:13px; font-family:var(--body); }
+
+  /* ---- Inclusions / Not Included checkbox lists ---- */
+  #inclusionsContainer .check-item, #notIncludedContainer .check-item{ margin-bottom:8px; }
+  .other-row{ gap:10px; }
+  .other-inline-input{
+    flex:1; border:none; border-bottom:1.5px solid var(--card-line); background:transparent; padding:4px 2px;
+    font-family:var(--body); font-size:13px; color:var(--ink-text);
+  }
+  .other-inline-input:focus{ outline:none; border-bottom-color:var(--brand-dim); }
+  .remove-x{
+    width:22px; height:22px; border-radius:50%; background:#F1EEEA; color:var(--ink-dim); display:flex;
+    align-items:center; justify-content:center; font-size:11px; cursor:pointer; flex-shrink:0;
+  }
+  .add-other{ border-style:dashed; color:var(--brand-dim); font-weight:700; }
+  .add-other .check-box{ border-style:dashed; font-weight:700; }
+  .ni-subrow{
+    display:flex; align-items:center; gap:8px; margin:-2px 0 10px 30px; padding:10px 12px;
+    border-left:2px solid var(--away); background:#FFF8FA; border-radius:0 8px 8px 0; flex-wrap:wrap;
+  }
+  .ni-pill{
+    padding:6px 13px; border-radius:100px; border:1.5px solid var(--card-line); font-size:11.5px; font-weight:700;
+    cursor:pointer; color:var(--ink-dim); background:#fff;
+  }
+  .ni-pill.on{ background:var(--away); border-color:var(--away); color:#fff; }
+  .ni-price{ display:flex; align-items:center; gap:5px; flex:1; min-width:140px; }
+  .ni-price span{ font-weight:700; color:var(--ink-dim); font-size:12px; }
+  .ni-price input{ flex:1; padding:6px 9px; border:1.5px solid var(--card-line); border-radius:7px; font-size:12.5px; }
+
+  .photo-upload{
+    width:100%; height:140px; border-radius:12px; position:relative; cursor:pointer;
+    background:repeating-linear-gradient(135deg,#EDEAE5,#EDEAE5 8px,#E2DED7 8px,#E2DED7 16px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:28px; gap:6px;
+  }
+  .photo-upload.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); border:2px solid var(--brand); }
+  .photo-upload .up-label{ font-size:12px; font-weight:700; color:var(--ink-dim); }
+  .photo-upload input[type=file]{ display:none; }
+
+  .file-upload-row{ display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px dashed var(--away); border-radius:10px; background:#fff; cursor:pointer; }
+  .file-upload-row .fu-icon{ font-size:20px; }
+  .file-upload-row .fu-text{ font-weight:700; font-size:12.5px; }
+  .file-upload-row .fu-sub{ font-size:11px; color:var(--ink-dim); margin-top:2px; }
+  .file-upload-row input[type=file]{ display:none; }
+
+  .btn-submit{
+    width:100%; background:var(--brand); color:#1A0530; border:none; padding:15px; border-radius:100px;
+    font-weight:700; font-size:14px; cursor:pointer; margin-top:6px;
+  }
+  .btn-submit:disabled{ background:#DADADA; color:#8C8C8C; cursor:not-allowed; }
+
+  .confirm-banner{
+    display:none; background:var(--turf); color:#fff; border-radius:14px; padding:18px 20px; margin-bottom:18px;
+    font-family:var(--display); font-weight:600; font-size:14px;
+  }
+  .confirm-banner.show{ display:block; }
+  .confirm-banner .cb-sub{ font-family:var(--body); font-weight:400; font-size:12px; margin-top:4px; opacity:.9; }
+
+  /* ---- Live preview ---- */
+  .preview-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); margin-bottom:10px; }
+  .preview-frame{ background:var(--ink); border-radius:20px; padding:14px; }
+  .preview-inner{ background:var(--paper); border-radius:14px; overflow:hidden; min-height:120px; }
+
+  .pv-card{ margin:12px; background:#fff; border-radius:16px; overflow:hidden; border:1px solid #E3E6E8; box-shadow:0 6px 16px rgba(20,23,28,.08); }
+  .pv-photo{
+    width:100%; height:110px; position:relative; display:flex; align-items:center; justify-content:center; font-size:30px;
+    background:repeating-linear-gradient(135deg,#E9EBEC,#E9EBEC 6px,#DFE1E3 6px,#DFE1E3 12px);
+  }
+  .pv-photo.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); }
+  .pv-photo .pv-badge{ position:absolute; top:8px; left:8px; background:var(--brand); color:#1A0530; font-size:9px; font-weight:700; padding:3px 8px; border-radius:100px; }
+  .pv-body{ padding:12px 14px 14px; }
+  .pv-name{ font-family:var(--display); font-weight:600; font-size:14.5px; color:var(--ink-text); }
+  .pv-meta{ font-size:11px; color:var(--ink-dim); margin:3px 0 10px; }
+  .pv-price-row{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .pv-price-chip{ font-size:10.5px; font-weight:700; background:var(--turf-light); color:var(--turf); padding:4px 9px; border-radius:100px; }
+  .pv-incl{ font-size:10.5px; color:var(--ink-dim); line-height:1.5; }
+  .pv-incl b{ color:var(--ink-text); }
+  .pv-notincl{ font-size:10.5px; color:var(--away); line-height:1.5; margin-top:3px; }
+  .pv-notincl b{ color:var(--away); }
+  .pv-empty{ padding:30px 20px; text-align:center; font-size:12px; color:var(--ink-dim); }
+  .pv-multi-banner{
+    margin:12px 12px 0; background:var(--brand-light); border:1.5px solid var(--brand-dim); border-radius:10px;
+    padding:9px 12px; font-size:11px; font-weight:700; color:var(--brand-dim); text-align:center;
+  }
+
+  .internal-preview{ margin:14px 12px 0; background:#fff; border:1.5px dashed var(--away); border-radius:12px; padding:12px 14px; }
+  .internal-preview .ip-title{ font-size:10px; font-weight:700; text-transform:uppercase; color:var(--away); margin-bottom:8px; letter-spacing:.03em; }
+  .internal-preview .ip-row{ display:flex; justify-content:space-between; font-size:11.5px; padding:4px 0; color:var(--ink-dim); }
+  .internal-preview .ip-row b{ color:var(--ink-text); font-weight:600; }
+
+  @media (max-width: 880px){
+    .shell{ flex-direction:column; }
+    .preview-col{ width:100%; position:static; }
+    .two-col, .check-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+  <div class="page-title">List Your Transportation Service</div>
+</div>
+
+<div class="shell">
+  <div class="form-col">
+
+    <div class="intro">
+      <h1>Get your service in front of traveling fans</h1>
+      <p>Fill out the form below to apply to be listed under Transportation. Everything in the green-tagged sections shows up on your public listing exactly as entered — everything in the red-tagged section is for our records only and is never shown to customers. Applications are reviewed before going live.</p>
+    </div>
+
+    <div class="confirm-banner" id="confirmBanner">
+      <span class="cb-title">✓ Application submitted</span>
+      <div class="cb-sub">We'll review your listing(s) and reach out using your preferred contact method within 2–3 business days.</div>
+    </div>
+
+    <!-- Where this listing appears -->
+    <div class="section-card">
+      <div class="section-title">Where should this be listed? <span class="public-tag">Public</span></div>
+      <div class="section-sub">Select every tab this vehicle/service should appear under. You can select more than one.</div>
+      <div class="check-grid">
+        <div class="check-item" id="chk_airport" onclick="toggleCheck('chk_airport')"><div class="check-box"></div>Airport transportation</div>
+        <div class="check-item" id="chk_gameday" onclick="toggleCheck('chk_gameday')"><div class="check-box"></div>Gameday transportation</div>
+        <div class="check-item" id="chk_events" onclick="toggleCheck('chk_events')"><div class="check-box"></div>Event transportation</div>
+      </div>
+      <div class="hint" style="margin-top:10px;">Event transportation covers rides to/from bars, tours, tailgates, and other listings — not tied to one specific venue.</div>
+    </div>
+
+    <!-- Service type -->
+    <div class="section-card">
+      <div class="section-title">Service type <span class="public-tag">Public</span></div>
+      <div class="section-sub">Check every type you offer with this same vehicle. Selecting more than one creates a separate listing submission for each type — same details, filed individually.</div>
+      <div class="radio-item" id="rt_private" onclick="toggleServiceType('rt_private')">
+        <div class="radio-dot"></div>
+        <div><div class="rt-name">Private</div><div class="rt-desc">Exclusive vehicle booked just for the customer's group</div></div>
+      </div>
+      <div class="radio-item" id="rt_oneway" onclick="toggleServiceType('rt_oneway')">
+        <div class="radio-dot"></div>
+        <div><div class="rt-name">One-Way Shuttle</div><div class="rt-desc">Shared shuttle running a single direction, typically per-seat</div></div>
+      </div>
+      <div class="radio-item" id="rt_roundtrip" onclick="toggleServiceType('rt_roundtrip')">
+        <div class="radio-dot"></div>
+        <div><div class="rt-name">Round Trip Shuttle</div><div class="rt-desc">Shared shuttle covering both legs of the trip</div></div>
+      </div>
+      <div class="hint" id="submissionCountHint" style="margin-top:6px;"></div>
+    </div>
+
+    <!-- Vehicle photo -->
+    <div class="section-card">
+      <div class="section-title">Vehicle photo <span class="public-tag">Public</span></div>
+      <div class="section-sub">A real photo of the actual vehicle customers will ride in.</div>
+      <label class="photo-upload" id="photoUpload">
+        <span id="photoIcon">📷</span>
+        <span class="up-label" id="photoLabel">Tap to upload a photo</span>
+        <input type="file" accept="image/*" onchange="handlePhotoUpload(this)">
+      </label>
+    </div>
+
+    <!-- Capacity -->
+    <div class="section-card">
+      <div class="section-title">Capacity <span class="public-tag">Public</span></div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label>Passenger capacity</label>
+        <input type="number" id="f_capacity" placeholder="e.g. 14" min="1" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Duration & pricing -->
+    <div class="section-card">
+      <div class="section-title">Duration &amp; pricing <span class="public-tag">Public</span></div>
+      <div class="section-sub">Check every option you offer and set a price for each. At least one is required.</div>
+
+      <div class="duration-row" id="dur_oneway">
+        <div class="check-box" onclick="toggleDuration('oneway')"></div>
+        <div class="dur-label"><div class="dur-name">One-Way</div><div class="dur-sub">Point-A-To-Point-B</div></div>
+        <div class="dur-price"><span>$</span><input type="number" id="price_oneway" placeholder="0.00" disabled oninput="updatePreview()"></div>
+      </div>
+      <div class="duration-row" id="dur_roundtrip">
+        <div class="check-box" onclick="toggleDuration('roundtrip')"></div>
+        <div class="dur-label"><div class="dur-name">Round Trip</div><div class="dur-sub">Point-A-To-Point-B</div></div>
+        <div class="dur-price"><span>$</span><input type="number" id="price_roundtrip" placeholder="0.00" disabled oninput="updatePreview()"></div>
+      </div>
+      <div class="duration-row" id="dur_hourly">
+        <div class="check-box" onclick="toggleDuration('hourly')"></div>
+        <div class="dur-label"><div class="dur-name">Hourly</div></div>
+        <div class="dur-price"><span>$</span><input type="number" id="price_hourly" placeholder="0.00" disabled oninput="updatePreview()"><span style="font-weight:400;">/ hr</span></div>
+      </div>
+      <div class="hourly-min-row" id="hourlyMinRow" style="display:none;">
+        <label>Minimum hours needed</label>
+        <select id="hourly_min_hours" onchange="updatePreview()"></select>
+      </div>
+    </div>
+
+    <!-- Inclusions -->
+    <div class="section-card">
+      <div class="section-title">Additional inclusions <span class="public-tag">Public</span></div>
+      <div class="section-sub">Check everything included with this service. Use "Other" for anything not listed — up to 5.</div>
+      <div id="inclusionsContainer"></div>
+    </div>
+
+    <!-- Not included -->
+    <div class="section-card">
+      <div class="section-title">Not included <span class="public-tag">Public</span></div>
+      <div class="section-sub">Check anything customers commonly assume is included but isn't. For each, tell us whether it's mandatory or optional.</div>
+      <div id="notIncludedContainer"></div>
+    </div>
+
+    <!-- Internal / records only -->
+    <div class="section-card internal">
+      <div class="section-title">Business &amp; insurance info <span class="internal-tag">Not shown to customers</span></div>
+      <div class="section-sub">Used for our records and to contact you about this application. Never displayed publicly.</div>
+
+      <div class="two-col">
+        <div class="form-row">
+          <label>Business name</label>
+          <input type="text" id="f_bizname" placeholder="e.g. RoadReady Rentals" oninput="updatePreview()">
+        </div>
+        <div class="form-row">
+          <label>Main point of contact</label>
+          <input type="text" id="f_contactname" placeholder="e.g. Jamie Rodriguez">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Business phone number</label>
+          <input type="tel" id="f_phone" placeholder="(555) 555-5555">
+        </div>
+        <div class="form-row">
+          <label>Website</label>
+          <input type="url" id="f_website" placeholder="https://">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Preferred contact method</label>
+        <select id="f_contact">
+          <option value="">Select one</option>
+          <option>Phone</option>
+          <option>Email</option>
+          <option>Text</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Certificate of insurance</label>
+        <label class="file-upload-row" id="insuranceRow">
+          <span class="fu-icon">📄</span>
+          <div>
+            <div class="fu-text" id="insuranceText">Upload your COI</div>
+            <div class="fu-sub">Road Team Takeover, LLC must be listed as an additionally insured party</div>
+          </div>
+          <input type="file" accept=".pdf,.png,.jpg,.jpeg" onchange="handleInsuranceUpload(this)">
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitApplication()">Submit Application</button>
+  </div>
+
+  <!-- Live preview -->
+  <div class="preview-col">
+    <div class="preview-label">👁 Live preview — what customers will see</div>
+    <div class="preview-frame">
+      <div class="preview-inner" id="previewInner">
+        <div class="pv-empty">Fill out the form to see your listing take shape here.</div>
+      </div>
+    </div>
+    <div class="internal-preview">
+      <div class="ip-title">For our records only</div>
+      <div class="ip-row"><span>Business</span><b id="ip_biz">—</b></div>
+      <div class="ip-row"><span>Point of contact</span><b id="ip_contactname">—</b></div>
+      <div class="ip-row"><span>Contact method</span><b id="ip_contact">—</b></div>
+      <div class="ip-row"><span>Insurance on file</span><b id="ip_insurance">—</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SUPABASE SETUP — fill these in with your own project's values.
+     Find them in your Supabase dashboard under Project Settings > API.
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  const SUPABASE_URL = 'https://crgbyqxxrocwzaeksnfx.supabase.co';       // e.g. https://xxxxx.supabase.co
+  const SUPABASE_ANON_KEY = 'sb_publishable_Ao11tw0tPNzR3Dpna9UlUg_wu5E4ZCJ';      // the public "anon" key, safe to expose client-side
+  const supabaseClient = (SUPABASE_URL.startsWith('http'))
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+</script>
+
+<script>
+let photoUploaded = false;
+let insuranceUploaded = false;
+const SERVICE_TYPE_LABELS = {rt_private:'Private', rt_oneway:'One-Way Shuttle', rt_roundtrip:'Round Trip Shuttle'};
+let selectedServiceTypes = new Set();
+const durationState = { oneway:false, roundtrip:false, hourly:false };
+
+function toggleCheck(id){
+  document.getElementById(id).classList.toggle('on');
+  const box = document.querySelector('#' + id + ' .check-box');
+  box.textContent = document.getElementById(id).classList.contains('on') ? '✓' : '';
+  updatePreview();
+}
+
+function toggleServiceType(id){
+  const el = document.getElementById(id);
+  const dot = el.querySelector('.radio-dot');
+  if(selectedServiceTypes.has(id)){
+    selectedServiceTypes.delete(id);
+    el.classList.remove('on');
+    dot.textContent = '';
+  } else {
+    selectedServiceTypes.add(id);
+    el.classList.add('on');
+    dot.textContent = '✓';
+  }
+  const hint = document.getElementById('submissionCountHint');
+  const n = selectedServiceTypes.size;
+  hint.textContent = n > 1
+    ? `Selecting ${n} types will create ${n} separate listing submissions when you submit.`
+    : '';
+  updatePreview();
+}
+
+function toggleDuration(key){
+  durationState[key] = !durationState[key];
+  const row = document.getElementById('dur_' + key);
+  const box = row.querySelector('.check-box');
+  const input = row.querySelector('input');
+  row.classList.toggle('on', durationState[key]);
+  box.textContent = durationState[key] ? '✓' : '';
+  input.disabled = !durationState[key];
+  if(!durationState[key]) input.value = '';
+  if(key === 'hourly'){
+    document.getElementById('hourlyMinRow').style.display = durationState.hourly ? 'flex' : 'none';
+  }
+  updatePreview();
+}
+
+function populateHourlyMinOptions(){
+  const select = document.getElementById('hourly_min_hours');
+  let html = '';
+  for(let h = 1; h <= 10; h += 0.5){
+    const label = h % 1 === 0 ? `${h} hour${h === 1 ? '' : 's'}` : `${h} hours`;
+    html += `<option value="${h}">${label}</option>`;
+  }
+  select.innerHTML = html;
+}
+
+/* ---- Inclusions ---- */
+let otherIdCounter = 0;
+let inclusionItems = [
+  {id:'bottledwater', label:'Bottled Water', checked:false, removable:false},
+  {id:'wifi', label:'WiFi', checked:false, removable:false},
+  {id:'kegerator', label:'Kegerator Onboard', checked:false, removable:false},
+  {id:'phonechargers', label:'Phone Chargers', checked:false, removable:false}
+];
+
+function toggleInclusionItem(id){
+  const item = inclusionItems.find(i => i.id === id);
+  item.checked = !item.checked;
+  renderInclusions();
+}
+function addInclusionOther(){
+  if(inclusionItems.filter(i => i.removable).length >= 5) return;
+  inclusionItems.push({id:'other_inc_' + (++otherIdCounter), label:'', checked:true, removable:true});
+  renderInclusions();
+}
+function removeInclusionItem(id){
+  inclusionItems = inclusionItems.filter(i => i.id !== id);
+  renderInclusions();
+}
+function updateInclusionLabel(id, val){
+  inclusionItems.find(i => i.id === id).label = val;
+  updatePreview();
+}
+
+function renderInclusions(){
+  const container = document.getElementById('inclusionsContainer');
+  let html = inclusionItems.map(item => {
+    if(item.removable){
+      return `<div class="check-item on other-row">
+        <div class="check-box">✓</div>
+        <input type="text" class="other-inline-input" placeholder="Describe what's included" value="${item.label}" oninput="updateInclusionLabel('${item.id}', this.value)">
+        <div class="remove-x" onclick="removeInclusionItem('${item.id}')">✕</div>
+      </div>`;
+    }
+    return `<div class="check-item ${item.checked ? 'on' : ''}" onclick="toggleInclusionItem('${item.id}')"><div class="check-box">${item.checked ? '✓' : ''}</div>${item.label}</div>`;
+  }).join('');
+  const otherCount = inclusionItems.filter(i => i.removable).length;
+  if(otherCount < 5){
+    html += `<div class="check-item add-other" onclick="addInclusionOther()"><div class="check-box">+</div>Other${otherCount ? ` (${otherCount}/5)` : ''}</div>`;
+  }
+  container.innerHTML = html;
+  updatePreview();
+}
+
+/* ---- Not Included ---- */
+let notIncludedItems = [
+  {id:'gratuity', label:'Gratuity', checked:false, type:null, price:'', removable:false},
+  {id:'fuelsurcharge', label:'Fuel Surcharge', checked:false, type:null, price:'', removable:false},
+  {id:'parkingfees', label:'Parking Fees', checked:false, type:null, price:'', removable:false}
+];
+
+function toggleNotIncludedItem(id){
+  const item = notIncludedItems.find(i => i.id === id);
+  item.checked = !item.checked;
+  if(!item.checked){ item.type = null; item.price = ''; }
+  renderNotIncluded();
+}
+function setNotIncludedType(id, type){
+  notIncludedItems.find(i => i.id === id).type = type;
+  renderNotIncluded();
+}
+function setNotIncludedPrice(id, val){
+  notIncludedItems.find(i => i.id === id).price = val;
+  updatePreview();
+}
+function addNotIncludedOther(){
+  if(notIncludedItems.filter(i => i.removable).length >= 5) return;
+  notIncludedItems.push({id:'other_ni_' + (++otherIdCounter), label:'', checked:true, type:null, price:'', removable:true});
+  renderNotIncluded();
+}
+function removeNotIncludedItem(id){
+  notIncludedItems = notIncludedItems.filter(i => i.id !== id);
+  renderNotIncluded();
+}
+function updateNotIncludedLabel(id, val){
+  notIncludedItems.find(i => i.id === id).label = val;
+  updatePreview();
+}
+
+function renderNotIncluded(){
+  const container = document.getElementById('notIncludedContainer');
+  let html = notIncludedItems.map(item => {
+    let row = item.removable
+      ? `<div class="check-item on other-row">
+          <div class="check-box">✓</div>
+          <input type="text" class="other-inline-input" placeholder="Describe what's not included" value="${item.label}" oninput="updateNotIncludedLabel('${item.id}', this.value)">
+          <div class="remove-x" onclick="removeNotIncludedItem('${item.id}')">✕</div>
+        </div>`
+      : `<div class="check-item ${item.checked ? 'on' : ''}" onclick="toggleNotIncludedItem('${item.id}')"><div class="check-box">${item.checked ? '✓' : ''}</div>${item.label}</div>`;
+
+    if(item.checked){
+      row += `<div class="ni-subrow">
+        <div class="ni-pill ${item.type === 'mandatory' ? 'on' : ''}" onclick="setNotIncludedType('${item.id}','mandatory')">Mandatory</div>
+        <div class="ni-pill ${item.type === 'optional' ? 'on' : ''}" onclick="setNotIncludedType('${item.id}','optional')">Optional</div>
+        ${item.type ? `<div class="ni-price"><span>$</span><input type="number" placeholder="${item.type === 'mandatory' ? 'Required price' : 'Suggested price (optional)'}" value="${item.price}" oninput="setNotIncludedPrice('${item.id}', this.value)"></div>` : ''}
+      </div>`;
+    }
+    return row;
+  }).join('');
+  const otherCount = notIncludedItems.filter(i => i.removable).length;
+  if(otherCount < 5){
+    html += `<div class="check-item add-other" onclick="addNotIncludedOther()"><div class="check-box">+</div>Other${otherCount ? ` (${otherCount}/5)` : ''}</div>`;
+  }
+  container.innerHTML = html;
+  updatePreview();
+}
+
+let photoFile = null;
+let insuranceFile = null;
+
+function handlePhotoUpload(el){
+  if(el.files && el.files[0]){
+    photoFile = el.files[0];
+    photoUploaded = true;
+    document.getElementById('photoUpload').classList.add('filled');
+    document.getElementById('photoIcon').textContent = '✅';
+    document.getElementById('photoLabel').textContent = el.files[0].name;
+  }
+  updatePreview();
+}
+
+function handleInsuranceUpload(el){
+  if(el.files && el.files[0]){
+    insuranceFile = el.files[0];
+    insuranceUploaded = true;
+    document.getElementById('insuranceRow').style.borderStyle = 'solid';
+    document.getElementById('insuranceRow').style.borderColor = 'var(--turf)';
+    document.getElementById('insuranceText').textContent = '✓ ' + el.files[0].name;
+  }
+  updatePreview();
+}
+
+function updatePreview(){
+  const capacity = document.getElementById('f_capacity').value;
+  const bizname = document.getElementById('f_bizname').value;
+  const contact = document.getElementById('f_contact').value;
+
+  document.getElementById('ip_biz').textContent = bizname || '—';
+  document.getElementById('ip_contactname').textContent = document.getElementById('f_contactname').value || '—';
+  document.getElementById('ip_contact').textContent = contact || '—';
+  document.getElementById('ip_insurance').textContent = insuranceUploaded ? 'Uploaded ✓' : 'Not yet uploaded';
+
+  const priceChips = [];
+  if(durationState.oneway){
+    const v = document.getElementById('price_oneway').value;
+    priceChips.push(`One-Way ${v ? '$'+v : '—'}`);
+  }
+  if(durationState.roundtrip){
+    const v = document.getElementById('price_roundtrip').value;
+    priceChips.push(`Round Trip ${v ? '$'+v : '—'}`);
+  }
+  if(durationState.hourly){
+    const v = document.getElementById('price_hourly').value;
+    const minH = document.getElementById('hourly_min_hours').value;
+    const minLabel = minH ? ` (${minH}${minH == 1 ? 'hr' : 'hrs'} min)` : '';
+    priceChips.push(`Hourly ${v ? '$'+v+'/hr' : '—'}${minLabel}`);
+  }
+
+  const hasAnyContent = bizname || capacity || priceChips.length || photoUploaded || selectedServiceTypes.size;
+  const preview = document.getElementById('previewInner');
+
+  if(!hasAnyContent){
+    preview.innerHTML = '<div class="pv-empty">Fill out the form to see your listing take shape here.</div>';
+    return;
+  }
+
+  const inclusions = inclusionItems.filter(i => i.checked && i.label.trim()).map(i => i.label.trim());
+  const notIncluded = notIncludedItems.filter(i => i.checked && i.label.trim()).map(i => {
+    if(i.type === 'mandatory') return `${i.label.trim()} (required${i.price ? ', $'+i.price : ''})`;
+    if(i.type === 'optional') return `${i.label.trim()}${i.price ? ' (~$'+i.price+')' : ' (optional)'}`;
+    return i.label.trim();
+  });
+  const name = bizname || 'Your Business Name';
+  const meta = [];
+  if(document.getElementById('chk_airport').classList.contains('on')) meta.push('Airport');
+  if(document.getElementById('chk_gameday').classList.contains('on')) meta.push('Gameday');
+  if(document.getElementById('chk_events').classList.contains('on')) meta.push('Events');
+
+  const typesToShow = selectedServiceTypes.size ? [...selectedServiceTypes] : [null];
+
+  const banner = selectedServiceTypes.size > 1
+    ? `<div class="pv-multi-banner">This will create ${selectedServiceTypes.size} separate listings — one per service type below</div>`
+    : '';
+
+  const cards = typesToShow.map(typeId => {
+    const badge = typeId ? SERVICE_TYPE_LABELS[typeId] : null;
+    return `
+    <div class="pv-card">
+      <div class="pv-photo ${photoUploaded ? 'filled' : ''}">
+        ${photoUploaded ? '🚐' : '📷'}
+        ${badge ? `<span class="pv-badge">${badge}</span>` : ''}
+      </div>
+      <div class="pv-body">
+        <div class="pv-name">${name}</div>
+        <div class="pv-meta">${meta.length ? meta.join(' · ') + ' · ' : ''}${capacity ? 'Up to ' + capacity + ' passengers' : 'Capacity not set'}</div>
+        ${priceChips.length ? `<div class="pv-price-row">${priceChips.map(p => `<span class="pv-price-chip">${p}</span>`).join('')}</div>` : ''}
+        ${inclusions.length ? `<div class="pv-incl"><b>Includes:</b> ${inclusions.join(', ')}</div>` : ''}
+        ${notIncluded.length ? `<div class="pv-notincl"><b>Not included:</b> ${notIncluded.join(', ')}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  preview.innerHTML = banner + cards;
+}
+
+async function uploadFile(bucket, file){
+  const ext = file.name.split('.').pop();
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabaseClient.storage.from(bucket).upload(path, file);
+  if(error) throw new Error(`Failed to upload to ${bucket}: ${error.message}`);
+  const { data } = supabaseClient.storage.from(bucket).getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function submitApplication(){
+  const capacity = document.getElementById('f_capacity').value;
+  const bizname = document.getElementById('f_bizname').value;
+  const anyDuration = durationState.oneway || durationState.roundtrip || durationState.hourly;
+
+  if(!selectedServiceTypes.size || !capacity || !anyDuration || !bizname || !insuranceUploaded){
+    alert('Please complete: at least one service type, capacity, at least one duration/price option, business name, and insurance upload before submitting.');
+    return;
+  }
+
+  const missingMandatoryPrice = notIncludedItems.some(i => i.checked && i.type === 'mandatory' && !i.price);
+  if(missingMandatoryPrice){
+    alert('One or more items marked "Mandatory" under Not Included is missing a required price. Please add a price or mark it Optional instead.');
+    return;
+  }
+  const uncategorized = notIncludedItems.some(i => i.checked && !i.type);
+  if(uncategorized){
+    alert('Please mark every checked item under Not Included as either Mandatory or Optional.');
+    return;
+  }
+
+  if(!supabaseClient){
+    alert('This form is not connected to a database yet — SUPABASE_URL and SUPABASE_ANON_KEY need to be filled in at the top of the script before real submissions can be saved. Ask your developer to complete setup.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Uploading...';
+
+  try {
+    const photoUrl = photoFile ? await uploadFile('vehicle-photos', photoFile) : null;
+    const insuranceUrl = insuranceFile ? await uploadFile('insurance-docs', insuranceFile) : null;
+
+    const listingCategories = [];
+    if(document.getElementById('chk_airport').classList.contains('on')) listingCategories.push('Airport');
+    if(document.getElementById('chk_gameday').classList.contains('on')) listingCategories.push('Gameday');
+    if(document.getElementById('chk_events').classList.contains('on')) listingCategories.push('Events');
+
+    const inclusions = inclusionItems.filter(i => i.checked && i.label.trim()).map(i => i.label.trim());
+    const notIncluded = notIncludedItems
+      .filter(i => i.checked && i.label.trim())
+      .map(i => ({ label: i.label.trim(), type: i.type, price: i.price ? Number(i.price) : null }));
+
+    submitBtn.textContent = 'Saving...';
+
+    const submissionGroupId = crypto.randomUUID();
+    const baseRow = {
+      submission_group_id: submissionGroupId,
+      status: 'pending',
+      listing_categories: listingCategories,
+      vehicle_photo_url: photoUrl,
+      capacity: Number(capacity),
+      price_oneway: durationState.oneway ? Number(document.getElementById('price_oneway').value || 0) : null,
+      price_roundtrip: durationState.roundtrip ? Number(document.getElementById('price_roundtrip').value || 0) : null,
+      price_hourly: durationState.hourly ? Number(document.getElementById('price_hourly').value || 0) : null,
+      hourly_min_hours: durationState.hourly ? Number(document.getElementById('hourly_min_hours').value || 0) : null,
+      inclusions: inclusions,
+      not_included: notIncluded,
+      business_name: bizname,
+      contact_name: document.getElementById('f_contactname').value || null,
+      business_phone: document.getElementById('f_phone').value || null,
+      website: document.getElementById('f_website').value || null,
+      preferred_contact_method: document.getElementById('f_contact').value || null,
+      insurance_url: insuranceUrl
+    };
+
+    const rows = [...selectedServiceTypes].map(typeId => ({
+      ...baseRow,
+      service_type: SERVICE_TYPE_LABELS[typeId]
+    }));
+
+    const { error: insertError } = await supabaseClient.from('transportation_listings').insert(rows);
+    if(insertError) throw new Error(insertError.message);
+
+    const n = rows.length;
+    const banner = document.getElementById('confirmBanner');
+    banner.querySelector('.cb-title') && (banner.querySelector('.cb-title').textContent = n > 1 ? `✓ ${n} applications submitted` : '✓ Application submitted');
+    banner.classList.add('show');
+    submitBtn.textContent = n > 1 ? `${n} Applications Submitted ✓` : 'Application Submitted ✓';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+  } catch(err) {
+    alert('Something went wrong submitting your application: ' + err.message + '\n\nYour information was not lost — please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+}
+
+populateHourlyMinOptions();
+renderInclusions();
+renderNotIncluded();
+</script>
+</body>
+</html>

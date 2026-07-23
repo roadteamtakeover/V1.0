@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover — List Your Event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D;
+    --brand-dim:#5C7A17;
+    --brand-light:#F0E4FF;
+    --ink:#2A0845;
+    --surface:#3D0F63;
+    --line:#55187F;
+    --paper:#F5F3F1;
+    --card:#FFFFFF;
+    --card-line:#E5E1DC;
+    --turf:#00C2A8;
+    --turf-light:#D6FBF5;
+    --away:#FF3D7F;
+    --text:#F3E9FF;
+    --text-dim:#C9A8E8;
+    --ink-text:#20180F;
+    --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{ background:var(--ink); color:var(--text); padding:18px 28px; display:flex; align-items:center; gap:12px; }
+  .brandmark{ width:32px; height:32px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:13px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:16px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .topbar .page-title{ margin-left:14px; padding-left:14px; border-left:1px solid var(--line); font-family:var(--display); font-size:15px; font-weight:600; }
+
+  .shell{ display:flex; gap:28px; max-width:1180px; margin:0 auto; padding:28px 24px 80px; align-items:flex-start; }
+  .form-col{ flex:1; min-width:0; }
+  .preview-col{ width:360px; flex-shrink:0; position:sticky; top:28px; }
+
+  .intro{ background:#fff; border:1px solid var(--card-line); border-top:3px solid var(--brand); border-radius:14px; padding:18px 20px; margin-bottom:22px; }
+  .intro h1{ font-family:var(--display); font-size:20px; font-weight:600; margin:0 0 6px; }
+  .intro p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.5; }
+
+  .section-card{ background:#fff; border:1px solid var(--card-line); border-left:4px solid var(--ink); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .section-card.internal{ border:1.5px dashed var(--away); border-left:4px solid var(--away); background:#FFF5F8; }
+  .section-title{ font-family:var(--display); font-size:15px; font-weight:600; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .section-sub{ font-size:11.5px; color:var(--ink-dim); margin-bottom:16px; }
+  .internal-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--away); color:#fff; padding:3px 8px; border-radius:100px; }
+  .public-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--turf); color:#fff; padding:3px 8px; border-radius:100px; }
+
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px; }
+  .form-row .hint{ font-size:11px; color:var(--ink-dim); font-weight:400; text-transform:none; letter-spacing:0; margin-top:4px; }
+  .form-row input[type=text], .form-row input[type=tel], .form-row input[type=url], .form-row input[type=email], .form-row input[type=number], .form-row input[type=date], .form-row input[type=time], .form-row select, .form-row textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-family:var(--body);
+    font-size:13.5px; color:var(--ink-text); background:#fff; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{
+    outline:none; border-color:var(--brand-dim); box-shadow:0 0 0 3px rgba(198,255,61,.22);
+  }
+  .form-row textarea{ resize:vertical; min-height:56px; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .radio-item{ display:flex; align-items:center; gap:9px; padding:12px 14px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; margin-bottom:8px; }
+  .radio-item.on{ background:var(--brand-light); border-color:var(--brand); }
+  .radio-dot{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .radio-item.on .radio-dot{ border-color:var(--brand-dim); background:var(--brand-dim); }
+  .radio-item .rt-name{ font-weight:700; font-size:13px; }
+
+  .check-item{ display:flex; align-items:center; gap:9px; padding:11px 13px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; margin-bottom:8px; }
+  .check-item.on{ background:var(--turf-light); border-color:var(--turf); }
+  .check-box{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+  .check-item.on .check-box{ background:var(--turf); border-color:var(--turf); color:#fff; }
+
+  .specifics-box{
+    margin:-2px 0 12px 30px; padding:10px 12px; border-left:2px solid var(--turf); background:#F4FBF8; border-radius:0 8px 8px 0;
+  }
+  .specifics-box label{ font-size:10.5px; font-weight:700; color:var(--turf); text-transform:uppercase; letter-spacing:.03em; margin-bottom:5px; display:block; }
+  .specifics-box input, .specifics-box select{
+    width:100%; padding:8px 10px; border:1.5px solid var(--card-line); border-radius:8px; font-size:12.5px; font-family:var(--body);
+  }
+  .specifics-two{ display:flex; gap:8px; }
+  .specifics-two > div{ flex:1; }
+
+  .quantity-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .quantity-pill{
+    padding:9px 16px; border-radius:100px; border:1.5px solid var(--card-line); font-size:12.5px; font-weight:700;
+    cursor:pointer; color:var(--ink-dim); background:#fff;
+  }
+  .quantity-pill.on{ background:var(--ink); border-color:var(--ink); color:var(--text); }
+
+  .photo-upload{
+    width:100%; height:140px; border-radius:12px; position:relative; cursor:pointer;
+    background:repeating-linear-gradient(135deg,#EDEAE5,#EDEAE5 8px,#E2DED7 8px,#E2DED7 16px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:28px; gap:6px;
+  }
+  .photo-upload.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); border:2px solid var(--brand); }
+  .photo-upload .up-label{ font-size:12px; font-weight:700; color:var(--ink-dim); }
+  .photo-upload input[type=file]{ display:none; }
+
+  .file-upload-row{ display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px dashed var(--away); border-radius:10px; background:#fff; cursor:pointer; }
+  .file-upload-row .fu-icon{ font-size:20px; }
+  .file-upload-row .fu-text{ font-weight:700; font-size:12.5px; }
+  .file-upload-row .fu-sub{ font-size:11px; color:var(--ink-dim); margin-top:2px; }
+  .file-upload-row input[type=file]{ display:none; }
+
+  .btn-submit{
+    width:100%; background:var(--brand); color:#1A0530; border:none; padding:15px; border-radius:100px;
+    font-weight:700; font-size:14px; cursor:pointer; margin-top:6px;
+  }
+  .btn-submit:disabled{ background:#DADADA; color:#8C8C8C; cursor:not-allowed; }
+
+  .confirm-banner{
+    display:none; background:var(--turf); color:#fff; border-radius:14px; padding:18px 20px; margin-bottom:18px;
+    font-family:var(--display); font-weight:600; font-size:14px;
+  }
+  .confirm-banner.show{ display:block; }
+  .confirm-banner .cb-sub{ font-family:var(--body); font-weight:400; font-size:12px; margin-top:4px; opacity:.9; }
+
+  /* ---- Live preview ---- */
+  .preview-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); margin-bottom:10px; }
+  .preview-frame{ background:var(--ink); border-radius:20px; padding:14px; }
+  .preview-inner{ background:var(--paper); border-radius:14px; overflow:hidden; min-height:120px; }
+
+  .pv-card{ margin:12px; background:#fff; border-radius:16px; overflow:hidden; border:1px solid #E3E6E8; box-shadow:0 6px 16px rgba(20,23,28,.08); }
+  .pv-photo{
+    width:100%; height:120px; position:relative; display:flex; align-items:center; justify-content:center; font-size:30px;
+    background:repeating-linear-gradient(135deg,#E9EBEC,#E9EBEC 6px,#DFE1E3 6px,#DFE1E3 12px);
+  }
+  .pv-photo.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); }
+  .pv-photo .pv-badge{ position:absolute; top:8px; left:8px; background:var(--brand); color:#1A0530; font-size:9px; font-weight:700; padding:3px 8px; border-radius:100px; }
+  .pv-body{ padding:12px 14px 14px; }
+  .pv-title{ font-family:var(--display); font-weight:600; font-size:15px; color:var(--ink-text); }
+  .pv-venue{ font-size:11.5px; color:var(--ink-dim); font-weight:600; margin-top:1px; }
+  .pv-meta{ font-size:11px; color:var(--ink-dim); margin:4px 0 10px; }
+  .pv-tag-row{ display:flex; gap:6px; flex-wrap:wrap; }
+  .pv-tag{ font-size:10px; font-weight:700; background:var(--turf-light); color:var(--turf); padding:4px 9px; border-radius:100px; }
+  .pv-tag.fan{ background:var(--brand-light); color:var(--brand-dim); }
+  .pv-empty{ padding:30px 20px; text-align:center; font-size:12px; color:var(--ink-dim); }
+
+  .internal-preview{ margin:14px 12px 0; background:#fff; border:1.5px dashed var(--away); border-radius:12px; padding:12px 14px; }
+  .internal-preview .ip-title{ font-size:10px; font-weight:700; text-transform:uppercase; color:var(--away); margin-bottom:8px; letter-spacing:.03em; }
+  .internal-preview .ip-row{ display:flex; justify-content:space-between; font-size:11.5px; padding:4px 0; color:var(--ink-dim); }
+  .internal-preview .ip-row b{ color:var(--ink-text); font-weight:600; }
+
+  @media (max-width: 880px){
+    .shell{ flex-direction:column; }
+    .preview-col{ width:100%; position:static; }
+    .two-col{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+  <div class="page-title">List Your Event</div>
+</div>
+
+<div class="shell">
+  <div class="form-col">
+
+    <div class="intro">
+      <h1>Get your event in front of traveling fans</h1>
+      <p>This form is for a specific, one-time dated event at your venue. Everything in the green-tagged sections shows up on your public listing exactly as entered — everything in the red-tagged section is for our records only. Applications are reviewed before going live.</p>
+    </div>
+
+    <div class="confirm-banner" id="confirmBanner">
+      <span class="cb-title">✓ Application submitted</span>
+      <div class="cb-sub">We'll review your event and reach out using the contact info below within 2–3 business days.</div>
+    </div>
+
+    <!-- Basics -->
+    <div class="section-card">
+      <div class="section-title">Event basics <span class="public-tag">Public</span></div>
+      <div class="form-row">
+        <label>Event title</label>
+        <input type="text" id="f_title" placeholder="e.g. Away Fan Takeover — Browns @ Steelers" oninput="updatePreview()">
+      </div>
+      <div class="form-row">
+        <label>Venue name</label>
+        <input type="text" id="f_venue" placeholder="e.g. Muddy Creek Sports Bar" oninput="updatePreview()">
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Date of event</label>
+          <input type="date" id="f_date" oninput="updatePreview()">
+        </div>
+        <div class="form-row">
+          <label>Start time</label>
+          <input type="time" id="f_time" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Address</label>
+        <input type="text" id="f_address" placeholder="Street, City, State" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div class="section-card">
+      <div class="section-title">Category <span class="public-tag">Public</span></div>
+      <div class="section-sub">Which Explore tab should this appear under?</div>
+      <div class="radio-item" id="cat_bar" onclick="selectCategory('cat_bar')"><div class="radio-dot"></div><div class="rt-name">Bar</div></div>
+      <div class="radio-item" id="cat_restaurant" onclick="selectCategory('cat_restaurant')"><div class="radio-dot"></div><div class="rt-name">Restaurant</div></div>
+      <div class="radio-item" id="cat_nightlife" onclick="selectCategory('cat_nightlife')"><div class="radio-dot"></div><div class="rt-name">Nightlife</div></div>
+    </div>
+
+    <!-- Photo -->
+    <div class="section-card">
+      <div class="section-title">Event / venue photo <span class="public-tag">Public</span></div>
+      <label class="photo-upload" id="photoUpload">
+        <span id="photoIcon">📷</span>
+        <span class="up-label" id="photoLabel">Tap to upload a photo</span>
+        <input type="file" accept="image/*" onchange="handlePhotoUpload(this)">
+      </label>
+    </div>
+
+    <!-- Food / Drink -->
+    <div class="section-card">
+      <div class="section-title">Food &amp; drink <span class="public-tag">Public</span></div>
+      <div class="check-item" id="chk_food" onclick="toggleSimpleCheck('chk_food')"><div class="check-box"></div>Food discounts or specials</div>
+      <div class="specifics-box" id="specifics_food" style="display:none;">
+        <label>What's offered</label>
+        <input type="text" id="spec_food" placeholder="e.g. 20% off appetizers for away fans" oninput="updatePreview()">
+      </div>
+      <div class="check-item" id="chk_drink" onclick="toggleSimpleCheck('chk_drink')"><div class="check-box"></div>Drink discounts or specials</div>
+      <div class="specifics-box" id="specifics_drink" style="display:none;">
+        <label>What's offered</label>
+        <input type="text" id="spec_drink" placeholder="e.g. $2 off draft beer all game" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- TVs -->
+    <div class="section-card">
+      <div class="section-title">TVs showing games <span class="public-tag">Public</span></div>
+      <div class="form-row">
+        <label>How many TVs</label>
+        <div class="quantity-row" id="tvQuantityRow">
+          <div class="quantity-pill" data-val="None" onclick="selectQuantity('tvQuantityRow','tvQuantity',this)">None</div>
+          <div class="quantity-pill" data-val="A few" onclick="selectQuantity('tvQuantityRow','tvQuantity',this)">A few</div>
+          <div class="quantity-pill" data-val="A lot" onclick="selectQuantity('tvQuantityRow','tvQuantity',this)">A lot</div>
+          <div class="quantity-pill" data-val="A ton" onclick="selectQuantity('tvQuantityRow','tvQuantity',this)">A ton</div>
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label>TV audio</label>
+        <div class="quantity-row" id="tvAudioRow">
+          <div class="quantity-pill" data-val="On" onclick="selectQuantity('tvAudioRow','tvAudio',this)">On</div>
+          <div class="quantity-pill" data-val="Off" onclick="selectQuantity('tvAudioRow','tvAudio',this)">Off</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Raffles / Giveaways / Auctions -->
+    <div class="section-card">
+      <div class="section-title">Raffles, giveaways &amp; auctions <span class="public-tag">Public</span></div>
+      <div class="check-item" id="chk_raffle" onclick="toggleSimpleCheck('chk_raffle')"><div class="check-box"></div>Raffles</div>
+      <div class="specifics-box" id="specifics_raffle" style="display:none;">
+        <label>Specifics (required)</label>
+        <input type="text" id="spec_raffle" placeholder="e.g. Win a signed jersey, $5/ticket" oninput="updatePreview()">
+      </div>
+      <div class="check-item" id="chk_giveaway" onclick="toggleSimpleCheck('chk_giveaway')"><div class="check-box"></div>Giveaways</div>
+      <div class="specifics-box" id="specifics_giveaway" style="display:none;">
+        <label>Specifics (required)</label>
+        <input type="text" id="spec_giveaway" placeholder="e.g. Free koozies to first 50 away fans" oninput="updatePreview()">
+      </div>
+      <div class="check-item" id="chk_auction" onclick="toggleSimpleCheck('chk_auction')"><div class="check-box"></div>Auctions</div>
+      <div class="specifics-box" id="specifics_auction" style="display:none;">
+        <label>Specifics (required)</label>
+        <input type="text" id="spec_auction" placeholder="e.g. Silent auction for local charity" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Seating -->
+    <div class="section-card">
+      <div class="section-title">Seating <span class="public-tag">Public</span></div>
+      <div class="section-sub">Check every type available — most venues have more than one.</div>
+      <div class="check-item" id="seat_bar" onclick="toggleSimpleCheck('seat_bar')"><div class="check-box"></div>Bar</div>
+      <div class="check-item" id="seat_dining" onclick="toggleSimpleCheck('seat_dining')"><div class="check-box"></div>Dining room</div>
+      <div class="check-item" id="seat_patio" onclick="toggleSimpleCheck('seat_patio')"><div class="check-box"></div>Patio</div>
+      <div class="check-item" id="seat_other" onclick="toggleSimpleCheck('seat_other')"><div class="check-box"></div>Other</div>
+      <div class="specifics-box" id="specifics_seat_other" style="display:none;">
+        <label>Specifics (required)</label>
+        <input type="text" id="spec_seat_other" placeholder="e.g. Rooftop deck" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Cover charge / Presale -->
+    <div class="section-card">
+      <div class="section-title">Cover charge &amp; presale tickets <span class="public-tag">Public</span></div>
+      <div class="check-item" id="chk_cover" onclick="toggleSimpleCheck('chk_cover')"><div class="check-box"></div>Cover charge</div>
+      <div class="specifics-box" id="specifics_cover" style="display:none;">
+        <label>Specifics (required)</label>
+        <input type="text" id="spec_cover" placeholder="e.g. $10 at the door after 7pm" oninput="updatePreview()">
+      </div>
+      <div class="check-item" id="chk_presale" onclick="toggleSimpleCheck('chk_presale')"><div class="check-box"></div>Presale tickets</div>
+      <div class="specifics-box" id="specifics_presale" style="display:none;">
+        <label>Price per person (required)</label>
+        <input type="number" id="spec_presale_price" placeholder="0.00" step="0.01" oninput="updatePreview()">
+        <label style="margin-top:10px;">What's included for that price (required)</label>
+        <input type="text" id="spec_presale_incl" placeholder="e.g. Entry + 2 drink tickets + buffet" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Famous for -->
+    <div class="section-card">
+      <div class="section-title">Famous for <span class="public-tag">Public</span></div>
+      <div class="check-item" id="chk_famous" onclick="toggleSimpleCheck('chk_famous')"><div class="check-box"></div>We're famous for something specific</div>
+      <div class="specifics-box" id="specifics_famous" style="display:none;">
+        <label>Specifics (required)</label>
+        <input type="text" id="spec_famous" placeholder="e.g. Best wings in the city, 20 beers on tap" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Fanbase affiliation -->
+    <div class="section-card">
+      <div class="section-title">Fanbase affiliation <span class="public-tag">Public</span></div>
+      <div class="check-item" id="chk_fanbase" onclick="toggleSimpleCheck('chk_fanbase')"><div class="check-box"></div>Affiliated with a specific NFL fanbase</div>
+      <div class="specifics-box" id="specifics_fanbase" style="display:none;">
+        <label>Team (required)</label>
+        <select id="spec_fanbase_team" onchange="updatePreview()">
+          <option value="">Select a team</option>
+          <option value="None">None</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Internal / records only -->
+    <div class="section-card internal">
+      <div class="section-title">Contact info <span class="internal-tag">Not shown to customers</span></div>
+      <div class="section-sub">Used for our records and to contact you about this application. Never displayed publicly.</div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Contact name</label>
+          <input type="text" id="f_contactname" placeholder="e.g. Jamie Rodriguez">
+        </div>
+        <div class="form-row">
+          <label>Phone number</label>
+          <input type="tel" id="f_phone" placeholder="(555) 555-5555">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="f_email" placeholder="you@venue.com">
+        </div>
+        <div class="form-row">
+          <label>Website</label>
+          <input type="url" id="f_website" placeholder="https://">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Certificate of insurance</label>
+        <label class="file-upload-row" id="coiRow">
+          <span class="fu-icon">📄</span>
+          <div>
+            <div class="fu-text" id="coiText">Upload your COI</div>
+            <div class="fu-sub">A copy of your current certificate of insurance</div>
+          </div>
+          <input type="file" accept=".pdf,.png,.jpg,.jpeg" onchange="handleCoiUpload(this)">
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitApplication()">Submit Application</button>
+  </div>
+
+  <!-- Live preview -->
+  <div class="preview-col">
+    <div class="preview-label">👁 Live preview — what customers will see</div>
+    <div class="preview-frame">
+      <div class="preview-inner" id="previewInner">
+        <div class="pv-empty">Fill out the form to see your listing take shape here.</div>
+      </div>
+    </div>
+    <div class="internal-preview">
+      <div class="ip-title">For our records only</div>
+      <div class="ip-row"><span>Contact</span><b id="ip_contact">—</b></div>
+      <div class="ip-row"><span>Phone</span><b id="ip_phone">—</b></div>
+      <div class="ip-row"><span>Email</span><b id="ip_email">—</b></div>
+      <div class="ip-row"><span>Insurance on file</span><b id="ip_insurance">—</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SUPABASE SETUP — fill these in with your own project's values.
+     Find them in your Supabase dashboard under Project Settings > API.
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';       // e.g. https://xxxxx.supabase.co
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';      // the public "anon" key, safe to expose client-side
+  const supabaseClient = (SUPABASE_URL.startsWith('http'))
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+</script>
+
+<script>
+const NFL_TEAMS = [
+  "Arizona Cardinals","Atlanta Falcons","Baltimore Ravens","Buffalo Bills","Carolina Panthers",
+  "Chicago Bears","Cincinnati Bengals","Cleveland Browns","Dallas Cowboys","Denver Broncos",
+  "Detroit Lions","Green Bay Packers","Houston Texans","Indianapolis Colts","Jacksonville Jaguars",
+  "Kansas City Chiefs","Las Vegas Raiders","Los Angeles Chargers","Los Angeles Rams","Miami Dolphins",
+  "Minnesota Vikings","New England Patriots","New Orleans Saints","New York Giants","New York Jets",
+  "Philadelphia Eagles","Pittsburgh Steelers","San Francisco 49ers","Seattle Seahawks",
+  "Tampa Bay Buccaneers","Tennessee Titans","Washington Commanders"
+];
+
+let photoUploaded = false;
+let coiUploaded = false;
+let selectedCategory = null;
+const simpleChecks = {};
+const quantities = { tvQuantity: null, tvAudio: null };
+
+function populateTeamDropdown(){
+  const select = document.getElementById('spec_fanbase_team');
+  NFL_TEAMS.forEach(team => {
+    const opt = document.createElement('option');
+    opt.value = team;
+    opt.textContent = team;
+    select.appendChild(opt);
+  });
+}
+
+function selectCategory(id){
+  ['cat_bar','cat_restaurant','cat_nightlife'].forEach(c => document.getElementById(c).classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  selectedCategory = {cat_bar:'Bar', cat_restaurant:'Restaurant', cat_nightlife:'Nightlife'}[id];
+  updatePreview();
+}
+
+function selectQuantity(rowId, key, el){
+  document.querySelectorAll('#' + rowId + ' .quantity-pill').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  quantities[key] = el.dataset.val;
+  updatePreview();
+}
+
+function toggleSimpleCheck(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('on');
+  const on = el.classList.contains('on');
+  simpleChecks[id] = on;
+  const box = el.querySelector('.check-box');
+  box.textContent = on ? '✓' : '';
+  const specifics = document.getElementById('specifics_' + id.replace(/^chk_/, ''));
+  if(specifics) specifics.style.display = on ? 'block' : 'none';
+  updatePreview();
+}
+
+let photoFile = null;
+let coiFile = null;
+
+function handlePhotoUpload(el){
+  if(el.files && el.files[0]){
+    photoFile = el.files[0];
+    photoUploaded = true;
+    document.getElementById('photoUpload').classList.add('filled');
+    document.getElementById('photoIcon').textContent = '✅';
+    document.getElementById('photoLabel').textContent = el.files[0].name;
+  }
+  updatePreview();
+}
+
+function handleCoiUpload(el){
+  if(el.files && el.files[0]){
+    coiFile = el.files[0];
+    coiUploaded = true;
+    document.getElementById('coiRow').style.borderStyle = 'solid';
+    document.getElementById('coiRow').style.borderColor = 'var(--turf)';
+    document.getElementById('coiText').textContent = '✓ ' + el.files[0].name;
+  }
+  updatePreview();
+}
+
+function updatePreview(){
+  const title = document.getElementById('f_title').value;
+  const venue = document.getElementById('f_venue').value;
+  const date = document.getElementById('f_date').value;
+  const time = document.getElementById('f_time').value;
+  const address = document.getElementById('f_address').value;
+
+  document.getElementById('ip_contact').textContent = document.getElementById('f_contactname').value || '—';
+  document.getElementById('ip_phone').textContent = document.getElementById('f_phone').value || '—';
+  document.getElementById('ip_email').textContent = document.getElementById('f_email').value || '—';
+  document.getElementById('ip_insurance').textContent = coiUploaded ? 'Uploaded ✓' : 'Not yet uploaded';
+
+  const hasContent = title || venue || selectedCategory || photoUploaded;
+  const preview = document.getElementById('previewInner');
+  if(!hasContent){
+    preview.innerHTML = '<div class="pv-empty">Fill out the form to see your listing take shape here.</div>';
+    return;
+  }
+
+  const tags = [];
+  if(quantities.tvQuantity && quantities.tvQuantity !== 'None') tags.push(`📺 ${quantities.tvQuantity} of TVs`);
+  if(quantities.tvAudio) tags.push(`🔊 Audio ${quantities.tvAudio}`);
+  if(simpleChecks.chk_food) tags.push(`🍽️ ${document.getElementById('spec_food').value || 'Food specials'}`);
+  if(simpleChecks.chk_drink) tags.push(`🍺 ${document.getElementById('spec_drink').value || 'Drink specials'}`);
+  if(simpleChecks.chk_raffle) tags.push(`🎟️ Raffle: ${document.getElementById('spec_raffle').value || '—'}`);
+  if(simpleChecks.chk_giveaway) tags.push(`🎁 Giveaway: ${document.getElementById('spec_giveaway').value || '—'}`);
+  if(simpleChecks.chk_auction) tags.push(`🔨 Auction: ${document.getElementById('spec_auction').value || '—'}`);
+  const seating = [];
+  if(simpleChecks.seat_bar) seating.push('Bar');
+  if(simpleChecks.seat_dining) seating.push('Dining room');
+  if(simpleChecks.seat_patio) seating.push('Patio');
+  if(simpleChecks.seat_other) seating.push(document.getElementById('spec_seat_other').value || 'Other');
+  if(seating.length) tags.push(`🪑 ${seating.join(', ')}`);
+  if(simpleChecks.chk_cover) tags.push(`🚪 Cover: ${document.getElementById('spec_cover').value || '—'}`);
+  if(simpleChecks.chk_presale){
+    const price = document.getElementById('spec_presale_price').value;
+    tags.push(`🎫 Presale ${price ? '$'+price+'/person' : '—'}`);
+  }
+  if(simpleChecks.chk_famous) tags.push(`⭐ Famous for: ${document.getElementById('spec_famous').value || '—'}`);
+
+  const fanValue = document.getElementById('spec_fanbase_team').value;
+  const fanTag = simpleChecks.chk_fanbase && fanValue && fanValue !== 'None'
+    ? `<span class="pv-tag fan">🏈 ${fanValue} fans welcome</span>` : '';
+
+  const metaParts = [];
+  if(selectedCategory) metaParts.push(selectedCategory);
+  if(date) metaParts.push(new Date(date + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric'}));
+  if(time){
+    let [h,m] = time.split(':').map(Number);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if(h === 0) h = 12;
+    metaParts.push(`${h}:${String(m).padStart(2,'0')} ${ampm}`);
+  }
+  if(address) metaParts.push(address);
+
+  preview.innerHTML = `
+    <div class="pv-card">
+      <div class="pv-photo ${photoUploaded ? 'filled' : ''}">
+        ${photoUploaded ? '🍻' : '📷'}
+      </div>
+      <div class="pv-body">
+        <div class="pv-title">${title || 'Your Event Title'}</div>
+        <div class="pv-venue">${venue || 'Venue Name'}</div>
+        <div class="pv-meta">${metaParts.join(' · ') || 'Category · Date · Time · Address'}</div>
+        <div class="pv-tag-row">
+          ${tags.map(t => `<span class="pv-tag">${t}</span>`).join('')}
+          ${fanTag}
+        </div>
+      </div>
+    </div>`;
+}
+
+async function uploadFile(bucket, file){
+  const ext = file.name.split('.').pop();
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabaseClient.storage.from(bucket).upload(path, file);
+  if(error) throw new Error(`Failed to upload to ${bucket}: ${error.message}`);
+  const { data } = supabaseClient.storage.from(bucket).getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function submitApplication(){
+  const title = document.getElementById('f_title').value;
+  const venue = document.getElementById('f_venue').value;
+  const date = document.getElementById('f_date').value;
+  const time = document.getElementById('f_time').value;
+  const address = document.getElementById('f_address').value;
+  const contactName = document.getElementById('f_contactname').value;
+
+  if(!title || !venue || !selectedCategory || !date || !time || !address || !contactName || !coiUploaded){
+    alert('Please complete: event title, venue name, category, date, start time, address, contact name, and insurance upload before submitting.');
+    return;
+  }
+
+  const requiredSpecifics = [
+    ['chk_food','spec_food'], ['chk_drink','spec_drink'],
+    ['chk_raffle','spec_raffle'], ['chk_giveaway','spec_giveaway'], ['chk_auction','spec_auction'],
+    ['seat_other','spec_seat_other'], ['chk_cover','spec_cover'], ['chk_famous','spec_famous']
+  ];
+  for(const [checkId, specId] of requiredSpecifics){
+    if(simpleChecks[checkId] && !document.getElementById(specId).value.trim()){
+      alert('Please add specifics for everything you\'ve checked — one is still blank.');
+      return;
+    }
+  }
+  if(simpleChecks.chk_presale){
+    if(!document.getElementById('spec_presale_price').value || !document.getElementById('spec_presale_incl').value.trim()){
+      alert('Presale tickets need both a price per person and what\'s included.');
+      return;
+    }
+  }
+  if(simpleChecks.chk_fanbase && !document.getElementById('spec_fanbase_team').value){
+    alert('Please select which team\'s fanbase this event is affiliated with (or choose None).');
+    return;
+  }
+
+  if(!supabaseClient){
+    alert('This form is not connected to a database yet — SUPABASE_URL and SUPABASE_ANON_KEY need to be filled in at the top of the script before real submissions can be saved. Ask your developer to complete setup.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Uploading...';
+
+  try {
+    const photoUrl = photoFile ? await uploadFile('event-photos', photoFile) : null;
+    const coiUrl = coiFile ? await uploadFile('event-coi-docs', coiFile) : null;
+
+    submitBtn.textContent = 'Saving...';
+
+    const seating = [];
+    if(simpleChecks.seat_bar) seating.push('Bar');
+    if(simpleChecks.seat_dining) seating.push('Dining room');
+    if(simpleChecks.seat_patio) seating.push('Patio');
+    if(simpleChecks.seat_other) seating.push(document.getElementById('spec_seat_other').value.trim());
+
+    const row = {
+      status: 'pending',
+      event_title: title,
+      venue_name: venue,
+      category: selectedCategory,
+      event_photo_url: photoUrl,
+      event_date: date,
+      start_time: time,
+      address: address,
+      food_specials: !!simpleChecks.chk_food,
+      food_specials_detail: simpleChecks.chk_food ? document.getElementById('spec_food').value.trim() : null,
+      drink_specials: !!simpleChecks.chk_drink,
+      drink_specials_detail: simpleChecks.chk_drink ? document.getElementById('spec_drink').value.trim() : null,
+      tv_quantity: quantities.tvQuantity,
+      tv_audio: quantities.tvAudio,
+      raffle: !!simpleChecks.chk_raffle,
+      raffle_detail: simpleChecks.chk_raffle ? document.getElementById('spec_raffle').value.trim() : null,
+      giveaway: !!simpleChecks.chk_giveaway,
+      giveaway_detail: simpleChecks.chk_giveaway ? document.getElementById('spec_giveaway').value.trim() : null,
+      auction: !!simpleChecks.chk_auction,
+      auction_detail: simpleChecks.chk_auction ? document.getElementById('spec_auction').value.trim() : null,
+      seating: seating,
+      cover_charge: !!simpleChecks.chk_cover,
+      cover_charge_detail: simpleChecks.chk_cover ? document.getElementById('spec_cover').value.trim() : null,
+      presale_tickets: !!simpleChecks.chk_presale,
+      presale_price: simpleChecks.chk_presale ? Number(document.getElementById('spec_presale_price').value) : null,
+      presale_includes: simpleChecks.chk_presale ? document.getElementById('spec_presale_incl').value.trim() : null,
+      famous_for: !!simpleChecks.chk_famous,
+      famous_for_detail: simpleChecks.chk_famous ? document.getElementById('spec_famous').value.trim() : null,
+      fanbase_team: simpleChecks.chk_fanbase ? document.getElementById('spec_fanbase_team').value : null,
+      contact_name: contactName,
+      business_phone: document.getElementById('f_phone').value || null,
+      business_email: document.getElementById('f_email').value || null,
+      website: document.getElementById('f_website').value || null,
+      coi_url: coiUrl
+    };
+
+    const { error: insertError } = await supabaseClient.from('event_listings').insert([row]);
+    if(insertError) throw new Error(insertError.message);
+
+    const banner = document.getElementById('confirmBanner');
+    banner.classList.add('show');
+    submitBtn.textContent = 'Application Submitted ✓';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+  } catch(err) {
+    alert('Something went wrong submitting your application: ' + err.message + '\n\nYour information was not lost — please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+}
+
+populateTeamDropdown();
+</script>
+</body>
+</html>

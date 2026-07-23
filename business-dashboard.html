@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover — Business Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D;
+    --brand-dim:#5C7A17;
+    --brand-light:#F0E4FF;
+    --ink:#2A0845;
+    --surface:#3D0F63;
+    --line:#55187F;
+    --paper:#F5F3F1;
+    --card:#FFFFFF;
+    --card-line:#E5E1DC;
+    --turf:#00C2A8;
+    --turf-light:#D6FBF5;
+    --away:#FF3D7F;
+    --text:#F3E9FF;
+    --text-dim:#C9A8E8;
+    --ink-text:#20180F;
+    --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .shell{ display:flex; min-height:100vh; }
+
+  /* ---- Sidebar ---- */
+  .sidebar{ width:240px; background:var(--ink); color:var(--text); flex-shrink:0; display:flex; flex-direction:column; }
+  .brandlock{ display:flex; align-items:center; gap:10px; padding:24px 20px 20px; }
+  .brandmark{ width:32px; height:32px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:13px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:16px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .biz-tag{ margin:0 20px 20px; padding:9px 12px; background:var(--surface); border:1px solid var(--line); border-radius:10px; font-size:11px; color:var(--text-dim); }
+  .biz-tag b{ display:block; color:var(--text); font-family:var(--display); font-size:13px; font-weight:600; }
+
+  .nav{ display:flex; flex-direction:column; gap:2px; padding:8px 12px; flex:1; }
+  .nav-item{ display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:10px; cursor:pointer; color:var(--text-dim); font-size:13px; font-weight:600; }
+  .nav-item .ic{ font-size:16px; width:20px; text-align:center; }
+  .nav-item.on{ background:var(--brand); color:#1A0530; }
+  .nav-item:not(.on):hover{ background:var(--surface); color:var(--text); }
+  .sidebar-foot{ padding:16px 20px 22px; font-size:10.5px; color:var(--text-dim); border-top:1px solid var(--line); }
+
+  /* ---- Main ---- */
+  .main{ flex:1; min-width:0; }
+  .topbar{ background:var(--card); border-bottom:1px solid var(--card-line); padding:20px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .topbar h1{ font-family:var(--display); font-size:22px; font-weight:600; margin:0; }
+  .topbar .sub{ font-size:12.5px; color:var(--ink-dim); margin-top:2px; }
+  .bell{ position:relative; font-size:19px; cursor:pointer; }
+  .bell .dot{ position:absolute; top:-2px; right:-2px; width:8px; height:8px; border-radius:50%; background:var(--brand); border:2px solid var(--card); }
+  .content{ padding:28px 32px 60px; max-width:980px; }
+
+  /* ---- Cards / stats ---- */
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+  .stat-card{ background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:18px; }
+  .stat-card .sv{ font-family:var(--mono); font-size:26px; font-weight:600; color:var(--ink-text); }
+  .stat-card .sl{ font-size:11.5px; color:var(--ink-dim); margin-top:4px; }
+  .stat-card .sd{ font-size:11px; color:var(--turf); font-weight:700; margin-top:6px; }
+
+  .section-title{ font-family:var(--display); font-size:16px; font-weight:600; margin:0 0 14px; }
+  .card{ background:var(--card); border:1px solid var(--card-line); border-radius:16px; padding:22px; margin-bottom:22px; }
+
+  /* ---- Listing form ---- */
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px; }
+  .form-row input, .form-row select{
+    width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-family:var(--body);
+    font-size:13.5px; color:var(--ink-text); background:#fff;
+  }
+  .checklist{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; }
+  .check-item{ display:flex; align-items:center; gap:9px; padding:11px 13px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; }
+  .check-item.on{ background:var(--turf-light); border-color:var(--turf); }
+  .check-box{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+  .check-item.on .check-box{ background:var(--turf); border-color:var(--turf); color:#fff; }
+  .photo-slot{
+    width:140px; height:100px; border-radius:12px; position:relative; cursor:pointer;
+    background:repeating-linear-gradient(135deg,#EDEAE5,#EDEAE5 8px,#E2DED7 8px,#E2DED7 16px);
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+  }
+  .photo-slot .cam-badge{ position:absolute; bottom:6px; right:6px; background:rgba(20,15,10,.6); color:#fff; font-size:8px; font-weight:700; padding:2px 6px; border-radius:5px; }
+  .btn-primary{ background:var(--brand); color:#1A0530; border:none; padding:11px 20px; border-radius:100px; font-weight:700; font-size:13px; cursor:pointer; }
+  .btn-ghost{ background:transparent; color:var(--ink-text); border:1.5px solid var(--ink-text); padding:10px 19px; border-radius:100px; font-weight:700; font-size:13px; cursor:pointer; }
+
+  /* ---- Sponsorship tiers (ticket-stub, echoes fan app) ---- */
+  .tier-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+  .tier{ background:#fff; border:1.5px solid var(--card-line); border-radius:14px; overflow:hidden; }
+  .tier.featured{ border-color:var(--brand); box-shadow:0 6px 20px rgba(232,93,31,.15); }
+  .tier-head{ padding:16px; border-bottom:1px dashed var(--card-line); }
+  .tier-head .tn{ font-family:var(--display); font-size:15px; font-weight:600; }
+  .tier-head .tp{ font-family:var(--mono); font-size:22px; font-weight:600; margin-top:4px; }
+  .tier-head .tp span{ font-size:11px; font-weight:400; color:var(--ink-dim); }
+  .tier-body{ padding:14px 16px 18px; font-size:12px; color:var(--ink-dim); line-height:1.7; }
+  .tier-body .btn-primary, .tier-body .btn-ghost{ width:100%; text-align:center; margin-top:10px; }
+
+  .boost-row{ display:flex; gap:12px; align-items:flex-end; }
+  .boost-row .form-row{ flex:1; margin-bottom:0; }
+
+  /* ---- Analytics ---- */
+  .chart{ display:flex; align-items:flex-end; gap:14px; height:160px; padding:10px 6px 0; }
+  .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bar{ width:100%; max-width:34px; border-radius:6px 6px 0 0; background:var(--brand); position:relative; }
+  .bar.secondary{ background:var(--turf); }
+  .bar-label{ font-size:10px; color:var(--ink-dim); margin-top:8px; font-family:var(--mono); }
+  .legend{ display:flex; gap:18px; margin-bottom:12px; font-size:11.5px; color:var(--ink-dim); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend .sw{ width:10px; height:10px; border-radius:3px; }
+
+  table{ width:100%; border-collapse:collapse; margin-top:18px; }
+  th{ text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-dim); padding:8px 10px; border-bottom:1.5px solid var(--card-line); }
+  td{ padding:10px 10px; font-size:12.5px; border-bottom:1px solid #F1EEEA; }
+
+  /* ---- Notifications ---- */
+  .notif-item{ display:flex; gap:12px; padding:13px 0; border-bottom:1px solid #F1EEEA; }
+  .notif-icon{ width:34px; height:34px; border-radius:9px; background:var(--brand-light); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+  .notif-text{ font-size:12.5px; }
+  .notif-time{ font-size:10.5px; color:var(--ink-dim); margin-top:2px; }
+
+  /* ---- Payouts ---- */
+  .payout-row{ display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #F1EEEA; font-size:13px; }
+  .payout-row:last-child{ border-bottom:none; }
+  .status-pill{ display:inline-flex; align-items:center; gap:6px; background:var(--turf-light); color:var(--turf); font-weight:700; font-size:11.5px; padding:5px 11px; border-radius:100px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+  @media (max-width: 860px){
+    .stat-grid{ grid-template-columns:repeat(2,1fr); }
+    .tier-grid{ grid-template-columns:1fr; }
+    .checklist{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="sidebar">
+    <div class="brandlock">
+      <div class="brandmark">RT</div>
+      <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+    </div>
+    <div class="biz-tag"><b>Muddy Creek Sports Bar</b>Pittsburgh, PA · Verified ✓</div>
+    <div class="nav" id="sideNav">
+      <div class="nav-item on" onclick="selectSection('overview', this)"><span class="ic">📊</span>Overview</div>
+      <div class="nav-item" onclick="selectSection('listing', this)"><span class="ic">📍</span>My Listing</div>
+      <div class="nav-item" onclick="selectSection('sponsor', this)"><span class="ic">⭐</span>Sponsored Placements</div>
+      <div class="nav-item" onclick="selectSection('analytics', this)"><span class="ic">📈</span>Analytics</div>
+      <div class="nav-item" onclick="selectSection('notifs', this)"><span class="ic">🔔</span>Notifications</div>
+      <div class="nav-item" onclick="selectSection('payouts', this)"><span class="ic">💳</span>Payouts</div>
+    </div>
+    <div class="sidebar-foot">Business Dashboard · Prototype</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="topTitle">Overview</h1>
+        <div class="sub" id="topSub">How your listing is performing with traveling fans</div>
+      </div>
+      <div class="bell">🔔<span class="dot"></span></div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+const TITLES = {
+  overview: ['Overview', 'How your listing is performing with traveling fans'],
+  listing: ['My Listing', 'What away fans see when they find you in Explore'],
+  sponsor: ['Sponsored Placements', 'Buy featured placement for specific away games'],
+  analytics: ['Analytics', 'Hearts and trip commitments over time'],
+  notifs: ['Notifications', 'Real-time activity on your listing'],
+  payouts: ['Payouts', 'Earnings from sponsorships and featured placements']
+};
+
+function overviewView(){
+  return `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="sv">142</div><div class="sl">Hearts this week</div><div class="sd">↑ 18% vs last week</div></div>
+      <div class="stat-card"><div class="sv">37</div><div class="sl">Trip commits this week</div><div class="sd">↑ 9% vs last week</div></div>
+      <div class="stat-card"><div class="sv">Oct 12</div><div class="sl">Next featured game</div><div class="sd">Browns @ Steelers</div></div>
+      <div class="stat-card"><div class="sv">Featured</div><div class="sl">Current tier</div><div class="sd">Active through Oct 12</div></div>
+    </div>
+    <div class="section-title">Recent activity</div>
+    <div class="card">
+      <div class="notif-item"><div class="notif-icon">❤️</div><div><div class="notif-text"><b>Priya S.</b> hearted your Oct 12 event</div><div class="notif-time">12 minutes ago</div></div></div>
+      <div class="notif-item"><div class="notif-icon">🎟️</div><div><div class="notif-text"><b>Theo K.</b> added your event to their trip</div><div class="notif-time">1 hour ago</div></div></div>
+      <div class="notif-item" style="border-bottom:none;"><div class="notif-icon">❤️</div><div><div class="notif-text"><b>Jordan M.</b> hearted your Oct 12 event</div><div class="notif-time">3 hours ago</div></div></div>
+    </div>`;
+}
+
+function listingView(){
+  return `
+    <div class="card">
+      <div class="section-title" style="margin-bottom:16px;">Basic info</div>
+      <div class="form-row"><label>Venue name</label><input value="Muddy Creek Sports Bar"></div>
+      <div class="form-row"><label>Category</label><select><option>Bar</option><option>Restaurant</option><option>Nightlife</option></select></div>
+      <div class="form-row"><label>Address</label><input value="118 S 12th St, Pittsburgh, PA"></div>
+      <div class="form-row"><label>Photo</label><div class="photo-slot" onclick="toast('Photo upload would open here')">📷<span class="cam-badge">Photo</span></div></div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:6px;">Away-fan checklist</div>
+      <div style="font-size:12px; color:var(--ink-dim); margin-bottom:4px;">These show up as badges on your listing — toggle what you actually offer.</div>
+      <div class="checklist">
+        <div class="check-item on" onclick="this.classList.toggle('on')"><div class="check-box">✓</div>Away team's game audio on</div>
+        <div class="check-item on" onclick="this.classList.toggle('on')"><div class="check-box">✓</div>Away game on main screens</div>
+        <div class="check-item on" onclick="this.classList.toggle('on')"><div class="check-box">✓</div>Drink specials for away fans</div>
+        <div class="check-item" onclick="this.classList.toggle('on')"><div class="check-box"></div>Giveaways / freebies</div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="toast('Listing saved ✓')">Save changes</button>`;
+}
+
+function sponsorView(){
+  return `
+    <div class="tier-grid">
+      <div class="tier">
+        <div class="tier-head"><div class="tn">Standard</div><div class="tp">Free</div></div>
+        <div class="tier-body">Basic listing in Explore<br>Away-fan checklist badges<br>Reviews &amp; ratings<div class="btn-ghost">Current tier</div></div>
+      </div>
+      <div class="tier featured">
+        <div class="tier-head"><div class="tn">Featured</div><div class="tp">$40<span>/game</span></div></div>
+        <div class="tier-body">Everything in Standard<br>Top placement in your category<br>Shown in Sponsored strip<div class="btn-primary" onclick="toast('Featured tier active ✓')">Active for Oct 12</div></div>
+      </div>
+      <div class="tier">
+        <div class="tier-head"><div class="tn">Premier</div><div class="tp">$120<span>/game</span></div></div>
+        <div class="tier-body">Everything in Featured<br>Top of Sponsored strip<br>Included in push notification<div class="btn-ghost" onclick="toast('Upgrade flow would open here')">Upgrade</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">Boost a specific game</div>
+      <div class="boost-row">
+        <div class="form-row">
+          <label>Away game</label>
+          <select id="boostGame">
+            <option>Browns @ Steelers — Oct 12</option>
+            <option>Ravens @ Steelers — Oct 19</option>
+            <option>Bengals @ Steelers — Nov 2</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Tier</label>
+          <select id="boostTier"><option>Featured — $40</option><option>Premier — $120</option></select>
+        </div>
+        <button class="btn-primary" onclick="toast('Placement booked ✓')">Book placement</button>
+      </div>
+    </div>`;
+}
+
+function analyticsView(){
+  const weeks = [
+    {l:'Wk 1', h:38, c:9}, {l:'Wk 2', h:52, c:14}, {l:'Wk 3', h:41, c:11},
+    {l:'Wk 4', h:67, c:19}, {l:'Wk 5', h:59, c:16}, {l:'Wk 6', h:88, c:24}
+  ];
+  const maxV = 90;
+  const bars = weeks.map(w=>`
+    <div class="bar-col">
+      <div style="display:flex; gap:4px; align-items:flex-end; height:100%; width:100%; justify-content:center;">
+        <div class="bar" style="height:${(w.h/maxV*100).toFixed(0)}%;"></div>
+        <div class="bar secondary" style="height:${(w.c/maxV*100).toFixed(0)}%;"></div>
+      </div>
+      <div class="bar-label">${w.l}</div>
+    </div>`).join('');
+  const rows = weeks.map(w=>`<tr><td>${w.l}</td><td>${w.h}</td><td>${w.c}</td></tr>`).join('');
+  return `
+    <div class="card">
+      <div class="legend"><span><span class="sw" style="background:var(--brand)"></span>Hearts</span><span><span class="sw" style="background:var(--turf)"></span>Trip commits</span></div>
+      <div class="chart">${bars}</div>
+      <table>
+        <tr><th>Week</th><th>Hearts</th><th>Trip commits</th></tr>
+        ${rows}
+      </table>
+    </div>`;
+}
+
+function notifsView(){
+  const items = [
+    ['❤️','Priya S. hearted your Oct 12 event','12 minutes ago'],
+    ['🎟️','Theo K. added your event to their trip','1 hour ago'],
+    ['❤️','Jordan M. hearted your Oct 12 event','3 hours ago'],
+    ['⭐','Your Featured placement for Oct 12 is now live','1 day ago'],
+    ['🎟️','Alexis N. added your event to their trip','1 day ago'],
+    ['❤️','Maria G. hearted your Oct 12 event','2 days ago']
+  ];
+  return `<div class="card">${items.map(([ic,text,time])=>`
+    <div class="notif-item"><div class="notif-icon">${ic}</div><div><div class="notif-text">${text}</div><div class="notif-time">${time}</div></div></div>`).join('')}</div>`;
+}
+
+function payoutsView(){
+  return `
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stat-card"><div class="sv">$960</div><div class="sl">Earned this season</div></div>
+      <div class="stat-card"><div class="sv">$40</div><div class="sl">Pending payout</div></div>
+      <div class="stat-card"><div class="sv">Oct 15</div><div class="sl">Next payout date</div></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Connected account</div>
+      <div class="payout-row"><span>Stripe account</span><span class="status-pill">✓ Connected</span></div>
+      <div class="payout-row"><span>Payout schedule</span><span>Weekly, every Tuesday</span></div>
+      <div class="payout-row"><span>Sept 30 payout</span><span>$220.00</span></div>
+      <div class="payout-row"><span>Oct 7 payout</span><span>$180.00</span></div>
+    </div>`;
+}
+
+function selectSection(id, el){
+  document.querySelectorAll('#sideNav .nav-item').forEach(n=>n.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('topTitle').textContent = TITLES[id][0];
+  document.getElementById('topSub').textContent = TITLES[id][1];
+  const c = document.getElementById('content');
+  if(id==='overview') c.innerHTML = overviewView();
+  else if(id==='listing') c.innerHTML = listingView();
+  else if(id==='sponsor') c.innerHTML = sponsorView();
+  else if(id==='analytics') c.innerHTML = analyticsView();
+  else if(id==='notifs') c.innerHTML = notifsView();
+  else if(id==='payouts') c.innerHTML = payoutsView();
+}
+
+function toast(msg){ alert(msg); }
+
+selectSection('overview', document.querySelector('#sideNav .nav-item'));
+</script>
+</body>
+</html>

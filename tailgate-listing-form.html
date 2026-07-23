@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover — List Your Tailgate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D;
+    --brand-dim:#5C7A17;
+    --brand-light:#F0E4FF;
+    --ink:#2A0845;
+    --surface:#3D0F63;
+    --line:#55187F;
+    --paper:#F5F3F1;
+    --card:#FFFFFF;
+    --card-line:#E5E1DC;
+    --turf:#00C2A8;
+    --turf-light:#D6FBF5;
+    --away:#FF3D7F;
+    --text:#F3E9FF;
+    --text-dim:#C9A8E8;
+    --ink-text:#20180F;
+    --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{ background:var(--ink); color:var(--text); padding:18px 28px; display:flex; align-items:center; gap:12px; }
+  .brandmark{ width:32px; height:32px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:13px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:16px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .topbar .page-title{ margin-left:14px; padding-left:14px; border-left:1px solid var(--line); font-family:var(--display); font-size:15px; font-weight:600; }
+
+  .shell{ display:flex; gap:28px; max-width:1180px; margin:0 auto; padding:28px 24px 80px; align-items:flex-start; }
+  .form-col{ flex:1; min-width:0; }
+  .preview-col{ width:360px; flex-shrink:0; position:sticky; top:28px; }
+
+  .intro{ background:#fff; border:1px solid var(--card-line); border-top:3px solid var(--brand); border-radius:14px; padding:18px 20px; margin-bottom:22px; }
+  .intro h1{ font-family:var(--display); font-size:20px; font-weight:600; margin:0 0 6px; }
+  .intro p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.5; }
+
+  .section-card{ background:#fff; border:1px solid var(--card-line); border-left:4px solid var(--ink); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .section-card.internal{ border:1.5px dashed var(--away); border-left:4px solid var(--away); background:#FFF5F8; }
+  .section-title{ font-family:var(--display); font-size:15px; font-weight:600; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .section-sub{ font-size:11.5px; color:var(--ink-dim); margin-bottom:16px; }
+  .internal-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--away); color:#fff; padding:3px 8px; border-radius:100px; }
+  .public-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--turf); color:#fff; padding:3px 8px; border-radius:100px; }
+
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px; }
+  .form-row .hint{ font-size:11px; color:var(--ink-dim); font-weight:400; text-transform:none; letter-spacing:0; margin-top:4px; }
+  .form-row input[type=text], .form-row input[type=tel], .form-row input[type=url], .form-row input[type=email], .form-row input[type=number], .form-row input[type=date], .form-row input[type=time], .form-row select, .form-row textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-family:var(--body);
+    font-size:13.5px; color:var(--ink-text); background:#fff; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{
+    outline:none; border-color:var(--brand-dim); box-shadow:0 0 0 3px rgba(198,255,61,.22);
+  }
+  .form-row textarea{ resize:vertical; min-height:56px; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .three-col{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+
+  .radio-item{ display:flex; align-items:center; gap:9px; padding:12px 14px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; margin-bottom:8px; }
+  .radio-item.on{ background:var(--brand-light); border-color:var(--brand); }
+  .radio-dot{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .radio-item.on .radio-dot{ border-color:var(--brand-dim); background:var(--brand-dim); }
+  .radio-item .rt-name{ font-weight:700; font-size:13px; }
+  .radio-item .rt-sub{ font-size:11px; color:var(--ink-dim); margin-top:1px; }
+
+  .check-item{ display:flex; align-items:center; gap:9px; padding:11px 13px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; margin-bottom:8px; }
+  .check-item.on{ background:var(--turf-light); border-color:var(--turf); }
+  .check-box{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+  .check-item.on .check-box{ background:var(--turf); border-color:var(--turf); color:#fff; }
+
+  .specifics-box{
+    margin:-2px 0 12px 30px; padding:10px 12px; border-left:2px solid var(--turf); background:#F4FBF8; border-radius:0 8px 8px 0;
+  }
+  .specifics-box label{ font-size:10.5px; font-weight:700; color:var(--turf); text-transform:uppercase; letter-spacing:.03em; margin-bottom:5px; display:block; }
+  .specifics-box input, .specifics-box select{
+    width:100%; padding:8px 10px; border:1.5px solid var(--card-line); border-radius:8px; font-size:12.5px; font-family:var(--body);
+  }
+
+  .quantity-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .quantity-pill{
+    padding:9px 16px; border-radius:100px; border:1.5px solid var(--card-line); font-size:12.5px; font-weight:700;
+    cursor:pointer; color:var(--ink-dim); background:#fff;
+  }
+  .quantity-pill.on{ background:var(--ink); border-color:var(--ink); color:var(--text); }
+
+  .dyn-row{ display:flex; gap:8px; margin-bottom:8px; align-items:center; }
+  .dyn-row input{ flex:1; padding:9px 12px; border:1.5px solid var(--card-line); border-radius:8px; font-size:12.5px; font-family:var(--body); }
+  .remove-x{ width:26px; height:26px; border-radius:8px; background:#FFF0F4; color:var(--away); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:13px; flex-shrink:0; }
+  .add-dyn-row{ font-size:12px; font-weight:700; color:var(--brand-dim); cursor:pointer; padding:6px 0; }
+
+  .portfolio-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  .portfolio-tile{
+    aspect-ratio:1; border-radius:12px; display:flex; align-items:center; justify-content:center; position:relative;
+    background:repeating-linear-gradient(135deg,#EDEAE5,#EDEAE5 8px,#E2DED7 8px,#E2DED7 16px); font-size:20px; cursor:pointer;
+  }
+  .portfolio-tile.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); border:2px solid var(--brand); color:var(--brand-dim); }
+  .portfolio-tile.add{ border:1.5px dashed var(--ink-dim); color:var(--ink-dim); background:none; font-weight:700; font-size:26px; }
+  .portfolio-tile input[type=file]{ display:none; }
+  .portfolio-remove-x{
+    position:absolute; top:-6px; right:-6px; width:22px; height:22px; border-radius:100px; background:var(--away); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:11px; cursor:pointer;
+  }
+
+  .file-upload-row{ display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px dashed var(--away); border-radius:10px; background:#fff; cursor:pointer; }
+  .file-upload-row .fu-icon{ font-size:20px; }
+  .file-upload-row .fu-text{ font-weight:700; font-size:12.5px; }
+  .file-upload-row .fu-sub{ font-size:11px; color:var(--ink-dim); margin-top:2px; }
+  .file-upload-row input[type=file]{ display:none; }
+
+  .occ-card{ border:1.5px solid var(--card-line); border-radius:12px; padding:14px 16px; margin-bottom:12px; background:#FBFAF8; }
+  .occ-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .occ-label{ font-family:var(--display); font-size:13px; font-weight:600; }
+  .occ-remove{ font-size:11px; font-weight:700; color:var(--away); cursor:pointer; }
+  .occ-customize-row{ display:flex; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--card-line); cursor:pointer; }
+  .occ-customize-row .check-box{ margin:0; }
+  .occ-customize-label{ font-size:12px; font-weight:600; color:var(--ink-dim); }
+  .occ-detail{ margin-top:12px; padding-top:12px; border-top:1px dashed var(--card-line); }
+  .occ-mini-title{ font-size:10.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin:12px 0 6px; }
+  .add-date-btn{
+    width:100%; background:#fff; border:1.5px dashed var(--brand-dim); color:var(--brand-dim); border-radius:10px;
+    padding:12px; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .dates-cap-note{ font-size:11px; color:var(--ink-dim); margin-top:8px; text-align:center; }
+
+  .btn-submit{
+    width:100%; background:var(--brand); color:#1A0530; border:none; padding:15px; border-radius:100px;
+    font-weight:700; font-size:14px; cursor:pointer; margin-top:6px;
+  }
+  .btn-submit:disabled{ background:#DADADA; color:#8C8C8C; cursor:not-allowed; }
+
+  .confirm-banner{
+    display:none; background:var(--turf); color:#fff; border-radius:14px; padding:18px 20px; margin-bottom:18px;
+    font-family:var(--display); font-weight:600; font-size:14px;
+  }
+  .confirm-banner.show{ display:block; }
+  .confirm-banner .cb-sub{ font-family:var(--body); font-weight:400; font-size:12px; margin-top:4px; opacity:.9; }
+
+  /* ---- Live preview ---- */
+  .preview-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); margin-bottom:10px; }
+  .preview-frame{ background:var(--ink); border-radius:20px; padding:14px; }
+  .preview-inner{ background:var(--paper); border-radius:14px; overflow:hidden; min-height:120px; }
+
+  .pv-card{ margin:12px; background:#fff; border-radius:16px; overflow:hidden; border:1px solid #E3E6E8; box-shadow:0 6px 16px rgba(20,23,28,.08); }
+  .pv-photo{
+    width:100%; height:120px; position:relative; display:flex; align-items:center; justify-content:center; font-size:30px;
+    background:repeating-linear-gradient(135deg,#E9EBEC,#E9EBEC 6px,#DFE1E3 6px,#DFE1E3 12px);
+  }
+  .pv-photo.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); }
+  .pv-photo .pv-badge{ position:absolute; top:8px; left:8px; background:var(--brand); color:#1A0530; font-size:9px; font-weight:700; padding:3px 8px; border-radius:100px; }
+  .pv-photo .pv-badge.private{ background:var(--away); color:#fff; }
+  .pv-body{ padding:12px 14px 14px; }
+  .pv-title{ font-family:var(--display); font-weight:600; font-size:15px; color:var(--ink-text); }
+  .pv-venue{ font-size:11.5px; color:var(--ink-dim); font-weight:600; margin-top:1px; }
+  .pv-meta{ font-size:11px; color:var(--ink-dim); margin:4px 0 10px; }
+  .pv-tag-row{ display:flex; gap:6px; flex-wrap:wrap; }
+  .pv-tag{ font-size:10px; font-weight:700; background:var(--turf-light); color:var(--turf); padding:4px 9px; border-radius:100px; }
+  .pv-tag.price{ background:var(--brand-light); color:var(--brand-dim); }
+  .pv-empty{ padding:30px 20px; text-align:center; font-size:12px; color:var(--ink-dim); }
+  .pv-note{ margin:0 12px 12px; font-size:10.5px; color:var(--ink-dim); font-style:italic; }
+
+  .internal-preview{ margin:14px 12px 0; background:#fff; border:1.5px dashed var(--away); border-radius:12px; padding:12px 14px; }
+  .internal-preview .ip-title{ font-size:10px; font-weight:700; text-transform:uppercase; color:var(--away); margin-bottom:8px; letter-spacing:.03em; }
+  .internal-preview .ip-row{ display:flex; justify-content:space-between; font-size:11.5px; padding:4px 0; color:var(--ink-dim); }
+  .internal-preview .ip-row b{ color:var(--ink-text); font-weight:600; }
+
+  @media (max-width: 880px){
+    .shell{ flex-direction:column; }
+    .preview-col{ width:100%; position:static; }
+    .two-col, .three-col{ grid-template-columns:1fr; }
+    .portfolio-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+  <div class="page-title">List Your Tailgate</div>
+</div>
+
+<div class="shell">
+  <div class="form-col">
+
+    <div class="intro">
+      <h1>Get your tailgate in front of traveling fans</h1>
+      <p>Fill this out once — if you host this same tailgate on more than one date, add every date at the bottom and customize any detail that changes per date. Everything in the green-tagged sections shows up on your public listing exactly as entered — everything in the red-tagged section is for our records only (and, where noted, is echoed onto the customer's booking confirmation email). Every date is reviewed before going live.</p>
+    </div>
+
+    <div class="confirm-banner" id="confirmBanner">
+      <span class="cb-title">✓ Application submitted</span>
+      <div class="cb-sub">We'll review your tailgate(s) and reach out using the contact info below within 2–3 business days.</div>
+    </div>
+
+    <!-- Basics -->
+    <div class="section-card">
+      <div class="section-title">Tailgate basics <span class="public-tag">Public</span></div>
+      <div class="form-row">
+        <label>Event name</label>
+        <input type="text" id="f_name" placeholder="e.g. Dawg Pound Road Trip Tailgate" oninput="updatePreview()">
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>First date</label>
+          <input type="date" id="f_date" oninput="updatePreview()">
+        </div>
+        <div class="form-row">
+          <label>Start time</label>
+          <input type="time" id="f_time" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label>Duration</label>
+        <div class="quantity-row" id="durationRow">
+          <div class="quantity-pill" data-val="1 hour" onclick="selectQuantity('durationRow','duration',this)">1 hour</div>
+          <div class="quantity-pill" data-val="2 hours" onclick="selectQuantity('durationRow','duration',this)">2 hours</div>
+          <div class="quantity-pill" data-val="3 hours" onclick="selectQuantity('durationRow','duration',this)">3 hours</div>
+          <div class="quantity-pill" data-val="4+ hours" onclick="selectQuantity('durationRow','duration',this)">4+ hours</div>
+          <div class="quantity-pill" data-val="All day" onclick="selectQuantity('durationRow','duration',this)">All day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="section-card">
+      <div class="section-title">Location <span class="public-tag">Public</span></div>
+      <div class="form-row">
+        <label>Address</label>
+        <input type="text" id="f_address" placeholder="Street, City, State" oninput="updatePreview()">
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Lot <span class="hint">(if applicable)</span></label>
+          <input type="text" id="f_lot" placeholder="e.g. Lot C" oninput="updatePreview()">
+        </div>
+        <div class="form-row">
+          <label>Section <span class="hint">(if applicable)</span></label>
+          <input type="text" id="f_section" placeholder="e.g. Row 4, Spot 12" oninput="updatePreview()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Visibility & capacity -->
+    <div class="section-card">
+      <div class="section-title">Visibility &amp; capacity <span class="public-tag">Public</span></div>
+      <div class="radio-item" id="vis_public" onclick="selectVisibility('vis_public')">
+        <div class="radio-dot"></div>
+        <div><div class="rt-name">Public</div><div class="rt-sub">Shown to every fan browsing Explore</div></div>
+      </div>
+      <div class="radio-item" id="vis_private" onclick="selectVisibility('vis_private')">
+        <div class="radio-dot"></div>
+        <div><div class="rt-name">Private</div><div class="rt-sub">Invite-only — not shown in public search</div></div>
+      </div>
+      <div class="form-row" style="margin-top:14px; margin-bottom:0;">
+        <label>Max attendees <span class="hint">(leave blank for unlimited)</span></label>
+        <input type="number" id="f_capacity" placeholder="e.g. 50" min="1" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="section-card">
+      <div class="section-title">Cost &amp; what's included <span class="public-tag">Public</span></div>
+      <div class="radio-item" id="price_free" onclick="selectPriceType('price_free')"><div class="radio-dot"></div><div class="rt-name">Free to attend</div></div>
+      <div class="radio-item" id="price_paid" onclick="selectPriceType('price_paid')"><div class="radio-dot"></div><div class="rt-name">Paid per person</div></div>
+      <div class="specifics-box" id="specifics_paid" style="display:none;">
+        <label>Price per person (required)</label>
+        <input type="number" id="spec_price" placeholder="0.00" step="0.01" oninput="updatePreview()">
+      </div>
+      <div class="form-row" style="margin-top:14px; margin-bottom:0;">
+        <label>What does the customer get for that price?</label>
+        <textarea id="f_included" placeholder="e.g. Entry, 2 drink tickets, hot dog & chips, cornhole" oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+
+    <!-- Age restriction & booking cutoff -->
+    <div class="section-card">
+      <div class="section-title">Age restriction &amp; booking cutoff <span class="public-tag">Public</span></div>
+      <div class="form-row">
+        <label>Age restriction <span class="hint">(optional)</span></label>
+        <input type="text" id="f_agerestriction" placeholder="e.g. 21+, must be accompanied by an adult" oninput="updatePreview()">
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label>Booking cutoff</label>
+        <div class="quantity-row" id="cutoffRow">
+          <div class="quantity-pill" data-val="No cutoff" onclick="selectQuantity('cutoffRow','cutoff',this)">No cutoff</div>
+          <div class="quantity-pill" data-val="1 hour before" onclick="selectQuantity('cutoffRow','cutoff',this)">1 hour before</div>
+          <div class="quantity-pill" data-val="2 hours before" onclick="selectQuantity('cutoffRow','cutoff',this)">2 hours before</div>
+          <div class="quantity-pill" data-val="6 hours before" onclick="selectQuantity('cutoffRow','cutoff',this)">6 hours before</div>
+          <div class="quantity-pill" data-val="12 hours before" onclick="selectQuantity('cutoffRow','cutoff',this)">12 hours before</div>
+          <div class="quantity-pill" data-val="24 hours before" onclick="selectQuantity('cutoffRow','cutoff',this)">24 hours before</div>
+          <div class="quantity-pill" data-val="48 hours before" onclick="selectQuantity('cutoffRow','cutoff',this)">48 hours before</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photos -->
+    <div class="section-card">
+      <div class="section-title">Photos <span class="public-tag">Public</span></div>
+      <div class="section-sub">Add up to 4 — these are shared across every date you list.</div>
+      <div class="portfolio-grid" id="portfolioContainer"></div>
+    </div>
+
+    <!-- Inclusions -->
+    <div class="section-card">
+      <div class="section-title">What's included <span class="public-tag">Public</span></div>
+      <div class="section-sub">Check everything that applies — these show up as tags on your listing.</div>
+      <div class="check-item" id="chk_tvs" onclick="toggleSimpleCheck('chk_tvs')"><div class="check-box"></div>TVs</div>
+      <div class="check-item" id="chk_redzone" onclick="toggleSimpleCheck('chk_redzone')"><div class="check-box"></div>Red Zone</div>
+      <div class="check-item" id="chk_seating" onclick="toggleSimpleCheck('chk_seating')"><div class="check-box"></div>Seating</div>
+      <div class="check-item" id="chk_music" onclick="toggleSimpleCheck('chk_music')"><div class="check-box"></div>Music</div>
+      <div class="check-item" id="chk_games" onclick="toggleSimpleCheck('chk_games')"><div class="check-box"></div>Drinking games</div>
+
+      <div class="check-item" id="chk_alcohol" onclick="toggleSimpleCheck('chk_alcohol')"><div class="check-box"></div>Alcohol</div>
+      <div class="specifics-box" id="specifics_alcohol" style="display:none;">
+        <label>Provided or BYOB? (required)</label>
+        <div class="radio-item" id="alc_provided" onclick="selectAlcoholType('alc_provided')" style="margin-bottom:6px;"><div class="radio-dot"></div><div class="rt-name">We provide it</div></div>
+        <div class="radio-item" id="alc_byob" onclick="selectAlcoholType('alc_byob')" style="margin-bottom:0;"><div class="radio-dot"></div><div class="rt-name">BYOB</div></div>
+      </div>
+
+      <div class="check-item" id="chk_food" onclick="toggleSimpleCheck('chk_food')"><div class="check-box"></div>Food</div>
+      <div class="specifics-box" id="specifics_food" style="display:none;">
+        <label>Food options (up to 5)</label>
+        <div class="section-sub" style="margin-bottom:8px;">These only show up once a fan taps into your listing — not on the preview card.</div>
+        <div id="foodOptionsContainer"></div>
+      </div>
+
+      <div class="form-row" style="margin-top:14px; margin-bottom:0;">
+        <label>Other <span class="hint">(optional, up to 3)</span></label>
+        <div id="otherInclusionsContainer"></div>
+      </div>
+    </div>
+
+    <!-- Additional dates -->
+    <div class="section-card">
+      <div class="section-title">Additional dates <span class="public-tag">Public</span></div>
+      <div class="section-sub">Hosting this tailgate more than once? Add every other date here. By default each one copies everything above — tap "Customize this date" on any of them to change the location, price, inclusions, or anything else just for that date.</div>
+      <div id="occurrencesContainer"></div>
+      <div class="add-date-btn" id="addDateBtn" onclick="addOccurrence()">+ Add another date</div>
+      <div class="dates-cap-note" id="datesCapNote" style="display:none;">You've reached the 12-date limit for a single submission — reach out to us directly for more.</div>
+    </div>
+
+    <!-- Internal / records only -->
+    <div class="section-card internal">
+      <div class="section-title">Contact info <span class="internal-tag">For our records</span></div>
+      <div class="section-sub">Used for our records, and — apart from your COI — echoed onto the customer's booking confirmation email so they know who's hosting and how to reach you.</div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Name</label>
+          <input type="text" id="f_contactname" placeholder="e.g. Jamie Rodriguez">
+        </div>
+        <div class="form-row">
+          <label>Phone number</label>
+          <input type="tel" id="f_phone" placeholder="(555) 555-5555">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="f_email" placeholder="you@email.com">
+        </div>
+        <div class="form-row">
+          <label>Social media link <span class="hint">(optional)</span></label>
+          <input type="url" id="f_social" placeholder="https://instagram.com/...">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Website <span class="hint">(optional)</span></label>
+        <input type="url" id="f_website" placeholder="https://">
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label>Certificate of insurance <span class="hint">(optional)</span></label>
+        <label class="file-upload-row" id="coiRow">
+          <span class="fu-icon">📄</span>
+          <div>
+            <div class="fu-text" id="coiText">Upload your COI</div>
+            <div class="fu-sub">Internal only — never shown to customers</div>
+          </div>
+          <input type="file" accept=".pdf,.png,.jpg,.jpeg" onchange="handleCoiUpload(this)">
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitApplication()">Submit Application</button>
+  </div>
+
+  <!-- Live preview -->
+  <div class="preview-col">
+    <div class="preview-label">👁 Live preview — what customers will see</div>
+    <div class="preview-frame">
+      <div class="preview-inner" id="previewInner">
+        <div class="pv-empty">Fill out the form to see your listing take shape here.</div>
+      </div>
+    </div>
+    <div class="internal-preview">
+      <div class="ip-title">For our records only</div>
+      <div class="ip-row"><span>Contact</span><b id="ip_contact">—</b></div>
+      <div class="ip-row"><span>Phone</span><b id="ip_phone">—</b></div>
+      <div class="ip-row"><span>Email</span><b id="ip_email">—</b></div>
+      <div class="ip-row"><span>Insurance on file</span><b id="ip_insurance">—</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SUPABASE SETUP — fill these in with your own project's values.
+     Find them in your Supabase dashboard under Project Settings > API.
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';       // e.g. https://xxxxx.supabase.co
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';      // the public "anon" key, safe to expose client-side
+  const supabaseClient = (SUPABASE_URL.startsWith('http'))
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+</script>
+
+<script>
+const MAX_DATES = 12;
+const CUTOFF_OPTIONS = ['No cutoff','1 hour before','2 hours before','6 hours before','12 hours before','24 hours before','48 hours before'];
+const DURATION_OPTIONS = ['1 hour','2 hours','3 hours','4+ hours','All day'];
+
+let photoFiles = [];
+let coiUploaded = false;
+let coiFile = null;
+let selectedPriceType = null;   // 'Free' | 'Paid'
+let selectedAlcoholType = null; // 'Provided' | 'BYOB'
+let selectedVisibility = null;  // 'Public' | 'Private'
+const simpleChecks = {};
+const quantities = { duration: null, cutoff: null };
+let foodOptions = [''];
+let otherInclusions = [];
+
+/* ---- Additional dates (occurrences) ---- */
+let occurrences = [];
+let occSeq = 0;
+
+function makeBlankOccurrence(){
+  occSeq++;
+  return {
+    seq: occSeq, date: '', time: '', customized: false,
+    address: '', lot: '', section: '',
+    duration: null, isFree: null, price: '', included: '',
+    capacity: '', visibility: null, ageRestriction: '', cutoff: null,
+    tvs:false, redzone:false, seating:false, music:false, games:false,
+    alcohol:false, alcoholType:null, food:false, foodOptions:[''], otherInclusions:[]
+  };
+}
+
+function addOccurrence(){
+  if(occurrences.length >= MAX_DATES) return;
+  occurrences.push(makeBlankOccurrence());
+  renderOccurrences();
+  updatePreview();
+}
+
+function removeOccurrence(i){
+  occurrences.splice(i, 1);
+  renderOccurrences();
+  updatePreview();
+}
+
+function updateOccField(i, key, v){ occurrences[i][key] = v; updatePreview(); }
+
+function toggleOccCustomize(i){
+  const occ = occurrences[i];
+  occ.customized = !occ.customized;
+  if(occ.customized){
+    // Seed overrides from the current base form values, snapshot-style.
+    occ.address = document.getElementById('f_address').value;
+    occ.lot = document.getElementById('f_lot').value;
+    occ.section = document.getElementById('f_section').value;
+    occ.duration = quantities.duration;
+    occ.isFree = selectedPriceType;
+    occ.price = document.getElementById('spec_price').value;
+    occ.included = document.getElementById('f_included').value;
+    occ.capacity = document.getElementById('f_capacity').value;
+    occ.visibility = selectedVisibility;
+    occ.ageRestriction = document.getElementById('f_agerestriction').value;
+    occ.cutoff = quantities.cutoff;
+    occ.tvs = !!simpleChecks.chk_tvs;
+    occ.redzone = !!simpleChecks.chk_redzone;
+    occ.seating = !!simpleChecks.chk_seating;
+    occ.music = !!simpleChecks.chk_music;
+    occ.games = !!simpleChecks.chk_games;
+    occ.alcohol = !!simpleChecks.chk_alcohol;
+    occ.alcoholType = selectedAlcoholType;
+    occ.food = !!simpleChecks.chk_food;
+    occ.foodOptions = foodOptions.slice();
+    occ.otherInclusions = otherInclusions.slice();
+  }
+  renderOccurrences();
+  updatePreview();
+}
+
+function occSelectQuantity(i, key, val){ occurrences[i][key] = val; renderOccurrences(); updatePreview(); }
+function occSelectPriceType(i, val){ occurrences[i].isFree = val; renderOccurrences(); updatePreview(); }
+function occSelectVisibility(i, val){ occurrences[i].visibility = val; renderOccurrences(); updatePreview(); }
+function occSelectAlcoholType(i, val){ occurrences[i].alcoholType = val; renderOccurrences(); updatePreview(); }
+function occToggleCheck(i, key){ occurrences[i][key] = !occurrences[i][key]; renderOccurrences(); updatePreview(); }
+function occUpdateFoodOption(i, j, v){ occurrences[i].foodOptions[j] = v; updatePreview(); }
+function occAddFoodOption(i){ if(occurrences[i].foodOptions.length < 5){ occurrences[i].foodOptions.push(''); renderOccurrences(); } updatePreview(); }
+function occRemoveFoodOption(i, j){ occurrences[i].foodOptions.splice(j, 1); renderOccurrences(); updatePreview(); }
+function occUpdateOtherInclusion(i, j, v){ occurrences[i].otherInclusions[j] = v; updatePreview(); }
+function occAddOtherInclusion(i){ if(occurrences[i].otherInclusions.length < 3){ occurrences[i].otherInclusions.push(''); renderOccurrences(); } updatePreview(); }
+function occRemoveOtherInclusion(i, j){ occurrences[i].otherInclusions.splice(j, 1); renderOccurrences(); updatePreview(); }
+
+function renderPillRow(rowKey, options, current, onClickFn){
+  return options.map(opt =>
+    `<div class="quantity-pill ${current === opt ? 'on' : ''}" onclick="${onClickFn}('${opt}')">${opt}</div>`
+  ).join('');
+}
+
+function renderOccurrences(){
+  const container = document.getElementById('occurrencesContainer');
+  container.innerHTML = occurrences.map((occ, i) => {
+    const detailHtml = !occ.customized ? '' : `
+      <div class="occ-detail">
+        <div class="occ-mini-title">Location</div>
+        <div class="form-row"><input type="text" placeholder="Address" value="${occ.address}" oninput="updateOccField(${i},'address',this.value)"></div>
+        <div class="two-col">
+          <div class="form-row"><input type="text" placeholder="Lot" value="${occ.lot}" oninput="updateOccField(${i},'lot',this.value)"></div>
+          <div class="form-row"><input type="text" placeholder="Section" value="${occ.section}" oninput="updateOccField(${i},'section',this.value)"></div>
+        </div>
+        <div class="occ-mini-title">Duration</div>
+        <div class="quantity-row">${renderPillRow('duration', DURATION_OPTIONS, occ.duration, `occSelectQuantity.bind(null,${i},'duration')`)}</div>
+        <div class="occ-mini-title">Cost &amp; what's included</div>
+        <div class="radio-item ${occ.isFree === 'Free' ? 'on' : ''}" onclick="occSelectPriceType(${i},'Free')"><div class="radio-dot"></div><div class="rt-name">Free to attend</div></div>
+        <div class="radio-item ${occ.isFree === 'Paid' ? 'on' : ''}" onclick="occSelectPriceType(${i},'Paid')"><div class="radio-dot"></div><div class="rt-name">Paid per person</div></div>
+        ${occ.isFree === 'Paid' ? `<div class="specifics-box"><label>Price per person</label><input type="number" step="0.01" value="${occ.price}" oninput="updateOccField(${i},'price',this.value)"></div>` : ''}
+        <div class="form-row"><textarea placeholder="What's included" oninput="updateOccField(${i},'included',this.value)">${occ.included}</textarea></div>
+        <div class="occ-mini-title">Visibility &amp; capacity</div>
+        <div class="radio-item ${occ.visibility === 'Public' ? 'on' : ''}" onclick="occSelectVisibility(${i},'Public')"><div class="radio-dot"></div><div class="rt-name">Public</div></div>
+        <div class="radio-item ${occ.visibility === 'Private' ? 'on' : ''}" onclick="occSelectVisibility(${i},'Private')"><div class="radio-dot"></div><div class="rt-name">Private</div></div>
+        <div class="form-row"><input type="number" placeholder="Max attendees (blank = unlimited)" value="${occ.capacity}" oninput="updateOccField(${i},'capacity',this.value)"></div>
+        <div class="occ-mini-title">Age restriction &amp; booking cutoff</div>
+        <div class="form-row"><input type="text" placeholder="Age restriction (optional)" value="${occ.ageRestriction}" oninput="updateOccField(${i},'ageRestriction',this.value)"></div>
+        <div class="quantity-row">${renderPillRow('cutoff', CUTOFF_OPTIONS, occ.cutoff, `occSelectQuantity.bind(null,${i},'cutoff')`)}</div>
+        <div class="occ-mini-title">What's included</div>
+        <div class="check-item ${occ.tvs ? 'on':''}" onclick="occToggleCheck(${i},'tvs')"><div class="check-box">${occ.tvs?'✓':''}</div>TVs</div>
+        <div class="check-item ${occ.redzone ? 'on':''}" onclick="occToggleCheck(${i},'redzone')"><div class="check-box">${occ.redzone?'✓':''}</div>Red Zone</div>
+        <div class="check-item ${occ.seating ? 'on':''}" onclick="occToggleCheck(${i},'seating')"><div class="check-box">${occ.seating?'✓':''}</div>Seating</div>
+        <div class="check-item ${occ.music ? 'on':''}" onclick="occToggleCheck(${i},'music')"><div class="check-box">${occ.music?'✓':''}</div>Music</div>
+        <div class="check-item ${occ.games ? 'on':''}" onclick="occToggleCheck(${i},'games')"><div class="check-box">${occ.games?'✓':''}</div>Drinking games</div>
+        <div class="check-item ${occ.alcohol ? 'on':''}" onclick="occToggleCheck(${i},'alcohol')"><div class="check-box">${occ.alcohol?'✓':''}</div>Alcohol</div>
+        ${occ.alcohol ? `
+          <div class="specifics-box">
+            <label>Provided or BYOB?</label>
+            <div class="radio-item ${occ.alcoholType==='Provided'?'on':''}" onclick="occSelectAlcoholType(${i},'Provided')" style="margin-bottom:6px;"><div class="radio-dot"></div><div class="rt-name">We provide it</div></div>
+            <div class="radio-item ${occ.alcoholType==='BYOB'?'on':''}" onclick="occSelectAlcoholType(${i},'BYOB')" style="margin-bottom:0;"><div class="radio-dot"></div><div class="rt-name">BYOB</div></div>
+          </div>` : ''}
+        <div class="check-item ${occ.food ? 'on':''}" onclick="occToggleCheck(${i},'food')"><div class="check-box">${occ.food?'✓':''}</div>Food</div>
+        ${occ.food ? `
+          <div class="specifics-box">
+            <label>Food options (up to 5)</label>
+            ${occ.foodOptions.map((f,j) => `
+              <div class="dyn-row">
+                <input type="text" value="${f}" placeholder="e.g. Burgers" oninput="occUpdateFoodOption(${i},${j},this.value)">
+                ${occ.foodOptions.length > 1 ? `<div class="remove-x" onclick="occRemoveFoodOption(${i},${j})">✕</div>` : ''}
+              </div>`).join('')}
+            ${occ.foodOptions.length < 5 ? `<div class="add-dyn-row" onclick="occAddFoodOption(${i})">+ Add option (${occ.foodOptions.length}/5)</div>` : ''}
+          </div>` : ''}
+        <div class="form-row" style="margin-top:14px;">
+          <label>Other <span class="hint">(optional, up to 3)</span></label>
+          ${occ.otherInclusions.map((o,j) => `
+            <div class="dyn-row">
+              <input type="text" value="${o}" placeholder="e.g. Cornhole tournament" oninput="occUpdateOtherInclusion(${i},${j},this.value)">
+              <div class="remove-x" onclick="occRemoveOtherInclusion(${i},${j})">✕</div>
+            </div>`).join('')}
+          ${occ.otherInclusions.length < 3 ? `<div class="add-dyn-row" onclick="occAddOtherInclusion(${i})">+ Add option (${occ.otherInclusions.length}/3)</div>` : ''}
+        </div>
+      </div>`;
+
+    return `
+      <div class="occ-card">
+        <div class="occ-head">
+          <div class="occ-label">Date ${i + 2}</div>
+          <div class="occ-remove" onclick="removeOccurrence(${i})">Remove ✕</div>
+        </div>
+        <div class="two-col">
+          <div class="form-row" style="margin-bottom:0;"><input type="date" value="${occ.date}" oninput="updateOccField(${i},'date',this.value)"></div>
+          <div class="form-row" style="margin-bottom:0;"><input type="time" value="${occ.time}" oninput="updateOccField(${i},'time',this.value)"></div>
+        </div>
+        <div class="occ-customize-row" onclick="toggleOccCustomize(${i})">
+          <div class="check-box" style="${occ.customized ? 'background:var(--turf);border-color:var(--turf);color:#fff;' : ''}">${occ.customized ? '✓' : ''}</div>
+          <div class="occ-customize-label">${occ.customized ? 'Customized for this date' : 'Customize this date (otherwise same as Date 1)'}</div>
+        </div>
+        ${detailHtml}
+      </div>`;
+  }).join('');
+
+  document.getElementById('addDateBtn').style.display = occurrences.length >= MAX_DATES ? 'none' : 'block';
+  document.getElementById('datesCapNote').style.display = occurrences.length >= MAX_DATES ? 'block' : 'none';
+}
+
+function selectQuantity(rowId, key, el){
+  document.querySelectorAll('#' + rowId + ' .quantity-pill').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  quantities[key] = el.dataset.val;
+  updatePreview();
+}
+
+function selectPriceType(id){
+  ['price_free','price_paid'].forEach(p => document.getElementById(p).classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  selectedPriceType = id === 'price_free' ? 'Free' : 'Paid';
+  document.getElementById('specifics_paid').style.display = selectedPriceType === 'Paid' ? 'block' : 'none';
+  updatePreview();
+}
+
+function selectVisibility(id){
+  ['vis_public','vis_private'].forEach(p => document.getElementById(p).classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  selectedVisibility = id === 'vis_public' ? 'Public' : 'Private';
+  updatePreview();
+}
+
+function selectAlcoholType(id){
+  ['alc_provided','alc_byob'].forEach(p => document.getElementById(p).classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  selectedAlcoholType = id === 'alc_provided' ? 'Provided' : 'BYOB';
+  updatePreview();
+}
+
+function toggleSimpleCheck(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('on');
+  const on = el.classList.contains('on');
+  simpleChecks[id] = on;
+  const box = el.querySelector('.check-box');
+  box.textContent = on ? '✓' : '';
+  const specifics = document.getElementById('specifics_' + id.replace(/^chk_/, ''));
+  if(specifics) specifics.style.display = on ? 'block' : 'none';
+  if(id === 'chk_food' && on) renderFoodOptions();
+  updatePreview();
+}
+
+function renderFoodOptions(){
+  const container = document.getElementById('foodOptionsContainer');
+  let html = foodOptions.map((opt, i) => `
+    <div class="dyn-row">
+      <input type="text" value="${opt}" placeholder="e.g. Burgers" oninput="updateFoodOption(${i}, this.value)">
+      ${foodOptions.length > 1 ? `<div class="remove-x" onclick="removeFoodOption(${i})">✕</div>` : ''}
+    </div>`).join('');
+  if(foodOptions.length < 5){
+    html += `<div class="add-dyn-row" onclick="addFoodOption()">+ Add option (${foodOptions.length}/5)</div>`;
+  }
+  container.innerHTML = html;
+}
+function updateFoodOption(i, v){ foodOptions[i] = v; updatePreview(); }
+function addFoodOption(){ if(foodOptions.length < 5){ foodOptions.push(''); renderFoodOptions(); } updatePreview(); }
+function removeFoodOption(i){ foodOptions.splice(i, 1); renderFoodOptions(); updatePreview(); }
+
+function renderOtherInclusions(){
+  const container = document.getElementById('otherInclusionsContainer');
+  let html = otherInclusions.map((opt, i) => `
+    <div class="dyn-row">
+      <input type="text" value="${opt}" placeholder="e.g. Cornhole tournament" oninput="updateOtherInclusion(${i}, this.value)">
+      <div class="remove-x" onclick="removeOtherInclusion(${i})">✕</div>
+    </div>`).join('');
+  if(otherInclusions.length < 3){
+    html += `<div class="add-dyn-row" onclick="addOtherInclusion()">+ Add option (${otherInclusions.length}/3)</div>`;
+  }
+  container.innerHTML = html;
+}
+function updateOtherInclusion(i, v){ otherInclusions[i] = v; updatePreview(); }
+function addOtherInclusion(){ if(otherInclusions.length < 3){ otherInclusions.push(''); renderOtherInclusions(); } updatePreview(); }
+function removeOtherInclusion(i){ otherInclusions.splice(i, 1); renderOtherInclusions(); updatePreview(); }
+
+/* ---- Photo grid (up to 4 photos, shared across all dates) ---- */
+function renderPortfolio(){
+  const container = document.getElementById('portfolioContainer');
+  let html = photoFiles.map((f, i) => `
+    <div class="portfolio-tile filled">
+      ✅
+      <div class="portfolio-remove-x" onclick="removePhoto(${i})">✕</div>
+    </div>`).join('');
+  if(photoFiles.length < 4){
+    html += `
+      <label class="portfolio-tile add">
+        <span>+</span>
+        <input type="file" accept="image/*" onchange="addPhoto(this)">
+      </label>`;
+  }
+  container.innerHTML = html;
+}
+function addPhoto(el){
+  if(el.files && el.files[0] && photoFiles.length < 4){
+    photoFiles.push(el.files[0]);
+    renderPortfolio();
+    updatePreview();
+  }
+}
+function removePhoto(i){
+  photoFiles.splice(i, 1);
+  renderPortfolio();
+  updatePreview();
+}
+
+function handleCoiUpload(el){
+  if(el.files && el.files[0]){
+    coiFile = el.files[0];
+    coiUploaded = true;
+    document.getElementById('coiRow').style.borderStyle = 'solid';
+    document.getElementById('coiRow').style.borderColor = 'var(--turf)';
+    document.getElementById('coiText').textContent = '✓ ' + el.files[0].name;
+  }
+  updatePreview();
+}
+
+function updatePreview(){
+  const name = document.getElementById('f_name').value;
+  const address = document.getElementById('f_address').value;
+  const lot = document.getElementById('f_lot').value;
+  const section = document.getElementById('f_section').value;
+  const date = document.getElementById('f_date').value;
+  const time = document.getElementById('f_time').value;
+  const included = document.getElementById('f_included').value;
+  const capacity = document.getElementById('f_capacity').value;
+  const ageRestriction = document.getElementById('f_agerestriction').value;
+
+  document.getElementById('ip_contact').textContent = document.getElementById('f_contactname').value || '—';
+  document.getElementById('ip_phone').textContent = document.getElementById('f_phone').value || '—';
+  document.getElementById('ip_email').textContent = document.getElementById('f_email').value || '—';
+  document.getElementById('ip_insurance').textContent = coiUploaded ? 'Uploaded ✓' : 'Not uploaded';
+
+  const hasContent = name || address || selectedPriceType || photoFiles.length;
+  const preview = document.getElementById('previewInner');
+  if(!hasContent){
+    preview.innerHTML = '<div class="pv-empty">Fill out the form to see your listing take shape here.</div>';
+    return;
+  }
+
+  const tags = [];
+  if(simpleChecks.chk_tvs) tags.push('📺 TVs');
+  if(simpleChecks.chk_redzone) tags.push('🏈 Red Zone');
+  if(simpleChecks.chk_seating) tags.push('🪑 Seating');
+  if(simpleChecks.chk_music) tags.push('🎵 Music');
+  if(simpleChecks.chk_games) tags.push('🎯 Drinking games');
+  if(simpleChecks.chk_alcohol) tags.push(`🍺 ${selectedAlcoholType || 'Alcohol'}`);
+  if(simpleChecks.chk_food) tags.push('🍔 Food');
+  otherInclusions.filter(o => o.trim()).forEach(o => tags.push(`✨ ${o}`));
+  if(capacity) tags.push(`👥 Max ${capacity}`);
+  if(ageRestriction) tags.push(`🔞 ${ageRestriction}`);
+  if(quantities.cutoff && quantities.cutoff !== 'No cutoff') tags.push(`⏱️ Book by ${quantities.cutoff}`);
+
+  const locParts = [address];
+  if(lot) locParts.push(`Lot ${lot}`);
+  if(section) locParts.push(section);
+
+  const metaParts = [];
+  if(date) metaParts.push(new Date(date + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric'}));
+  if(time){
+    let [h,m] = time.split(':').map(Number);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if(h === 0) h = 12;
+    metaParts.push(`${h}:${String(m).padStart(2,'0')} ${ampm}`);
+  }
+  if(quantities.duration) metaParts.push(quantities.duration);
+
+  const priceTag = selectedPriceType === 'Free'
+    ? `<span class="pv-tag price">Free</span>`
+    : (selectedPriceType === 'Paid'
+      ? `<span class="pv-tag price">$${document.getElementById('spec_price').value || '0.00'}/person</span>`
+      : '');
+
+  const visBadge = selectedVisibility === 'Private'
+    ? `<span class="pv-badge private">Private</span>`
+    : (selectedVisibility === 'Public' ? `<span class="pv-badge">Public</span>` : '');
+
+  preview.innerHTML = `
+    <div class="pv-card">
+      <div class="pv-photo ${photoFiles.length ? 'filled' : ''}">
+        ${visBadge}
+        ${photoFiles.length ? '🎉 ' + (photoFiles.length > 1 ? `(+${photoFiles.length - 1} more)` : '') : '📷'}
+      </div>
+      <div class="pv-body">
+        <div class="pv-title">${name || 'Your Tailgate Name'}</div>
+        <div class="pv-venue">${locParts.filter(Boolean).join(' · ') || 'Address · Lot · Section'}</div>
+        <div class="pv-meta">${metaParts.join(' · ') || 'Date · Time · Duration'}</div>
+        <div class="pv-tag-row">
+          ${priceTag}
+          ${tags.map(t => `<span class="pv-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${included ? `<div class="pv-note">Includes: ${included}</div>` : ''}
+    ${simpleChecks.chk_food ? `<div class="pv-note">Food options shown once a fan taps into this listing, not on the card above.</div>` : ''}
+    ${occurrences.length ? `<div class="pv-note">+ ${occurrences.length} more date${occurrences.length === 1 ? '' : 's'} listed separately, each reviewed on its own.</div>` : ''}`;
+}
+
+async function uploadFile(bucket, file){
+  const ext = file.name.split('.').pop();
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabaseClient.storage.from(bucket).upload(path, file);
+  if(error) throw new Error(`Failed to upload to ${bucket}: ${error.message}`);
+  const { data } = supabaseClient.storage.from(bucket).getPublicUrl(path);
+  return data.publicUrl;
+}
+
+function validateOccurrence(occ, label){
+  if(!occ.date || !occ.time) return `${label} needs both a date and a start time.`;
+  if(occ.customized){
+    if(!occ.address) return `${label} is customized but missing an address.`;
+    if(!occ.duration) return `${label} is customized but missing a duration.`;
+    if(!occ.isFree) return `${label} is customized but missing Free/Paid.`;
+    if(occ.isFree === 'Paid' && !occ.price) return `${label} is Paid but missing a price per person.`;
+    if(!occ.included || !occ.included.trim()) return `${label} is customized but missing what's included.`;
+    if(!occ.visibility) return `${label} is customized but missing Public/Private visibility.`;
+    if(!occ.cutoff) return `${label} is customized but missing a booking cutoff.`;
+    if(occ.alcohol && !occ.alcoholType) return `${label} has Alcohol checked but no Provided/BYOB selection.`;
+  }
+  return null;
+}
+
+async function submitApplication(){
+  const name = document.getElementById('f_name').value;
+  const address = document.getElementById('f_address').value;
+  const date = document.getElementById('f_date').value;
+  const time = document.getElementById('f_time').value;
+  const included = document.getElementById('f_included').value;
+  const contactName = document.getElementById('f_contactname').value;
+  const phone = document.getElementById('f_phone').value;
+  const email = document.getElementById('f_email').value;
+
+  if(!name || !address || !date || !time || !quantities.duration || !selectedPriceType || !included.trim()
+     || !selectedVisibility || !quantities.cutoff || !contactName || !phone || !email){
+    alert('Please complete: event name, address, date, start time, duration, free/paid, what\'s included, visibility, booking cutoff, and your contact name, phone, and email before submitting.');
+    return;
+  }
+  if(selectedPriceType === 'Paid' && !document.getElementById('spec_price').value){
+    alert('Please add a price per person, or switch to Free to attend.');
+    return;
+  }
+  if(simpleChecks.chk_alcohol && !selectedAlcoholType){
+    alert('Please specify whether alcohol is provided or BYOB.');
+    return;
+  }
+
+  for(let i = 0; i < occurrences.length; i++){
+    const err = validateOccurrence(occurrences[i], `Date ${i + 2}`);
+    if(err){ alert(err); return; }
+  }
+
+  if(!supabaseClient){
+    alert('This form is not connected to a database yet — SUPABASE_URL and SUPABASE_ANON_KEY need to be filled in at the top of the script before real submissions can be saved. Ask your developer to complete setup.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Uploading...';
+
+  try {
+    const photoUrls = [];
+    for(const f of photoFiles){ photoUrls.push(await uploadFile('tailgate-photos', f)); }
+    const coiUrl = coiFile ? await uploadFile('tailgate-coi-docs', coiFile) : null;
+
+    submitBtn.textContent = 'Saving...';
+
+    const seriesId = crypto.randomUUID();
+    const validFoodOptions = simpleChecks.chk_food ? foodOptions.map(f => f.trim()).filter(Boolean) : [];
+
+    const baseRow = {
+      status: 'pending',
+      series_id: seriesId,
+      event_name: name,
+      address: address,
+      lot: document.getElementById('f_lot').value || null,
+      section: document.getElementById('f_section').value || null,
+      event_date: date,
+      start_time: time,
+      duration: quantities.duration,
+      visibility: selectedVisibility,
+      capacity: document.getElementById('f_capacity').value ? Number(document.getElementById('f_capacity').value) : null,
+      is_free: selectedPriceType === 'Free',
+      price_per_person: selectedPriceType === 'Paid' ? Number(document.getElementById('spec_price').value) : null,
+      whats_included: included.trim(),
+      age_restriction: document.getElementById('f_agerestriction').value || null,
+      booking_cutoff: quantities.cutoff,
+      photo_urls: photoUrls,
+      has_tvs: !!simpleChecks.chk_tvs,
+      has_redzone: !!simpleChecks.chk_redzone,
+      has_seating: !!simpleChecks.chk_seating,
+      has_music: !!simpleChecks.chk_music,
+      has_drinking_games: !!simpleChecks.chk_games,
+      has_alcohol: !!simpleChecks.chk_alcohol,
+      alcohol_type: simpleChecks.chk_alcohol ? selectedAlcoholType : null,
+      has_food: !!simpleChecks.chk_food,
+      food_options: validFoodOptions,
+      other_inclusions: otherInclusions.map(o => o.trim()).filter(Boolean),
+      contact_name: contactName,
+      phone: phone,
+      email: email,
+      social_link: document.getElementById('f_social').value || null,
+      website: document.getElementById('f_website').value || null,
+      coi_url: coiUrl
+    };
+
+    const rows = [baseRow];
+    occurrences.forEach(occ => {
+      if(occ.customized){
+        rows.push({
+          status: 'pending',
+          series_id: seriesId,
+          event_name: name,
+          address: occ.address,
+          lot: occ.lot || null,
+          section: occ.section || null,
+          event_date: occ.date,
+          start_time: occ.time,
+          duration: occ.duration,
+          visibility: occ.visibility,
+          capacity: occ.capacity ? Number(occ.capacity) : null,
+          is_free: occ.isFree === 'Free',
+          price_per_person: occ.isFree === 'Paid' ? Number(occ.price) : null,
+          whats_included: occ.included.trim(),
+          age_restriction: occ.ageRestriction || null,
+          booking_cutoff: occ.cutoff,
+          photo_urls: photoUrls,
+          has_tvs: occ.tvs, has_redzone: occ.redzone, has_seating: occ.seating,
+          has_music: occ.music, has_drinking_games: occ.games,
+          has_alcohol: occ.alcohol, alcohol_type: occ.alcohol ? occ.alcoholType : null,
+          has_food: occ.food, food_options: occ.food ? occ.foodOptions.map(f=>f.trim()).filter(Boolean) : [],
+          other_inclusions: occ.otherInclusions.map(o => o.trim()).filter(Boolean),
+          contact_name: contactName, phone: phone, email: email,
+          social_link: document.getElementById('f_social').value || null,
+          website: document.getElementById('f_website').value || null,
+          coi_url: coiUrl
+        });
+      } else {
+        rows.push(Object.assign({}, baseRow, { event_date: occ.date, start_time: occ.time }));
+      }
+    });
+
+    const { error: insertError } = await supabaseClient.from('tailgate_listings').insert(rows);
+    if(insertError) throw new Error(insertError.message);
+
+    const banner = document.getElementById('confirmBanner');
+    banner.classList.add('show');
+    submitBtn.textContent = 'Application Submitted ✓';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+  } catch(err) {
+    alert('Something went wrong submitting your application: ' + err.message + '\n\nYour information was not lost — please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+}
+
+renderPortfolio();
+renderOccurrences();
+renderOtherInclusions();
+</script>
+</body>
+</html>

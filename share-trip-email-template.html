@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{USER_NAME}} shared a trip with you on Road Team Takeover</title>
+<!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<![endif]-->
+</head>
+<body style="margin:0; padding:0; background-color:#F5F3F1; font-family:'Inter',Arial,Helvetica,sans-serif;">
+
+  <!-- Preheader (hidden, shows in inbox preview text) -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+    {{USER_NAME}} is heading to {{CITY}} for {{MATCHUP}} — here's the full itinerary.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F3F1;">
+    <tr>
+      <td align="center" style="padding:24px 16px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#FFFFFF; border-radius:16px; overflow:hidden;">
+
+          <!-- ===== HEADER: logo centered on dark purple ===== -->
+          <tr>
+            <td align="center" style="background-color:#2A0845; padding:28px 20px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="background-color:#C6FF3D; width:40px; height:40px; border-radius:10px; text-align:center; vertical-align:middle; font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:15px; color:#1A0530;">
+                    RT
+                  </td>
+                  <td style="padding-left:10px; text-align:left; vertical-align:middle;">
+                    <div style="font-family:'Inter',Arial,sans-serif; font-size:10px; font-weight:700; letter-spacing:.14em; color:#C9A8E8; text-transform:uppercase; line-height:1.2;">ROAD TEAM</div>
+                    <div style="font-family:'Oswald',Arial,sans-serif; font-size:18px; font-weight:700; letter-spacing:.02em; color:#C6FF3D; text-transform:uppercase; line-height:1.2;">TAKEOVER</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== BODY ===== -->
+          <tr>
+            <td style="padding:32px 32px 8px;">
+              <p style="margin:0 0 18px; font-family:'Inter',Arial,sans-serif; font-size:15px; line-height:1.6; color:#20180F;">
+                <strong>{{USER_NAME}}</strong> is going on a trip to <strong>{{CITY}}</strong> for <strong>{{MATCHUP}}</strong> on <strong>{{DATE_RANGE}}</strong>.
+              </p>
+              <p style="margin:0 0 24px; font-family:'Inter',Arial,sans-serif; font-size:15px; line-height:1.6; color:#20180F;">
+                <!-- {{SHARE_MESSAGE}}: Can View -> "{{USER_NAME}} has shared their travel itinerary with you."
+                     Can Edit / Can Edit & Traveling With -> "{{USER_NAME}} has invited you to help plan and edit their travel itinerary." -->
+                {{SHARE_MESSAGE}}
+              </p>
+            </td>
+          </tr>
+
+          <!-- ===== ITINERARY ===== -->
+          <tr>
+            <td style="padding:0 32px 8px;">
+              <div style="font-family:'Oswald',Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#5C7A17; margin-bottom:14px;">
+                Trip Itinerary
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                {{ITINERARY_ROWS}}
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== CTA BUTTON ===== -->
+          <tr>
+            <td align="center" style="padding:28px 32px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" style="background-color:#C6FF3D; border-radius:100px;">
+                    <a href="{{APP_DOWNLOAD_LINK}}" target="_blank" style="display:inline-block; padding:14px 32px; font-family:'Inter',Arial,sans-serif; font-size:14px; font-weight:700; color:#1A0530; text-decoration:none;">
+                      Download the Road Team Takeover App
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== DIVIDER ===== -->
+          <tr><td style="border-top:1px solid #E5E1DC;"></td></tr>
+
+          <!-- ===== DISCLOSURE + OPT-OUT ===== -->
+          <tr>
+            <td style="padding:24px 32px 8px;">
+              <p style="margin:0 0 10px; font-family:'Inter',Arial,sans-serif; font-size:11.5px; line-height:1.6; color:#6B6058;">
+                This email was sent to you at the request of {{USER_NAME}}, who provided your email address to Road Team Takeover for the purpose of sending this message.
+              </p>
+              <p style="margin:0 0 20px; font-family:'Inter',Arial,sans-serif; font-size:11.5px; line-height:1.6;">
+                <a href="{{OPT_OUT_LINK}}" style="color:#5C7A17; text-decoration:underline;">Click here to opt out of messages from Road Team Takeover.</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- ===== SOCIAL LINKS ===== -->
+          <tr>
+            <td align="center" style="padding:0 32px 20px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_INSTAGRAM}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">Instagram</a></td>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_X}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">X</a></td>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_FACEBOOK}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">Facebook</a></td>
+                  <td style="padding:0 8px;"><a href="{{SOCIAL_TIKTOK}}" style="color:#2A0845; text-decoration:none; font-family:'Inter',Arial,sans-serif; font-size:12px; font-weight:700;">TikTok</a></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== LEGAL FOOTER ===== -->
+          <tr>
+            <td align="center" style="background-color:#F5F3F1; padding:20px 32px 28px;">
+              <p style="margin:0 0 6px; font-family:'Inter',Arial,sans-serif; font-size:10.5px; line-height:1.6; color:#6B6058; text-align:center;">
+                © {{COPYRIGHT_YEARS}} RTT Technology Inc. All rights reserved. Road Team Takeover is a registered trademark of RTT Technology Inc.
+              </p>
+              <p style="margin:0 0 14px; font-family:'Inter',Arial,sans-serif; font-size:10.5px; line-height:1.6; color:#6B6058; text-align:center;">
+                Other trademarks are the property of their respective owners.
+              </p>
+              <p style="margin:0; font-family:'Inter',Arial,sans-serif; font-size:10.5px; line-height:1.6; color:#6B6058; text-align:center;">
+                <a href="{{PRIVACY_POLICY_LINK}}" style="color:#6B6058; text-decoration:underline;">Our Privacy Policy</a>
+                &nbsp;·&nbsp;
+                <a href="{{CONTACT_US_LINK}}" style="color:#6B6058; text-decoration:underline;">Contact Us</a>
+                &nbsp;·&nbsp;
+                <a href="{{UNSUBSCRIBE_LINK}}" style="color:#6B6058; text-decoration:underline;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover — Listing Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D; --brand-dim:#5C7A17; --brand-light:#F0E4FF;
+    --ink:#2A0845; --surface:#3D0F63; --line:#55187F;
+    --paper:#F5F3F1; --card:#FFFFFF; --card-line:#E5E1DC;
+    --turf:#00C2A8; --turf-light:#D6FBF5; --away:#FF3D7F;
+    --text:#F3E9FF; --text-dim:#C9A8E8; --ink-text:#20180F; --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif; --body:'Inter', sans-serif; --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{ background:var(--ink); color:var(--text); padding:18px 28px; display:flex; align-items:center; gap:12px; }
+  .brandmark{ width:32px; height:32px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:13px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:16px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .topbar .page-title{ margin-left:14px; padding-left:14px; border-left:1px solid var(--line); font-family:var(--display); font-size:15px; font-weight:600; }
+  .topbar .signout{ margin-left:auto; font-size:12px; color:var(--text-dim); cursor:pointer; text-decoration:underline; }
+
+  .shell{ max-width:900px; margin:0 auto; padding:28px 24px 80px; }
+
+  /* ---- Login ---- */
+  .login-card{ max-width:380px; margin:60px auto; background:#fff; border:1px solid var(--card-line); border-top:3px solid var(--brand); border-radius:14px; padding:28px; }
+  .login-card h1{ font-family:var(--display); font-size:18px; margin:0 0 6px; }
+  .login-card p{ font-size:12.5px; color:var(--ink-dim); margin:0 0 18px; }
+  .form-row{ margin-bottom:14px; }
+  .form-row label{ display:block; font-size:11px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:5px; }
+  .form-row input, .form-row select{ width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-size:13.5px; font-family:var(--body); }
+  .btn-primary{ width:100%; background:var(--brand); color:#1A0530; border:none; padding:12px; border-radius:100px; font-weight:700; font-size:13.5px; cursor:pointer; }
+  .login-error{ color:var(--away); font-size:12px; margin-top:10px; display:none; }
+  .login-error.show{ display:block; }
+
+  /* ---- Pending list ---- */
+  .status-banner{ background:#fff; border:1px solid var(--card-line); border-radius:14px; padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; }
+  .status-banner h1{ font-family:var(--display); font-size:18px; margin:0; }
+  .status-banner .count{ font-family:var(--mono); font-size:13px; color:var(--ink-dim); }
+  .refresh-btn{ background:var(--ink); color:var(--text); border:none; padding:8px 16px; border-radius:100px; font-size:12px; font-weight:700; cursor:pointer; }
+
+  .empty-state{ text-align:center; padding:60px 20px; color:var(--ink-dim); }
+  .empty-state .ic{ font-size:36px; margin-bottom:10px; }
+
+  .app-card{ background:#fff; border:1px solid var(--card-line); border-radius:14px; margin-bottom:18px; overflow:hidden; }
+  .app-head{ background:var(--ink); color:var(--text); padding:16px 20px; }
+  .app-head .biz-name{ font-family:var(--display); font-size:16px; font-weight:600; }
+  .app-head .biz-meta{ font-size:11.5px; color:var(--text-dim); margin-top:3px; }
+  .app-internal{ padding:14px 20px; border-bottom:1px solid var(--card-line); background:#FFF8FA; }
+  .app-internal .ai-row{ display:flex; justify-content:space-between; font-size:12px; padding:4px 0; }
+  .app-internal .ai-row span:first-child{ color:var(--ink-dim); }
+  .app-internal .ai-row span:last-child{ font-weight:600; }
+  .app-internal a{ color:var(--away); font-weight:700; text-decoration:none; }
+
+  .listing-row{ padding:16px 20px; border-bottom:1px solid #F1EEEA; display:flex; gap:14px; align-items:flex-start; }
+  .listing-row:last-child{ border-bottom:none; }
+  .listing-photo{
+    width:70px; height:70px; border-radius:10px; flex-shrink:0; object-fit:cover;
+    background:repeating-linear-gradient(135deg,#E9EBEC,#E9EBEC 6px,#DFE1E3 6px,#DFE1E3 12px);
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+  }
+  .listing-body{ flex:1; min-width:0; }
+  .listing-badge{ display:inline-block; background:var(--brand-light); color:var(--brand-dim); font-size:10px; font-weight:700; padding:3px 9px; border-radius:100px; margin-bottom:5px; }
+  .listing-cats{ font-size:11px; color:var(--ink-dim); margin-bottom:6px; }
+  .listing-prices{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+  .price-chip{ font-size:10.5px; font-weight:700; background:var(--turf-light); color:var(--turf); padding:3px 9px; border-radius:100px; }
+  .listing-tags{ font-size:11px; color:var(--ink-dim); line-height:1.5; }
+  .listing-tags b{ color:var(--ink-text); }
+  .listing-tags.not-incl{ color:var(--away); }
+  .listing-tags.not-incl b{ color:var(--away); }
+  .listing-actions{ display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+  .btn-approve{ background:var(--turf); color:#fff; border:none; padding:9px 16px; border-radius:100px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .btn-reject{ background:transparent; color:var(--away); border:1.5px solid var(--away); padding:8px 16px; border-radius:100px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .listing-status{ font-size:11px; font-weight:700; padding:6px 12px; border-radius:100px; text-align:center; }
+  .listing-status.approved{ background:var(--turf-light); color:var(--turf); }
+  .listing-status.rejected{ background:#FFE0EC; color:var(--away); }
+
+  /* ---- Tab switcher ---- */
+  .review-tabs{ display:flex; gap:8px; margin-bottom:16px; }
+  .review-tab{
+    padding:10px 18px; border-radius:100px; border:1.5px solid var(--card-line); background:#fff;
+    font-size:13px; font-weight:700; color:var(--ink-dim); cursor:pointer;
+  }
+  .review-tab.on{ background:var(--ink); color:var(--text); border-color:var(--ink); }
+  .review-tab .tab-count{ font-family:var(--mono); margin-left:4px; }
+
+  /* ---- Event-specific tags ---- */
+  .event-tag-row{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .event-tag{ font-size:10.5px; font-weight:700; background:var(--turf-light); color:var(--turf); padding:3px 9px; border-radius:100px; }
+  .event-tag.fan{ background:var(--brand-light); color:var(--brand-dim); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+  <div class="page-title">Listing Review</div>
+  <div class="signout" id="signOutBtn" style="display:none;" onclick="signOut()">Sign out</div>
+</div>
+
+<div class="shell">
+
+  <!-- Login -->
+  <div class="login-card" id="loginCard">
+    <h1>Staff Sign In</h1>
+    <p>Sign in with your Supabase staff account to review pending listings.</p>
+    <div class="form-row">
+      <label>Email</label>
+      <input type="email" id="login_email" placeholder="you@roadteamtakeover.com">
+    </div>
+    <div class="form-row">
+      <label>Password</label>
+      <input type="password" id="login_password" placeholder="••••••••">
+    </div>
+    <button class="btn-primary" onclick="signIn()">Sign In</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+
+  <!-- Review area (shown after sign-in) -->
+  <div id="reviewArea" style="display:none;">
+    <div class="review-tabs">
+      <div class="review-tab on" id="tab_transportation" onclick="switchReviewTab('transportation')">Transportation <span class="tab-count" id="count_transportation"></span></div>
+      <div class="review-tab" id="tab_events" onclick="switchReviewTab('events')">Events <span class="tab-count" id="count_events"></span></div>
+      <div class="review-tab" id="tab_tours" onclick="switchReviewTab('tours')">Tours <span class="tab-count" id="count_tours"></span></div>
+      <div class="review-tab" id="tab_tailgate" onclick="switchReviewTab('tailgate')">Tailgate <span class="tab-count" id="count_tailgate"></span></div>
+    </div>
+    <div class="status-banner">
+      <div>
+        <h1 id="reviewTitle">Pending Transportation Listings</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="count" id="pendingCount">— pending</span>
+        <button class="refresh-btn" onclick="loadPending()">↻ Refresh</button>
+      </div>
+    </div>
+    <div id="pendingList"></div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+  const supabaseClient = (SUPABASE_URL.startsWith('http'))
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+</script>
+
+<script>
+async function signIn(){
+  const errorEl = document.getElementById('loginError');
+  errorEl.classList.remove('show');
+
+  if(!supabaseClient){
+    errorEl.textContent = 'This page is not connected to a database yet — SUPABASE_URL and SUPABASE_ANON_KEY need to be filled in at the top of the script.';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  const email = document.getElementById('login_email').value;
+  const password = document.getElementById('login_password').value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if(error){
+    errorEl.textContent = error.message;
+    errorEl.classList.add('show');
+    return;
+  }
+
+  document.getElementById('loginCard').style.display = 'none';
+  document.getElementById('reviewArea').style.display = 'block';
+  document.getElementById('signOutBtn').style.display = 'block';
+  loadPending();
+}
+
+async function signOut(){
+  if(supabaseClient) await supabaseClient.auth.signOut();
+  document.getElementById('loginCard').style.display = 'block';
+  document.getElementById('reviewArea').style.display = 'none';
+  document.getElementById('signOutBtn').style.display = 'none';
+}
+
+let currentReviewType = 'transportation';
+const TABLE_BY_TYPE = { transportation: 'transportation_listings', events: 'event_listings', tours: 'tour_listings', tailgate: 'tailgate_listings' };
+const TITLE_BY_TYPE = { transportation: 'Pending Transportation Listings', events: 'Pending Event Listings', tours: 'Pending Tour Listings', tailgate: 'Pending Tailgate Listings' };
+
+async function switchReviewTab(type){
+  currentReviewType = type;
+  document.getElementById('tab_transportation').classList.toggle('on', type === 'transportation');
+  document.getElementById('tab_events').classList.toggle('on', type === 'events');
+  document.getElementById('tab_tours').classList.toggle('on', type === 'tours');
+  document.getElementById('tab_tailgate').classList.toggle('on', type === 'tailgate');
+  document.getElementById('reviewTitle').textContent = TITLE_BY_TYPE[type];
+  await loadPending();
+}
+
+async function refreshTabCounts(){
+  if(!supabaseClient) return;
+  for(const type of ['transportation', 'events', 'tours', 'tailgate']){
+    const { count } = await supabaseClient
+      .from(TABLE_BY_TYPE[type])
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'pending');
+    document.getElementById('count_' + type).textContent = count != null ? `(${count})` : '';
+  }
+}
+
+async function loadPending(){
+  if(!supabaseClient) return;
+  const table = TABLE_BY_TYPE[currentReviewType];
+  const { data, error } = await supabaseClient
+    .from(table)
+    .select('*')
+    .eq('status', 'pending')
+    .order('created_at', { ascending: true });
+
+  if(error){
+    document.getElementById('pendingList').innerHTML = `<div class="empty-state">Error loading listings: ${error.message}</div>`;
+    return;
+  }
+
+  if(currentReviewType === 'transportation') renderPendingTransportation(data || []);
+  else if(currentReviewType === 'events') renderPendingEvents(data || []);
+  else if(currentReviewType === 'tours') renderPendingTours(data || []);
+  else renderPendingTailgate(data || []);
+
+  refreshTabCounts();
+}
+
+function groupBySubmission(rows){
+  const groups = {};
+  rows.forEach(row => {
+    if(!groups[row.submission_group_id]) groups[row.submission_group_id] = [];
+    groups[row.submission_group_id].push(row);
+  });
+  return Object.values(groups);
+}
+
+function renderPendingTransportation(rows){
+  document.getElementById('pendingCount').textContent = `${rows.length} pending`;
+  const container = document.getElementById('pendingList');
+
+  if(rows.length === 0){
+    container.innerHTML = `<div class="empty-state"><div class="ic">✅</div>You're all caught up — no pending listings right now.</div>`;
+    return;
+  }
+
+  const groups = groupBySubmission(rows);
+
+  container.innerHTML = groups.map(group => {
+    const first = group[0];
+    const listingsHtml = group.map(row => {
+      const priceChips = [];
+      if(row.price_oneway) priceChips.push(`One-Way $${row.price_oneway}`);
+      if(row.price_roundtrip) priceChips.push(`Round Trip $${row.price_roundtrip}`);
+      if(row.price_hourly) priceChips.push(`Hourly $${row.price_hourly}/hr${row.hourly_min_hours ? ` (${row.hourly_min_hours}hr min)` : ''}`);
+
+      const inclusions = (row.inclusions || []).join(', ');
+      const notIncluded = (row.not_included || []).map(n => {
+        if(n.type === 'mandatory') return `${n.label} (required${n.price ? ', $'+n.price : ''})`;
+        return `${n.label}${n.price ? ' (~$'+n.price+')' : ' (optional)'}`;
+      }).join(', ');
+
+      return `
+        <div class="listing-row" data-id="${row.id}">
+          ${row.vehicle_photo_url
+            ? `<img class="listing-photo" src="${row.vehicle_photo_url}" alt="Vehicle photo">`
+            : `<div class="listing-photo">📷</div>`}
+          <div class="listing-body">
+            <div class="listing-badge">${row.service_type}</div>
+            <div class="listing-cats">${(row.listing_categories || []).join(' · ')} · Up to ${row.capacity} passengers</div>
+            ${priceChips.length ? `<div class="listing-prices">${priceChips.map(p => `<span class="price-chip">${p}</span>`).join('')}</div>` : ''}
+            ${inclusions ? `<div class="listing-tags"><b>Includes:</b> ${inclusions}</div>` : ''}
+            ${notIncluded ? `<div class="listing-tags not-incl"><b>Not included:</b> ${notIncluded}</div>` : ''}
+          </div>
+          <div class="listing-actions">
+            <button class="btn-approve" onclick="reviewListing('${row.id}','approved', this, 'transportation_listings')">Approve</button>
+            <button class="btn-reject" onclick="reviewListing('${row.id}','rejected', this, 'transportation_listings')">Reject</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="app-card">
+        <div class="app-head">
+          <div class="biz-name">${first.business_name}</div>
+          <div class="biz-meta">Submitted ${new Date(first.created_at).toLocaleDateString()} · ${group.length} listing${group.length > 1 ? 's' : ''} in this application</div>
+        </div>
+        <div class="app-internal">
+          <div class="ai-row"><span>Point of contact</span><span>${first.contact_name || '—'}</span></div>
+          <div class="ai-row"><span>Phone</span><span>${first.business_phone || '—'}</span></div>
+          <div class="ai-row"><span>Website</span><span>${first.website || '—'}</span></div>
+          <div class="ai-row"><span>Preferred contact method</span><span>${first.preferred_contact_method || '—'}</span></div>
+          <div class="ai-row"><span>Insurance on file</span><span>${first.insurance_url ? `<a href="${first.insurance_url}" target="_blank">View document ↗</a>` : 'Not uploaded'}</span></div>
+        </div>
+        ${listingsHtml}
+      </div>`;
+  }).join('');
+}
+
+function renderPendingEvents(rows){
+  document.getElementById('pendingCount').textContent = `${rows.length} pending`;
+  const container = document.getElementById('pendingList');
+
+  if(rows.length === 0){
+    container.innerHTML = `<div class="empty-state"><div class="ic">✅</div>You're all caught up — no pending events right now.</div>`;
+    return;
+  }
+
+  container.innerHTML = rows.map(row => {
+    const tags = [];
+    if(row.tv_quantity && row.tv_quantity !== 'None') tags.push(`📺 ${row.tv_quantity} of TVs`);
+    if(row.tv_audio) tags.push(`🔊 Audio ${row.tv_audio}`);
+    if(row.food_specials) tags.push(`🍽️ ${row.food_specials_detail || 'Food specials'}`);
+    if(row.drink_specials) tags.push(`🍺 ${row.drink_specials_detail || 'Drink specials'}`);
+    if(row.raffle) tags.push(`🎟️ Raffle: ${row.raffle_detail || '—'}`);
+    if(row.giveaway) tags.push(`🎁 Giveaway: ${row.giveaway_detail || '—'}`);
+    if(row.auction) tags.push(`🔨 Auction: ${row.auction_detail || '—'}`);
+    if(row.seating && row.seating.length) tags.push(`🪑 ${row.seating.join(', ')}`);
+    if(row.cover_charge) tags.push(`🚪 Cover: ${row.cover_charge_detail || '—'}`);
+    if(row.presale_tickets) tags.push(`🎫 Presale $${row.presale_price}/person`);
+    if(row.famous_for) tags.push(`⭐ Famous for: ${row.famous_for_detail || '—'}`);
+
+    const dateLabel = row.event_date ? new Date(row.event_date + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : '';
+    const timeLabel = (() => {
+      if(!row.start_time) return '';
+      let [h,m] = row.start_time.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12; if(h === 0) h = 12;
+      return `${h}:${String(m).padStart(2,'0')} ${ampm}`;
+    })();
+
+    return `
+      <div class="app-card">
+        <div class="app-head">
+          <div class="biz-name">${row.event_title}</div>
+          <div class="biz-meta">${row.venue_name} · Submitted ${new Date(row.created_at).toLocaleDateString()}</div>
+        </div>
+        <div class="app-internal">
+          <div class="ai-row"><span>Contact name</span><span>${row.contact_name || '—'}</span></div>
+          <div class="ai-row"><span>Phone</span><span>${row.business_phone || '—'}</span></div>
+          <div class="ai-row"><span>Email</span><span>${row.business_email || '—'}</span></div>
+          <div class="ai-row"><span>Website</span><span>${row.website || '—'}</span></div>
+          <div class="ai-row"><span>Insurance on file</span><span>${row.coi_url ? `<a href="${row.coi_url}" target="_blank">View document ↗</a>` : 'Not uploaded'}</span></div>
+        </div>
+        <div class="listing-row" data-id="${row.id}">
+          ${row.event_photo_url
+            ? `<img class="listing-photo" src="${row.event_photo_url}" alt="Event photo">`
+            : `<div class="listing-photo">📷</div>`}
+          <div class="listing-body">
+            <div class="listing-badge">${row.category}</div>
+            <div class="listing-cats">${dateLabel}${timeLabel ? ' · ' + timeLabel : ''} · ${row.address}</div>
+            ${row.fanbase_team && row.fanbase_team !== 'None' ? `<div class="event-tag-row"><span class="event-tag fan">🏈 ${row.fanbase_team} fans welcome</span></div>` : ''}
+            ${tags.length ? `<div class="event-tag-row">${tags.map(t => `<span class="event-tag">${t}</span>`).join('')}</div>` : ''}
+          </div>
+          <div class="listing-actions">
+            <button class="btn-approve" onclick="reviewListing('${row.id}','approved', this, 'event_listings')">Approve</button>
+            <button class="btn-reject" onclick="reviewListing('${row.id}','rejected', this, 'event_listings')">Reject</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderPendingTours(rows){
+  document.getElementById('pendingCount').textContent = `${rows.length} pending`;
+  const container = document.getElementById('pendingList');
+
+  if(rows.length === 0){
+    container.innerHTML = `<div class="empty-state"><div class="ic">✅</div>You're all caught up — no pending tours right now.</div>`;
+    return;
+  }
+
+  container.innerHTML = rows.map(row => {
+    const tags = [];
+    if(row.min_people) tags.push(`Min ${row.min_people} people`);
+    if(row.age_physical_requirements) tags.push(row.age_physical_requirements);
+    if(row.uses_booking_software) tags.push(`Uses ${row.booking_software_name || 'booking software'}`);
+
+    const priceChips = [];
+    if(row.offers_private){
+      (row.private_price_options || []).forEach(p => priceChips.push(`${p.label}: $${p.price} flat`));
+    }
+    if(row.offers_public){
+      (row.public_price_options || []).forEach(p => priceChips.push(`${p.label}: $${p.price}/person`));
+    }
+
+    const included = (row.included || []).join(', ');
+    const excluded = (row.excluded || []).join(', ');
+    const addons = (row.addons || []).map(a => `${a.label} (+$${a.price})`).join(', ');
+    const itinerary = (row.itinerary || []).map(s => `${s.name}${s.duration ? ' ('+s.duration+')' : ''}`).join(' → ');
+    const additionalInfo = (row.additional_info_to_collect || []).join(', ');
+    const days = (row.days_available || []).join('/');
+    const times = (row.start_times || []).join(', ');
+
+    return `
+      <div class="app-card">
+        <div class="app-head">
+          <div class="biz-name">${row.tour_name}</div>
+          <div class="biz-meta">${row.company_name} · Submitted ${new Date(row.created_at).toLocaleDateString()}</div>
+        </div>
+        <div class="app-internal">
+          <div class="ai-row"><span>Contact name</span><span>${row.contact_name || '—'}</span></div>
+          <div class="ai-row"><span>Phone</span><span>${row.business_phone || '—'}</span></div>
+          <div class="ai-row"><span>Email</span><span>${row.business_email || '—'}</span></div>
+          <div class="ai-row"><span>Insurance on file</span><span>${row.coi_url ? `<a href="${row.coi_url}" target="_blank">View document ↗</a>` : 'Not uploaded'}</span></div>
+        </div>
+        <div class="listing-row" data-id="${row.id}">
+          ${row.tour_photo_url
+            ? `<img class="listing-photo" src="${row.tour_photo_url}" alt="Tour photo">`
+            : `<div class="listing-photo">📷</div>`}
+          <div class="listing-body">
+            <div class="listing-badge">${row.category}</div>
+            <div class="listing-cats">${days}${times ? ' · ' + times : ''} · ${row.duration} · Up to ${row.capacity} people</div>
+            ${priceChips.length ? `<div class="listing-prices">${priceChips.map(p => `<span class="price-chip">${p}</span>`).join('')}</div>` : ''}
+            ${tags.length ? `<div class="event-tag-row">${tags.map(t => `<span class="event-tag">${t}</span>`).join('')}</div>` : ''}
+            ${included ? `<div class="listing-tags"><b>Included:</b> ${included}</div>` : ''}
+            ${excluded ? `<div class="listing-tags not-incl"><b>Excluded:</b> ${excluded}</div>` : ''}
+            ${addons ? `<div class="listing-tags"><b>Optional add-ons:</b> ${addons}</div>` : ''}
+            ${itinerary ? `<div class="listing-tags"><b>Itinerary:</b> ${itinerary}</div>` : ''}
+            ${additionalInfo ? `<div class="listing-tags"><b>Also collects:</b> ${additionalInfo}</div>` : ''}
+            ${row.cancellation_policy ? `<div class="listing-tags"><b>Cancellation:</b> ${row.cancellation_policy}</div>` : ''}
+          </div>
+          <div class="listing-actions">
+            <button class="btn-approve" onclick="reviewListing('${row.id}','approved', this, 'tour_listings')">Approve</button>
+            <button class="btn-reject" onclick="reviewListing('${row.id}','rejected', this, 'tour_listings')">Reject</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderPendingTailgate(rows){
+  document.getElementById('pendingCount').textContent = `${rows.length} pending`;
+  const container = document.getElementById('pendingList');
+
+  if(rows.length === 0){
+    container.innerHTML = `<div class="empty-state"><div class="ic">✅</div>You're all caught up — no pending tailgates right now.</div>`;
+    return;
+  }
+
+  const seriesCounts = {};
+  rows.forEach(r => { seriesCounts[r.series_id] = (seriesCounts[r.series_id] || 0) + 1; });
+
+  container.innerHTML = rows.map(row => {
+    const tags = [];
+    if(row.has_tvs) tags.push('📺 TVs');
+    if(row.has_redzone) tags.push('🏈 Red Zone');
+    if(row.has_seating) tags.push('🪑 Seating');
+    if(row.has_music) tags.push('🎵 Music');
+    if(row.has_drinking_games) tags.push('🎯 Drinking games');
+    if(row.has_alcohol) tags.push(`🍺 ${row.alcohol_type || 'Alcohol'}`);
+    if(row.has_food) tags.push(`🍔 Food (${(row.food_options || []).length} option${(row.food_options || []).length === 1 ? '' : 's'})`);
+    if(row.capacity) tags.push(`👥 Max ${row.capacity}`);
+    if(row.age_restriction) tags.push(`🔞 ${row.age_restriction}`);
+    if(row.booking_cutoff && row.booking_cutoff !== 'No cutoff') tags.push(`⏱️ Book by ${row.booking_cutoff}`);
+
+    const dateLabel = row.event_date ? new Date(row.event_date + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : '';
+    const timeLabel = (() => {
+      if(!row.start_time) return '';
+      let [h,m] = row.start_time.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12; if(h === 0) h = 12;
+      return `${h}:${String(m).padStart(2,'0')} ${ampm}`;
+    })();
+
+    const locParts = [row.address];
+    if(row.lot) locParts.push(`Lot ${row.lot}`);
+    if(row.section) locParts.push(row.section);
+
+    const priceLabel = row.is_free ? 'Free' : `$${row.price_per_person}/person`;
+    const photos = row.photo_urls || [];
+    const seriesNote = seriesCounts[row.series_id] > 1
+      ? `<div style="font-size:10.5px; color:var(--ink-dim); margin-top:2px;">Part of a ${seriesCounts[row.series_id]}-date series</div>` : '';
+
+    return `
+      <div class="app-card">
+        <div class="app-head">
+          <div class="biz-name">${row.event_name} ${row.visibility === 'Private' ? '<span class="internal-tag" style="margin-left:6px;">Private</span>' : ''}</div>
+          <div class="biz-meta">${locParts.filter(Boolean).join(' · ')} · Submitted ${new Date(row.created_at).toLocaleDateString()}</div>
+          ${seriesNote}
+        </div>
+        <div class="app-internal">
+          <div class="ai-row"><span>Contact name</span><span>${row.contact_name || '—'}</span></div>
+          <div class="ai-row"><span>Phone</span><span>${row.phone || '—'}</span></div>
+          <div class="ai-row"><span>Email</span><span>${row.email || '—'}</span></div>
+          <div class="ai-row"><span>Social</span><span>${row.social_link ? `<a href="${row.social_link}" target="_blank">View ↗</a>` : '—'}</span></div>
+          <div class="ai-row"><span>Website</span><span>${row.website || '—'}</span></div>
+          <div class="ai-row"><span>Insurance on file</span><span>${row.coi_url ? `<a href="${row.coi_url}" target="_blank">View document ↗</a>` : 'Not uploaded'}</span></div>
+        </div>
+        <div class="listing-row" data-id="${row.id}">
+          ${photos.length
+            ? `<img class="listing-photo" src="${photos[0]}" alt="Tailgate photo">`
+            : `<div class="listing-photo">📷</div>`}
+          <div class="listing-body">
+            <div class="listing-badge">${priceLabel}</div>
+            <div class="listing-cats">${dateLabel}${timeLabel ? ' · ' + timeLabel : ''} · ${row.duration}</div>
+            <div class="event-tag-row">Includes: ${row.whats_included || '—'}</div>
+            ${tags.length ? `<div class="event-tag-row">${tags.map(t => `<span class="event-tag">${t}</span>`).join('')}</div>` : ''}
+            ${row.has_food && row.food_options && row.food_options.length ? `<div class="event-tag-row" style="font-size:11px; color:var(--ink-dim);">Food options: ${row.food_options.join(', ')}</div>` : ''}
+            ${row.other_inclusions && row.other_inclusions.length ? `<div class="event-tag-row">${row.other_inclusions.map(o => `<span class="event-tag">✨ ${o}</span>`).join('')}</div>` : ''}
+            ${photos.length > 1 ? `<div class="event-tag-row" style="font-size:11px; color:var(--ink-dim);">+${photos.length - 1} more photo${photos.length - 1 === 1 ? '' : 's'}</div>` : ''}
+          </div>
+          <div class="listing-actions">
+            <button class="btn-approve" onclick="reviewListing('${row.id}','approved', this, 'tailgate_listings')">Approve</button>
+            <button class="btn-reject" onclick="reviewListing('${row.id}','rejected', this, 'tailgate_listings')">Reject</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function reviewListing(id, newStatus, btnEl, table){
+  const row = btnEl.closest('.listing-row');
+  row.querySelectorAll('button').forEach(b => b.disabled = true);
+
+  const { error } = await supabaseClient
+    .from(table)
+    .update({ status: newStatus })
+    .eq('id', id);
+
+  if(error){
+    alert('Failed to update listing: ' + error.message);
+    row.querySelectorAll('button').forEach(b => b.disabled = false);
+    return;
+  }
+
+  const actions = row.querySelector('.listing-actions');
+  actions.innerHTML = `<div class="listing-status ${newStatus}">${newStatus === 'approved' ? '✓ Approved' : '✕ Rejected'}</div>`;
+  setTimeout(() => { row.style.opacity = '0.4'; }, 300);
+}
+
+// If already signed in from a previous session, skip straight to the review area
+(async function checkSession(){
+  if(!supabaseClient) return;
+  const { data } = await supabaseClient.auth.getSession();
+  if(data.session){
+    document.getElementById('loginCard').style.display = 'none';
+    document.getElementById('reviewArea').style.display = 'block';
+    document.getElementById('signOutBtn').style.display = 'block';
+    loadPending();
+  }
+})();
+</script>
+</body>
+</html>

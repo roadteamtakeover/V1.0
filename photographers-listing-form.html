@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Road Team Takeover — List Your Photography Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#C6FF3D; --brand-dim:#5C7A17; --brand-light:#F0E4FF;
+    --ink:#2A0845; --surface:#3D0F63; --line:#55187F;
+    --paper:#F5F3F1; --card:#FFFFFF; --card-line:#E5E1DC;
+    --turf:#00C2A8; --turf-light:#D6FBF5; --away:#FF3D7F;
+    --text:#F3E9FF; --text-dim:#C9A8E8; --ink-text:#20180F; --ink-dim:#6B6058;
+    --display:'Oswald', sans-serif; --body:'Inter', sans-serif; --mono:'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); font-family:var(--body); color:var(--ink-text); }
+
+  .topbar{ background:var(--ink); color:var(--text); padding:18px 28px; display:flex; align-items:center; gap:12px; }
+  .brandmark{ width:32px; height:32px; border-radius:9px; background:var(--brand); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:13px; color:#1A0530; flex-shrink:0; }
+  .wordmark-stack{ line-height:1.05; }
+  .wordmark-top{ font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--text-dim); text-transform:uppercase; }
+  .wordmark-bottom{ font-family:var(--display); font-size:16px; font-weight:700; letter-spacing:.02em; color:var(--brand); text-transform:uppercase; }
+  .topbar .page-title{ margin-left:14px; padding-left:14px; border-left:1px solid var(--line); font-family:var(--display); font-size:15px; font-weight:600; }
+
+  .shell{ display:flex; gap:28px; max-width:1180px; margin:0 auto; padding:28px 24px 80px; align-items:flex-start; }
+  .form-col{ flex:1; min-width:0; }
+  .preview-col{ width:360px; flex-shrink:0; position:sticky; top:28px; }
+
+  .intro{ background:#fff; border:1px solid var(--card-line); border-top:3px solid var(--brand); border-radius:14px; padding:18px 20px; margin-bottom:22px; }
+  .intro h1{ font-family:var(--display); font-size:20px; font-weight:600; margin:0 0 6px; }
+  .intro p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.5; }
+
+  .section-card{ background:#fff; border:1px solid var(--card-line); border-left:4px solid var(--ink); border-radius:14px; padding:20px; margin-bottom:18px; }
+  .section-card.internal{ border:1.5px dashed var(--away); border-left:4px solid var(--away); background:#FFF5F8; }
+  .section-title{ font-family:var(--display); font-size:15px; font-weight:600; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .section-sub{ font-size:11.5px; color:var(--ink-dim); margin-bottom:16px; }
+  .internal-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--away); color:#fff; padding:3px 8px; border-radius:100px; }
+  .public-tag{ font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; background:var(--turf); color:#fff; padding:3px 8px; border-radius:100px; }
+
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px; }
+  .form-row .hint{ font-size:11px; color:var(--ink-dim); font-weight:400; text-transform:none; letter-spacing:0; margin-top:4px; }
+  .form-row input[type=text], .form-row input[type=tel], .form-row input[type=url], .form-row input[type=email], .form-row input[type=number], .form-row input[type=time], .form-row select, .form-row textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--card-line); border-radius:9px; font-family:var(--body);
+    font-size:13.5px; color:var(--ink-text); background:#fff; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{
+    outline:none; border-color:var(--brand-dim); box-shadow:0 0 0 3px rgba(198,255,61,.22);
+  }
+  .form-row textarea{ resize:vertical; min-height:56px; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .radio-item{ display:flex; align-items:center; gap:9px; padding:12px 14px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; margin-bottom:8px; }
+  .radio-item.on{ background:var(--brand-light); border-color:var(--brand); }
+  .radio-dot{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .radio-item.on .radio-dot{ border-color:var(--brand-dim); background:var(--brand-dim); }
+  .radio-item .rt-name{ font-weight:700; font-size:13px; }
+
+  .check-item{ display:flex; align-items:center; gap:9px; padding:11px 13px; border:1.5px solid var(--card-line); border-radius:10px; cursor:pointer; margin-bottom:8px; }
+  .check-item.on{ background:var(--turf-light); border-color:var(--turf); }
+  .check-box{ width:18px; height:18px; border-radius:5px; border:2px solid var(--ink-dim); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
+  .check-item.on .check-box{ background:var(--turf); border-color:var(--turf); color:#fff; }
+
+  .specifics-box{ margin:-2px 0 12px 30px; padding:10px 12px; border-left:2px solid var(--turf); background:#F4FBF8; border-radius:0 8px 8px 0; }
+  .specifics-box label{ font-size:10.5px; font-weight:700; color:var(--turf); text-transform:uppercase; letter-spacing:.03em; margin-bottom:5px; display:block; }
+  .specifics-box input{ width:100%; padding:8px 10px; border:1.5px solid var(--card-line); border-radius:8px; font-size:12.5px; font-family:var(--body); }
+
+  .day-row{ display:flex; gap:6px; flex-wrap:wrap; }
+  .day-pill{ padding:9px 14px; border-radius:100px; border:1.5px solid var(--card-line); font-size:12.5px; font-weight:700; cursor:pointer; color:var(--ink-dim); background:#fff; }
+  .day-pill.on{ background:var(--ink); border-color:var(--ink); color:var(--text); }
+
+  .dyn-row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .dyn-row input{ flex:1; padding:9px 11px; border:1.5px solid var(--card-line); border-radius:8px; font-size:13px; font-family:var(--body); }
+  .dyn-row .stop-time-input{ max-width:110px; flex:none; }
+  .dyn-row .price-input{ max-width:110px; flex:none; }
+  .remove-x{ width:24px; height:24px; border-radius:50%; background:#F1EEEA; color:var(--ink-dim); display:flex; align-items:center; justify-content:center; font-size:11px; cursor:pointer; flex-shrink:0; }
+  .add-dyn-row{ display:inline-flex; align-items:center; gap:6px; padding:9px 15px; border:1.5px dashed var(--brand-dim); border-radius:100px; color:var(--brand-dim); font-weight:700; font-size:12.5px; cursor:pointer; margin-top:2px; }
+
+  .commission-box{
+    display:flex; align-items:flex-start; gap:10px; padding:14px; border:1.5px solid var(--away); border-radius:10px;
+    background:#FFF5F8; margin-top:14px; cursor:pointer;
+  }
+  .commission-box .check-box{ margin-top:1px; }
+  .commission-box .cb-text{ font-size:12.5px; line-height:1.4; }
+  .commission-box.on{ background:#FFE9F0; }
+
+  .photo-upload{
+    width:100%; height:140px; border-radius:12px; position:relative; cursor:pointer;
+    background:repeating-linear-gradient(135deg,#EDEAE5,#EDEAE5 8px,#E2DED7 8px,#E2DED7 16px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:28px; gap:6px;
+  }
+  .photo-upload.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); border:2px solid var(--brand); }
+  .photo-upload .up-label{ font-size:12px; font-weight:700; color:var(--ink-dim); }
+  .photo-upload input[type=file]{ display:none; }
+
+  .portfolio-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .portfolio-tile{
+    aspect-ratio:1; border-radius:10px; position:relative; cursor:pointer; display:flex;
+    align-items:center; justify-content:center; font-size:22px;
+    background:repeating-linear-gradient(135deg,#EDEAE5,#EDEAE5 8px,#E2DED7 8px,#E2DED7 16px);
+  }
+  .portfolio-tile.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); border:2px solid var(--brand); color:var(--brand-dim); }
+  .portfolio-tile.add{ border:1.5px dashed var(--ink-dim); color:var(--ink-dim); background:none; font-weight:700; font-size:26px; }
+  .portfolio-tile input[type=file]{ display:none; }
+  .portfolio-remove-x{
+    position:absolute; top:5px; right:5px; width:20px; height:20px; border-radius:50%; background:var(--away);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; cursor:pointer;
+  }
+
+  .file-upload-row{ display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px dashed var(--away); border-radius:10px; background:#fff; cursor:pointer; }
+  .file-upload-row .fu-icon{ font-size:20px; }
+  .file-upload-row .fu-text{ font-weight:700; font-size:12.5px; }
+  .file-upload-row .fu-sub{ font-size:11px; color:var(--ink-dim); margin-top:2px; }
+  .file-upload-row input[type=file]{ display:none; }
+
+  .btn-submit{ width:100%; background:var(--brand); color:#1A0530; border:none; padding:15px; border-radius:100px; font-weight:700; font-size:14px; cursor:pointer; margin-top:6px; }
+  .btn-submit:disabled{ background:#DADADA; color:#8C8C8C; cursor:not-allowed; }
+
+  .confirm-banner{ display:none; background:var(--turf); color:#fff; border-radius:14px; padding:18px 20px; margin-bottom:18px; font-family:var(--display); font-weight:600; font-size:14px; }
+  .confirm-banner.show{ display:block; }
+  .confirm-banner .cb-sub{ font-family:var(--body); font-weight:400; font-size:12px; margin-top:4px; opacity:.9; }
+
+  .preview-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); margin-bottom:10px; }
+  .preview-frame{ background:var(--ink); border-radius:20px; padding:14px; }
+  .preview-inner{ background:var(--paper); border-radius:14px; overflow:hidden; min-height:120px; }
+
+  .pv-card{ margin:12px; background:#fff; border-radius:16px; overflow:hidden; border:1px solid #E3E6E8; box-shadow:0 6px 16px rgba(20,23,28,.08); }
+  .pv-photo{ width:100%; height:120px; position:relative; display:flex; align-items:center; justify-content:center; font-size:30px; background:repeating-linear-gradient(135deg,#E9EBEC,#E9EBEC 6px,#DFE1E3 6px,#DFE1E3 12px); }
+  .pv-photo.filled{ background:linear-gradient(135deg, var(--brand-light), #fff); }
+  .pv-photo .pv-badge{ position:absolute; top:8px; left:8px; background:var(--brand); color:#1A0530; font-size:9px; font-weight:700; padding:3px 8px; border-radius:100px; }
+  .pv-body{ padding:12px 14px 14px; }
+  .pv-title{ font-family:var(--display); font-weight:600; font-size:15px; color:var(--ink-text); }
+  .pv-meta{ font-size:11px; color:var(--ink-dim); margin:4px 0 8px; }
+  .pv-price-row{ margin-bottom:8px; }
+  .pv-price-chip{ font-size:11px; font-weight:700; background:var(--turf-light); color:var(--turf); padding:4px 10px; border-radius:100px; }
+  .pv-tag-row{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+  .pv-tag{ font-size:10px; font-weight:700; background:#F1EEEA; color:var(--ink-dim); padding:4px 9px; border-radius:100px; }
+  .pv-itin{ font-size:11px; color:var(--ink-dim); line-height:1.6; margin-top:6px; }
+  .pv-itin b{ color:var(--ink-text); }
+  .pv-empty{ padding:30px 20px; text-align:center; font-size:12px; color:var(--ink-dim); }
+
+  .internal-preview{ margin:14px 12px 0; background:#fff; border:1.5px dashed var(--away); border-radius:12px; padding:12px 14px; }
+  .internal-preview .ip-title{ font-size:10px; font-weight:700; text-transform:uppercase; color:var(--away); margin-bottom:8px; letter-spacing:.03em; }
+  .internal-preview .ip-row{ display:flex; justify-content:space-between; font-size:11.5px; padding:4px 0; color:var(--ink-dim); }
+  .internal-preview .ip-row b{ color:var(--ink-text); font-weight:600; }
+
+  @media (max-width: 880px){
+    .shell{ flex-direction:column; }
+    .preview-col{ width:100%; position:static; }
+    .two-col{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brandmark">RT</div>
+  <div class="wordmark-stack"><div class="wordmark-top">Road Team</div><div class="wordmark-bottom">Takeover</div></div>
+  <div class="page-title">List Your Photography Experience</div>
+</div>
+
+<div class="shell">
+  <div class="form-col">
+
+    <div class="intro">
+      <h1>Get your photography experience in front of traveling fans</h1>
+      <p>Everything in the green-tagged sections shows up on your public listing exactly as entered — everything in the red-tagged section is for our records only. Applications are reviewed before going live.</p>
+    </div>
+
+    <div class="confirm-banner" id="confirmBanner">
+      <span class="cb-title">✓ Application submitted</span>
+      <div class="cb-sub">We'll review your experience and reach out using the contact info below within 2–3 business days.</div>
+    </div>
+
+    <!-- Basics -->
+    <div class="section-card">
+      <div class="section-title">Experience basics <span class="public-tag">Public</span></div>
+      <div class="form-row">
+        <label>Name of the experience</label>
+        <input type="text" id="f_name" placeholder="e.g. Gameday Fan Photo Session" oninput="updatePreview()">
+      </div>
+      <div class="form-row">
+        <label>Description</label>
+        <textarea id="f_description" placeholder="Tell fans what makes this experience worth their time" oninput="updatePreview()"></textarea>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Max number of people</label>
+          <input type="number" id="f_capacity" placeholder="e.g. 20" min="1" oninput="updatePreview()">
+        </div>
+        <div class="form-row">
+          <label>Duration</label>
+          <input type="text" id="f_duration" placeholder="e.g. 90 minutes" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label>Check-in location address</label>
+        <input type="text" id="f_address" placeholder="Street, City, State" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Portfolio -->
+    <div class="section-card">
+      <div class="section-title">Portfolio photos <span class="public-tag">Public</span></div>
+      <div class="section-sub">Upload up to 6 sample photos showing off your work.</div>
+      <div class="portfolio-grid" id="portfolioContainer"></div>
+    </div>
+
+    <!-- Days available -->
+    <div class="section-card">
+      <div class="section-title">Days available <span class="public-tag">Public</span></div>
+      <div class="section-sub">Check every day of the week this experience operates, and the date range this schedule is active for.</div>
+      <div class="day-row" id="dayRow">
+        <div class="day-pill" data-day="Sun" onclick="toggleDay('Sun', this)">Sun</div>
+        <div class="day-pill" data-day="Mon" onclick="toggleDay('Mon', this)">Mon</div>
+        <div class="day-pill" data-day="Tue" onclick="toggleDay('Tue', this)">Tue</div>
+        <div class="day-pill" data-day="Wed" onclick="toggleDay('Wed', this)">Wed</div>
+        <div class="day-pill" data-day="Thu" onclick="toggleDay('Thu', this)">Thu</div>
+        <div class="day-pill" data-day="Fri" onclick="toggleDay('Fri', this)">Fri</div>
+        <div class="day-pill" data-day="Sat" onclick="toggleDay('Sat', this)">Sat</div>
+      </div>
+      <div class="two-col" style="margin-top:14px;">
+        <div class="form-row" style="margin-bottom:0;">
+          <label>Start date</label>
+          <input type="date" id="f_startdate" oninput="updatePreview()">
+        </div>
+        <div class="form-row" style="margin-bottom:0;">
+          <label>End date</label>
+          <input type="date" id="f_enddate" oninput="updatePreview()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Start times -->
+    <div class="section-card">
+      <div class="section-title">Start time(s) <span class="public-tag">Public</span></div>
+      <div class="section-sub">Add every time slot this experience is offered — as many as you need.</div>
+      <div id="startTimesContainer"></div>
+    </div>
+
+    <!-- Price + commission -->
+    <div class="section-card">
+      <div class="section-title">Price <span class="public-tag">Public</span></div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label>Price per experience</label>
+        <input type="number" id="f_price" placeholder="0.00" step="0.01" oninput="updatePreview()">
+        <div class="hint">A flat rate for the whole session, not per person.</div>
+      </div>
+      <div class="commission-box" id="commissionBox" onclick="toggleCommission()">
+        <div class="check-box" id="commissionCheckbox"></div>
+        <div class="cb-text">I understand and agree that Road Team Takeover retains a <b>20% commission</b> on the listed price for every booking made through the platform.</div>
+      </div>
+    </div>
+
+    <!-- Booking software -->
+    <div class="section-card">
+      <div class="section-title">Booking software <span class="public-tag">Public</span></div>
+      <div class="check-item" id="chk_booking" onclick="toggleBookingSoftware()"><div class="check-box"></div>Yes, we use booking software</div>
+      <div class="specifics-box" id="specifics_booking" style="display:none;">
+        <label>Which one? (required)</label>
+        <input type="text" id="spec_booking" placeholder="e.g. FareHarbor, Peek, Rezdy" oninput="updatePreview()">
+      </div>
+    </div>
+
+    <!-- Itinerary -->
+    <div class="section-card">
+      <div class="section-title">Itinerary <span class="public-tag">Public</span></div>
+      <div class="section-sub">Add every stop, and how much time is spent at each. As many as you need.</div>
+      <div id="itineraryContainer"></div>
+    </div>
+
+    <!-- Included / Excluded -->
+    <div class="section-card">
+      <div class="section-title">What's included <span class="public-tag">Public</span></div>
+      <div class="section-sub">Up to 5 items.</div>
+      <div id="includedContainer"></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">What's excluded <span class="public-tag">Public</span></div>
+      <div class="section-sub">Up to 5 items.</div>
+      <div id="excludedContainer"></div>
+    </div>
+
+    <!-- Optional add-ons -->
+    <div class="section-card">
+      <div class="section-title">Optional add-ons <span class="public-tag">Public</span></div>
+      <div class="section-sub">Up to 3. Customers can choose whether to purchase each one at booking.</div>
+      <div id="addonsContainer"></div>
+    </div>
+
+    <!-- Cancellation policy -->
+    <div class="section-card">
+      <div class="section-title">Cancellation / refund policy <span class="public-tag">Public</span></div>
+      <div class="form-row" style="margin-bottom:0;">
+        <textarea id="f_cancellation" placeholder="e.g. Full refund up to 48 hours before start time" oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+
+    <!-- Age / physical requirements -->
+    <div class="section-card">
+      <div class="section-title">Age restrictions <span class="public-tag">Public</span></div>
+      <div class="form-row" style="margin-bottom:0;">
+        <input type="text" id="f_requirements" placeholder="e.g. 18+ only, minors must be accompanied" oninput="updatePreview()">
+        <div class="hint">Leave blank if none apply.</div>
+      </div>
+    </div>
+
+    <!-- Additional info to collect -->
+    <div class="section-card">
+      <div class="section-title">Additional info to collect from customers <span class="public-tag">Public</span></div>
+      <div class="section-sub">We always collect name, phone number, and email at booking. What else do you need? Up to 5 items.</div>
+      <div id="additionalInfoContainer"></div>
+    </div>
+
+    <!-- Internal / records only -->
+    <div class="section-card internal">
+      <div class="section-title">Company &amp; insurance info <span class="internal-tag">Not shown to customers</span></div>
+      <div class="section-sub">Used for our records and to contact you about this application. Never displayed publicly.</div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Company name</label>
+          <input type="text" id="f_company" placeholder="e.g. Shutter Squad Photography LLC">
+        </div>
+        <div class="form-row">
+          <label>Contact name</label>
+          <input type="text" id="f_contactname" placeholder="e.g. Jamie Rodriguez">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Phone number</label>
+          <input type="tel" id="f_phone" placeholder="(555) 555-5555">
+        </div>
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="f_email" placeholder="you@company.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Certificate of insurance</label>
+        <label class="file-upload-row" id="coiRow">
+          <span class="fu-icon">📄</span>
+          <div>
+            <div class="fu-text" id="coiText">Upload your COI</div>
+            <div class="fu-sub">A copy of your current certificate of insurance</div>
+          </div>
+          <input type="file" accept=".pdf,.png,.jpg,.jpeg" onchange="handleCoiUpload(this)">
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitApplication()">Submit Application</button>
+  </div>
+
+  <!-- Live preview -->
+  <div class="preview-col">
+    <div class="preview-label">👁 Live preview — what customers will see</div>
+    <div class="preview-frame">
+      <div class="preview-inner" id="previewInner">
+        <div class="pv-empty">Fill out the form to see your listing take shape here.</div>
+      </div>
+    </div>
+    <div class="internal-preview">
+      <div class="ip-title">For our records only</div>
+      <div class="ip-row"><span>Company</span><b id="ip_company">—</b></div>
+      <div class="ip-row"><span>Contact</span><b id="ip_contact">—</b></div>
+      <div class="ip-row"><span>Insurance on file</span><b id="ip_insurance">—</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SUPABASE SETUP — fill these in with your own project's values.
+     Find them in your Supabase dashboard under Project Settings > API.
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';       // e.g. https://xxxxx.supabase.co
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';      // the public "anon" key, safe to expose client-side
+  const supabaseClient = (SUPABASE_URL.startsWith('http'))
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+</script>
+
+<script>
+let portfolioFiles = [];
+let coiUploaded = false, coiFile = null;
+let commissionAgreed = false;
+let bookingSoftwareChecked = false;
+const daysAvailable = { Sun:false, Mon:false, Tue:false, Wed:false, Thu:false, Fri:false, Sat:false };
+
+let startTimes = [''];
+let itineraryStops = [{ name:'', duration:'' }];
+let includedItems = [''];
+let excludedItems = [''];
+let additionalInfoItems = [''];
+let addonItems = [{ label:'', price:'' }];
+
+function toggleDay(day, el){
+  daysAvailable[day] = !daysAvailable[day];
+  el.classList.toggle('on', daysAvailable[day]);
+  updatePreview();
+}
+
+function toggleCommission(){
+  commissionAgreed = !commissionAgreed;
+  const box = document.getElementById('commissionBox');
+  const check = document.getElementById('commissionCheckbox');
+  box.classList.toggle('on', commissionAgreed);
+  check.textContent = commissionAgreed ? '✓' : '';
+  updatePreview();
+}
+
+function toggleBookingSoftware(){
+  bookingSoftwareChecked = !bookingSoftwareChecked;
+  const el = document.getElementById('chk_booking');
+  el.classList.toggle('on', bookingSoftwareChecked);
+  el.querySelector('.check-box').textContent = bookingSoftwareChecked ? '✓' : '';
+  document.getElementById('specifics_booking').style.display = bookingSoftwareChecked ? 'block' : 'none';
+  updatePreview();
+}
+
+/* ---- Portfolio photo grid (up to 6 photos) ---- */
+function renderPortfolio(){
+  const container = document.getElementById('portfolioContainer');
+  let html = portfolioFiles.map((f, i) => `
+    <div class="portfolio-tile filled">
+      ✅
+      <div class="portfolio-remove-x" onclick="removePortfolioPhoto(${i})">✕</div>
+    </div>`).join('');
+  if(portfolioFiles.length < 6){
+    html += `
+      <label class="portfolio-tile add">
+        <span>+</span>
+        <input type="file" accept="image/*" onchange="addPortfolioPhoto(this)">
+      </label>`;
+  }
+  container.innerHTML = html;
+}
+function addPortfolioPhoto(el){
+  if(el.files && el.files[0] && portfolioFiles.length < 6){
+    portfolioFiles.push(el.files[0]);
+    renderPortfolio();
+    updatePreview();
+  }
+}
+function removePortfolioPhoto(i){
+  portfolioFiles.splice(i, 1);
+  renderPortfolio();
+  updatePreview();
+}
+
+function handleCoiUpload(el){
+  if(el.files && el.files[0]){
+    coiFile = el.files[0];
+    coiUploaded = true;
+    document.getElementById('coiRow').style.borderStyle = 'solid';
+    document.getElementById('coiRow').style.borderColor = 'var(--turf)';
+    document.getElementById('coiText').textContent = '✓ ' + el.files[0].name;
+  }
+  updatePreview();
+}
+
+/* ---- Generic single-field dynamic lists (Start Times, Included, Excluded, Additional Info) ---- */
+function renderSimpleDynList(containerId, items, max, placeholder, updateFn, addFn, removeFn, inputType){
+  const container = document.getElementById(containerId);
+  let html = items.map((val, i) => `
+    <div class="dyn-row">
+      <input type="${inputType || 'text'}" value="${val}" placeholder="${placeholder}" oninput="${updateFn}(${i}, this.value)">
+      ${items.length > 1 ? `<div class="remove-x" onclick="${removeFn}(${i})">✕</div>` : ''}
+    </div>`).join('');
+  if(max === null || items.length < max){
+    html += `<div class="add-dyn-row" onclick="${addFn}()">+ Add${max ? ` (${items.length}/${max})` : ''}</div>`;
+  }
+  container.innerHTML = html;
+}
+
+function renderStartTimes(){ renderSimpleDynList('startTimesContainer', startTimes, null, '', 'updateStartTime', 'addStartTime', 'removeStartTime', 'time'); }
+function updateStartTime(i, v){ startTimes[i] = v; updatePreview(); }
+function addStartTime(){ startTimes.push(''); renderStartTimes(); updatePreview(); }
+function removeStartTime(i){ startTimes.splice(i, 1); renderStartTimes(); updatePreview(); }
+
+function renderIncluded(){ renderSimpleDynList('includedContainer', includedItems, 5, 'e.g. Digital gallery download', 'updateIncluded', 'addIncluded', 'removeIncluded'); }
+function updateIncluded(i, v){ includedItems[i] = v; updatePreview(); }
+function addIncluded(){ if(includedItems.length < 5){ includedItems.push(''); renderIncluded(); } updatePreview(); }
+function removeIncluded(i){ includedItems.splice(i, 1); renderIncluded(); updatePreview(); }
+
+function renderExcluded(){ renderSimpleDynList('excludedContainer', excludedItems, 5, 'e.g. Printed copies', 'updateExcluded', 'addExcluded', 'removeExcluded'); }
+function updateExcluded(i, v){ excludedItems[i] = v; updatePreview(); }
+function addExcluded(){ if(excludedItems.length < 5){ excludedItems.push(''); renderExcluded(); } updatePreview(); }
+function removeExcluded(i){ excludedItems.splice(i, 1); renderExcluded(); updatePreview(); }
+
+function renderAdditionalInfo(){ renderSimpleDynList('additionalInfoContainer', additionalInfoItems, 5, 'e.g. Number in your party', 'updateAdditionalInfo', 'addAdditionalInfo', 'removeAdditionalInfo'); }
+function updateAdditionalInfo(i, v){ additionalInfoItems[i] = v; updatePreview(); }
+function addAdditionalInfo(){ if(additionalInfoItems.length < 5){ additionalInfoItems.push(''); renderAdditionalInfo(); } updatePreview(); }
+function removeAdditionalInfo(i){ additionalInfoItems.splice(i, 1); renderAdditionalInfo(); updatePreview(); }
+
+/* ---- Itinerary (two fields per stop: name + duration), unlimited ---- */
+function renderItinerary(){
+  const container = document.getElementById('itineraryContainer');
+  let html = itineraryStops.map((stop, i) => `
+    <div class="dyn-row">
+      <input type="text" value="${stop.name}" placeholder="Stop / shot type" oninput="updateItineraryName(${i}, this.value)">
+      <input type="text" class="stop-time-input" value="${stop.duration}" placeholder="Time (e.g. 10 min)" oninput="updateItineraryDuration(${i}, this.value)">
+      ${itineraryStops.length > 1 ? `<div class="remove-x" onclick="removeItineraryStop(${i})">✕</div>` : ''}
+    </div>`).join('');
+  html += `<div class="add-dyn-row" onclick="addItineraryStop()">+ Add stop</div>`;
+  container.innerHTML = html;
+}
+function updateItineraryName(i, v){ itineraryStops[i].name = v; updatePreview(); }
+function updateItineraryDuration(i, v){ itineraryStops[i].duration = v; updatePreview(); }
+function addItineraryStop(){ itineraryStops.push({name:'', duration:''}); renderItinerary(); updatePreview(); }
+function removeItineraryStop(i){ itineraryStops.splice(i, 1); renderItinerary(); updatePreview(); }
+
+/* ---- Optional add-ons (label + price), capped at 3 ---- */
+function renderAddons(){
+  const container = document.getElementById('addonsContainer');
+  let html = addonItems.map((a, i) => `
+    <div class="dyn-row">
+      <input type="text" value="${a.label}" placeholder="e.g. Digital rush delivery" oninput="updateAddonLabel(${i}, this.value)">
+      <input type="number" class="price-input" value="${a.price}" placeholder="0.00" step="0.01" oninput="updateAddonPrice(${i}, this.value)">
+      ${addonItems.length > 1 ? `<div class="remove-x" onclick="removeAddon(${i})">✕</div>` : ''}
+    </div>`).join('');
+  if(addonItems.length < 3){
+    html += `<div class="add-dyn-row" onclick="addAddon()">+ Add option (${addonItems.length}/3)</div>`;
+  }
+  container.innerHTML = html;
+}
+function updateAddonLabel(i, v){ addonItems[i].label = v; updatePreview(); }
+function updateAddonPrice(i, v){ addonItems[i].price = v; updatePreview(); }
+function addAddon(){ if(addonItems.length < 3){ addonItems.push({label:'', price:''}); renderAddons(); } updatePreview(); }
+function removeAddon(i){ addonItems.splice(i, 1); renderAddons(); updatePreview(); }
+
+function updatePreview(){
+  const name = document.getElementById('f_name').value;
+  const capacity = document.getElementById('f_capacity').value;
+  const duration = document.getElementById('f_duration').value;
+  const price = document.getElementById('f_price').value;
+  const address = document.getElementById('f_address').value;
+  const startDate = document.getElementById('f_startdate').value;
+  const endDate = document.getElementById('f_enddate').value;
+
+  document.getElementById('ip_company').textContent = document.getElementById('f_company').value || '—';
+  document.getElementById('ip_contact').textContent = document.getElementById('f_contactname').value || '—';
+  document.getElementById('ip_insurance').textContent = coiUploaded ? 'Uploaded ✓' : 'Not yet uploaded';
+
+  const hasContent = name || portfolioFiles.length || price;
+  const preview = document.getElementById('previewInner');
+  if(!hasContent){
+    preview.innerHTML = '<div class="pv-empty">Fill out the form to see your listing take shape here.</div>';
+    return;
+  }
+
+  const days = Object.keys(daysAvailable).filter(d => daysAvailable[d]);
+  const times = startTimes.filter(t => t.trim());
+  const included = includedItems.filter(i => i.trim());
+  const excluded = excludedItems.filter(i => i.trim());
+  const stops = itineraryStops.filter(s => s.name.trim());
+  const validAddons = addonItems.filter(a => a.label.trim() && a.price);
+
+  const tags = [];
+  if(document.getElementById('f_requirements').value) tags.push(document.getElementById('f_requirements').value);
+
+  const metaParts = [];
+  if(days.length) metaParts.push(days.join('/'));
+  if(startDate && endDate) metaParts.push(`${startDate} – ${endDate}`);
+  if(times.length) metaParts.push(times.join(', '));
+  if(duration) metaParts.push(duration);
+  if(address) metaParts.push(address);
+
+  preview.innerHTML = `
+    <div class="pv-card">
+      <div class="pv-photo ${portfolioFiles.length ? 'filled' : ''}">
+        ${portfolioFiles.length ? '📸' : '📷'}
+        ${portfolioFiles.length ? `<span class="pv-badge">${portfolioFiles.length} photo${portfolioFiles.length > 1 ? 's' : ''}</span>` : ''}
+      </div>
+      <div class="pv-body">
+        <div class="pv-title">${name || 'Your Experience Name'}</div>
+        <div class="pv-meta">${metaParts.join(' · ') || 'Days · Times · Duration · Address'}${capacity ? ' · Up to ' + capacity + ' people' : ''}</div>
+        ${price ? `<div class="pv-price-row"><span class="pv-price-chip">$${price}/experience</span></div>` : ''}
+        ${tags.length ? `<div class="pv-tag-row">${tags.map(t => `<span class="pv-tag">${t}</span>`).join('')}</div>` : ''}
+        ${included.length ? `<div class="pv-itin"><b>Included:</b> ${included.join(', ')}</div>` : ''}
+        ${excluded.length ? `<div class="pv-itin"><b>Excluded:</b> ${excluded.join(', ')}</div>` : ''}
+        ${validAddons.length ? `<div class="pv-itin"><b>Optional add-ons:</b> ${validAddons.map(a => `${a.label} (+$${a.price})`).join(', ')}</div>` : ''}
+        ${stops.length ? `<div class="pv-itin"><b>Itinerary:</b> ${stops.map(s => `${s.name}${s.duration ? ' ('+s.duration+')' : ''}`).join(' → ')}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+async function uploadFile(bucket, file){
+  const ext = file.name.split('.').pop();
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabaseClient.storage.from(bucket).upload(path, file);
+  if(error) throw new Error(`Failed to upload to ${bucket}: ${error.message}`);
+  const { data } = supabaseClient.storage.from(bucket).getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function submitApplication(){
+  const name = document.getElementById('f_name').value;
+  const capacity = document.getElementById('f_capacity').value;
+  const duration = document.getElementById('f_duration').value;
+  const address = document.getElementById('f_address').value;
+  const price = document.getElementById('f_price').value;
+  const company = document.getElementById('f_company').value;
+  const contactName = document.getElementById('f_contactname').value;
+  const startDate = document.getElementById('f_startdate').value;
+  const endDate = document.getElementById('f_enddate').value;
+  const anyDay = Object.values(daysAvailable).some(v => v);
+  const anyTime = startTimes.some(t => t.trim());
+
+  if(!name || !capacity || !duration || !address || !price || !startDate || !endDate
+     || !anyDay || !anyTime || !company || !contactName || !coiUploaded){
+    alert('Please complete all required fields: experience name, capacity, duration, address, price, start date, end date, at least one day available, at least one start time, company name, contact name, and insurance upload.');
+    return;
+  }
+
+  if(new Date(endDate) < new Date(startDate)){
+    alert('End date can\'t be before the start date.');
+    return;
+  }
+
+  if(!commissionAgreed){
+    alert('You must agree to the 20% commission before submitting.');
+    return;
+  }
+
+  if(bookingSoftwareChecked && !document.getElementById('spec_booking').value.trim()){
+    alert('Please tell us which booking software you use, or uncheck that option.');
+    return;
+  }
+
+  if(!supabaseClient){
+    alert('This form is not connected to a database yet — SUPABASE_URL and SUPABASE_ANON_KEY need to be filled in at the top of the script before real submissions can be saved. Ask your developer to complete setup.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Uploading...';
+
+  try {
+    const photoUrls = [];
+    for(const file of portfolioFiles){
+      photoUrls.push(await uploadFile('photographer-photos', file));
+    }
+    const coiUrl = coiFile ? await uploadFile('photographer-coi-docs', coiFile) : null;
+
+    submitBtn.textContent = 'Saving...';
+
+    const row = {
+      status: 'pending',
+      experience_name: name,
+      description: document.getElementById('f_description').value || null,
+      portfolio_photo_urls: photoUrls,
+      capacity: Number(capacity),
+      duration: duration,
+      checkin_address: address,
+      days_available: Object.keys(daysAvailable).filter(d => daysAvailable[d]),
+      available_start_date: startDate,
+      available_end_date: endDate,
+      start_times: startTimes.filter(t => t.trim()),
+      price_per_experience: Number(price),
+      commission_agreed: commissionAgreed,
+      uses_booking_software: bookingSoftwareChecked,
+      booking_software_name: bookingSoftwareChecked ? document.getElementById('spec_booking').value.trim() : null,
+      addons: addonItems.filter(a => a.label.trim() && a.price).map(a => ({label: a.label.trim(), price: Number(a.price)})),
+      itinerary: itineraryStops.filter(s => s.name.trim()),
+      included: includedItems.filter(i => i.trim()),
+      excluded: excludedItems.filter(i => i.trim()),
+      cancellation_policy: document.getElementById('f_cancellation').value || null,
+      age_restrictions: document.getElementById('f_requirements').value || null,
+      additional_info_to_collect: additionalInfoItems.filter(i => i.trim()),
+      company_name: company,
+      contact_name: contactName,
+      business_phone: document.getElementById('f_phone').value || null,
+      business_email: document.getElementById('f_email').value || null,
+      coi_url: coiUrl
+    };
+
+    const { error: insertError } = await supabaseClient.from('photographer_listings').insert([row]);
+    if(insertError) throw new Error(insertError.message);
+
+    const banner = document.getElementById('confirmBanner');
+    banner.classList.add('show');
+    submitBtn.textContent = 'Application Submitted ✓';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+  } catch(err) {
+    alert('Something went wrong submitting your application: ' + err.message + '\n\nYour information was not lost — please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+}
+
+renderPortfolio();
+renderStartTimes();
+renderItinerary();
+renderIncluded();
+renderExcluded();
+renderAdditionalInfo();
+renderAddons();
+</script>
+</body>
+</html>
